@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veddi — Seu restaurante online em minutos</title>
 
-  <meta name="description" content="Veddi é a plataforma completa para restaurantes, lanchonetes e delivery. Cardápio digital, pedidos online, PIX automático, carteira financeira e muito mais." />
+  <meta name="description" content="Veddi é a plataforma completa para restaurantes, lanchonetes e delivery. Cardápio digital, pedidos online, PIX automático, PDV com comandas e caixa, emissão de nota fiscal e carteira financeira." />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="cardápio digital, sistema de delivery, pedidos online restaurante, PIX automático restaurante, plataforma delivery, gestão restaurante online, delivery sem aplicativo, cardápio online" />
+  <meta name="keywords" content="cardápio digital, sistema de delivery, pedidos online restaurante, PIX automático restaurante, plataforma delivery, gestão restaurante online, delivery sem aplicativo, cardápio online, sistema PDV restaurante, PDV mesas e comandas, emissão de nota fiscal NFC-e, módulo fiscal restaurante" />
   <meta name="author" content="Veddi" />
   <meta name="theme-color" content="#7A00A3" />
   <link rel="canonical" href="https://veddi.com.br/" />
@@ -18,14 +18,14 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Veddi" />
   <meta property="og:title" content="Veddi — Seu restaurante online em minutos" />
-  <meta property="og:description" content="Cardápio digital, pedidos pelo seu link, PIX automático, gestão financeira e entrega — tudo em uma só plataforma. Comece grátis." />
+  <meta property="og:description" content="Cardápio digital, pedidos pelo seu link, PIX automático, PDV com comandas e caixa, nota fiscal e gestão financeira — tudo em uma só plataforma. Comece grátis." />
   <meta property="og:image" content="https://veddi.com.br/assets/images/og-image.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@veddibrasil" />
   <meta name="twitter:title" content="Veddi — Seu restaurante online em minutos" />
-  <meta name="twitter:description" content="Cardápio digital, pedidos pelo seu link, PIX automático e gestão financeira. Comece grátis." />
+  <meta name="twitter:description" content="Cardápio digital, pedidos pelo seu link, PIX automático, PDV, nota fiscal e gestão financeira. Comece grátis." />
   <meta name="twitter:image" content="https://veddi.com.br/assets/images/og-image.png" />
 
   <!-- Preload crítico -->
@@ -39,7 +39,7 @@
     "name": "Veddi",
     "url": "https://veddi.com.br",
     "logo": "https://veddi.com.br/assets/images/veddi_logo_2.png",
-    "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático e gestão financeira.",
+    "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático, PDV com comandas e caixa, emissão de nota fiscal e gestão financeira.",
     "email": "contato@veddi.com.br",
     "contactPoint": {
       "@type": "ContactPoint",
@@ -72,7 +72,7 @@
     "name": "Veddi",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
-    "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático, controle de estoque e gestão financeira.",
+    "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático, controle de estoque, PDV com comandas e caixa, emissão de nota fiscal e gestão financeira.",
     "offers": [
       {
         "@type": "Offer",
@@ -94,6 +94,20 @@
         "price": "119",
         "priceCurrency": "BRL",
         "description": "Pedidos ilimitados, até 3 filiais, todas as funcionalidades, suporte prioritário"
+      },
+      {
+        "@type": "Offer",
+        "name": "PDV",
+        "price": "99",
+        "priceCurrency": "BRL",
+        "description": "Add-on de PDV com mesas, comandas, caixa e split de pagamento, disponível em qualquer plano"
+      },
+      {
+        "@type": "Offer",
+        "name": "Módulo Fiscal",
+        "price": "149",
+        "priceCurrency": "BRL",
+        "description": "Add-on de emissão automática de NFC-e, disponível em qualquer plano"
       }
     ]
   }
@@ -167,6 +181,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Sim. Você pode criar cupons de desconto por percentual, valor fixo ou frete grátis. Cada cupom pode ter validade, limite de usos e valor mínimo de pedido."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O Veddi tem PDV para atendimento presencial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O PDV é um add-on disponível em qualquer plano por R$99/mês. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como funciona a emissão de nota fiscal no Veddi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O Módulo Fiscal é um add-on de R$149/mês que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual."
         }
       }
     ]
@@ -256,7 +286,7 @@
     </h1>
 
     <p class="hero__subtitle">
-      Cardápio digital, pedidos pelo seu link exclusivo, PIX automático, controle de estoque e carteira financeira — tudo em um só lugar.
+      Cardápio digital, pedidos pelo seu link exclusivo, PIX automático, PDV com mesas e comandas, emissão de nota fiscal e carteira financeira — tudo em um só lugar.
     </p>
 
     <div class="hero__ctas">
@@ -283,7 +313,7 @@
       <span class="section-label">Funcionalidades</span>
       <h2 class="section-title" id="features-title">Tudo que seu negócio precisa</h2>
       <p class="section-subtitle" style="margin-top:12px;">
-        De cardápio digital a controle de estoque, o Veddi cobre todas as operações do dia a dia.
+        Do salão ao delivery: cardápio digital, PDV, nota fiscal e controle de estoque — o Veddi cobre toda a operação do seu negócio.
       </p>
     </div>
 
@@ -353,6 +383,28 @@
         </div>
         <h3 class="feature-card__title">Carteira e Gestão Financeira</h3>
         <p class="feature-card__desc">Acompanhe seu saldo, solicite saques e consulte o histórico de repasses em tempo real. Controle financeiro completo direto no painel da sua empresa.</p>
+      </article>
+
+      <!-- 7. PDV -->
+      <article class="feature-card fade-in">
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 5.25h19.5m-16.5 4.5h13.5m-13.5 4.5h13.5m-13.5 4.5h13.5M2.25 9.75v-4.5A1.5 1.5 0 0 1 3.75 3.75h16.5a1.5 1.5 0 0 1 1.5 1.5v4.5m-19.5 0v9.75a1.5 1.5 0 0 0 1.5 1.5h16.5a1.5 1.5 0 0 0 1.5-1.5V9.75m-19.5 0h19.5"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">PDV com Mesas, Comandas e Caixa</h3>
+        <p class="feature-card__desc">Atenda no salão com mesas e comandas, abra e feche caixa com relatório de conferência, divida a conta em várias formas de pagamento e imprima comandas e recibos direto na sua impressora local.</p>
+      </article>
+
+      <!-- 8. Módulo Fiscal -->
+      <article class="feature-card fade-in">
+        <div class="feature-card__icon" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 3h6m-7.5 6h9a2.25 2.25 0 0 0 2.25-2.25V6.31a2.25 2.25 0 0 0-.659-1.591l-2.81-2.81A2.25 2.25 0 0 0 13.69 1.5H7.5A2.25 2.25 0 0 0 5.25 3.75v15A2.25 2.25 0 0 0 7.5 21Z"/>
+          </svg>
+        </div>
+        <h3 class="feature-card__title">Emissão de Nota Fiscal (NFC-e) Automática</h3>
+        <p class="feature-card__desc">Configure Inscrição Estadual, regime tributário e certificado digital uma vez. A partir daí, a NFC-e é emitida automaticamente assim que o pagamento do pedido é confirmado.</p>
       </article>
 
     </div>
@@ -687,6 +739,28 @@
 
     </div>
 
+    <div class="pricing__addons">
+      <p class="section-label" style="text-align:center;display:block;">Add-ons</p>
+      <h3 class="section-title" style="font-size:1.5rem;text-align:center;">Disponíveis em qualquer plano</h3>
+      <div class="features__grid" style="margin-top:32px;">
+        <article class="feature-card fade-in">
+          <h3 class="feature-card__title">PDV completo</h3>
+          <p class="feature-card__desc">Mesas, comandas, caixa, split de pagamento e impressão local.</p>
+          <p class="feature-card__desc"><strong>R$99/mês</strong></p>
+        </article>
+        <article class="feature-card fade-in">
+          <h3 class="feature-card__title">Módulo Fiscal</h3>
+          <p class="feature-card__desc">Emissão automática de NFC-e a cada pagamento confirmado.</p>
+          <p class="feature-card__desc"><strong>R$149/mês</strong></p>
+        </article>
+        <article class="feature-card fade-in">
+          <h3 class="feature-card__title">Módulo Garçom</h3>
+          <p class="feature-card__desc">Acesso mobile para garçons operarem mesas e comandas. Requer PDV ativo.</p>
+          <p class="feature-card__desc"><strong>R$99/mês</strong></p>
+        </article>
+      </div>
+    </div>
+
     <div class="pricing__trust" aria-label="Selos de confiança">
       <div class="trust-badge">
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
@@ -707,7 +781,7 @@
     </div>
 
     <p class="pricing__footnote">
-      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser
+      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV e Fiscal cobrados à parte, em qualquer plano
     </p>
   </div>
 </section>
@@ -844,6 +918,26 @@
         </button>
         <div class="faq__answer">
           <p>Sim. Você pode criar cupons de desconto por percentual, valor fixo ou frete grátis. Cada cupom pode ter validade, limite de usos e valor mínimo de pedido. Ideal para atrair e fidelizar clientes.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          O Veddi tem PDV para atendimento presencial?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Sim. O PDV é um add-on disponível em qualquer plano por R$99/mês. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Como funciona a emissão de nota fiscal no Veddi?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>O Módulo Fiscal é um add-on de R$149/mês que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual.</p>
         </div>
       </div>
 
