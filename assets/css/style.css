@@ -339,6 +339,21 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; }
   margin-bottom: 10px;
 }
 .feature-card__desc { font-size: .9rem; color: #6b7280; line-height: 1.6; }
+.feature-card--soon { position: relative; opacity: .85; }
+.feature-card__soon-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--purple-bg);
+  color: var(--purple);
+  font-family: var(--font-heading);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 
 /* ── ==============================
         HOW IT WORKS
