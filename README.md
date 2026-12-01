@@ -31,6 +31,15 @@ Isso regenera `modulos/*.html`, o `sitemap.xml` e o trecho de cards da landing
 O rodapé das páginas geradas é copiado do `index.html`: se mudar o rodapé, rode o script de novo
 (e ajuste à mão as páginas legais, que têm cópia própria).
 
+Depois de qualquer alteração de conteúdo ou metadados, valide o SEO técnico:
+
+```bash
+python3 scripts/check_seo.py
+```
+
+O verificador cobre títulos e descrições únicos, URL canônica, Open Graph, Twitter Cards,
+um único `h1`, JSON-LD válido, links e imagens locais, manifesto e correspondência com o sitemap.
+
 ## Imagens necessárias
 
 Copiar do projeto Laravel (`public/`):
