@@ -6,13 +6,30 @@ Site público de marketing do VEDDI — HTML/CSS/JS puro, sem dependências de b
 
 ```
 veddi-landing/
-  index.html          ← página principal
+  index.html          ← página principal (resumo dos módulos em cards)
+  modulos/            ← hub + 1 página por módulo (GERADAS, não editar à mão)
+  scripts/            ← gerador das páginas de módulos (build_modulos.py)
+  sitemap.xml · robots.txt
+  termos-de-uso.html · politica-*.html  ← páginas legais
   assets/
     css/style.css     ← estilos
     js/main.js        ← interatividade (navbar mobile, FAQ, fade-in)
     images/           ← logos e imagens (copiar do projeto Laravel)
   nginx.conf          ← configuração do servidor web
 ```
+
+## Páginas de módulos
+
+O conteúdo de todos os módulos fica em `scripts/modules_data.py`. Depois de editar:
+
+```bash
+python3 scripts/build_modulos.py
+```
+
+Isso regenera `modulos/*.html`, o `sitemap.xml` e o trecho de cards da landing
+(entre `<!-- MODULES:START -->` e `<!-- MODULES:END -->` no `index.html`).
+O rodapé das páginas geradas é copiado do `index.html`: se mudar o rodapé, rode o script de novo
+(e ajuste à mão as páginas legais, que têm cópia própria).
 
 ## Imagens necessárias
 

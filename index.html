@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veddi — Seu restaurante online em minutos</title>
 
-  <meta name="description" content="Veddi é a plataforma completa para restaurantes, lanchonetes e delivery. Cardápio digital, pedidos online, PIX automático, PDV com comandas e caixa, emissão de nota fiscal e carteira financeira." />
+  <meta name="description" content="Veddi é a plataforma completa para restaurantes, lanchonetes e delivery. Cardápio digital, pedidos online, PIX e cartão, PDV com comandas e caixa, filas de cozinha e bar, pedidos agendados, emissão de nota fiscal e carteira financeira." />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="cardápio digital, sistema de delivery, pedidos online restaurante, PIX automático restaurante, plataforma delivery, gestão restaurante online, delivery sem aplicativo, cardápio online, sistema PDV restaurante, PDV mesas e comandas, emissão de nota fiscal NFC-e, módulo fiscal restaurante" />
   <meta name="author" content="Veddi" />
@@ -104,6 +104,13 @@
       },
       {
         "@type": "Offer",
+        "name": "Módulo Garçom",
+        "price": "99",
+        "priceCurrency": "BRL",
+        "description": "Add-on de acesso mobile para garçons operarem mesas e comandas, requer PDV ativo"
+      },
+      {
+        "@type": "Offer",
         "name": "Módulo Fiscal",
         "price": "149",
         "priceCurrency": "BRL",
@@ -140,7 +147,7 @@
         "name": "Como funciona a confirmação automática do PIX?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Assim que o cliente paga via PIX, o banco envia a confirmação automaticamente para o Veddi. Em segundos, o pedido aparece como pago no seu painel — sem que você precise verificar nada manualmente."
+          "text": "Assim que o cliente paga via PIX ou cartão, o parceiro de pagamento envia a confirmação automaticamente para o Veddi. Em segundos, o pedido aparece como \"pago\" no seu painel — sem que você precise verificar nada manualmente. O código PIX expira em 30 minutos."
         }
       },
       {
@@ -148,23 +155,7 @@
         "name": "O plano Free tem alguma limitação importante?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O plano Free suporta até 50 pedidos por mês e cobra 1% sobre o valor de cada pedido. Não tem taxa de setup nem mensalidade. É ideal para quem está começando e quer validar o negócio."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Preciso de conhecimento técnico para configurar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. O Veddi foi pensado para donos de restaurante, não para programadores. O painel é simples e visual, e você consegue configurar cardápio, entrega e pagamentos em poucos cliques."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Funciona tanto para delivery quanto para retirada no local?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sim. O cliente pode escolher entre delivery, retirada no local ou consumo no estabelecimento. Você configura quais modalidades deseja oferecer em cada filial."
+          "text": "O plano Free suporta até 50 pedidos por mês e cobra 1% sobre o valor de cada pedido. Não tem taxa de setup nem mensalidade. É ideal para quem está começando e quer validar o negócio. Quando crescer, é fácil migrar para um plano pago com pedidos ilimitados e 0% de taxa."
         }
       },
       {
@@ -172,7 +163,7 @@
         "name": "Como funciona o suporte a múltiplas filiais?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No plano PRO você pode cadastrar até 3 filiais em uma única conta. Cada filial tem seu próprio cardápio, horários de funcionamento, configurações de entrega e usuários independentes."
+          "text": "No plano PRO você pode cadastrar até 3 filiais em uma única conta. Cada filial tem seu próprio cardápio, horários de funcionamento, configurações de entrega e usuários independentes. Você gerencia tudo a partir de um painel unificado com controle de papéis por filial."
         }
       },
       {
@@ -180,7 +171,7 @@
         "name": "O Veddi tem cupons e promoções?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim. Você pode criar cupons de desconto por percentual, valor fixo ou frete grátis. Cada cupom pode ter validade, limite de usos e valor mínimo de pedido."
+          "text": "Sim. Você pode criar cupons de desconto por percentual, valor fixo ou frete grátis. Cada cupom pode ter validade, limite de usos e valor mínimo de pedido. Ideal para atrair e fidelizar clientes."
         }
       },
       {
@@ -198,6 +189,70 @@
           "@type": "Answer",
           "text": "O Módulo Fiscal é um add-on de R$149/mês que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Preciso de conhecimento técnico para configurar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O Veddi foi pensado para donos de restaurante, não para programadores. O painel é simples e visual, e você consegue configurar cardápio, entrega e pagamentos em poucos cliques. Sem código, sem complicação."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona tanto para delivery quanto para retirada no local?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O cliente pode escolher entre delivery (com cálculo automático de frete por bairro ou distância), retirada no local ou consumo no estabelecimento. Você configura quais modalidades deseja oferecer em cada filial e pode alterar isso a qualquer momento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como funciona o aceite dos pedidos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Todo pedido novo toca um alarme no painel até alguém aceitar. Você pode definir um prazo de aceite: um pedido do chat que não for aceito a tempo é cancelado, o cliente é avisado e o pagamento online é estornado. Pedidos feitos no PDV não disparam o alarme."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O cliente pode pagar na entrega ou na retirada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Em cada filial você escolhe as formas aceitas: pagamento online (PIX ou cartão) ou pagar ao receber, em dinheiro, maquininha ou PIX. Pagamentos feitos direto à loja não passam pela carteira do Veddi."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso receber pedidos agendados e pausar a loja ou um produto?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O cliente pode agendar o pedido, mesmo com a loja fechada. Você cadastra pausas e feriados por filial, e caixa, cozinha e bar pausam um produto na hora quando ele acaba, o que vale no chat e no PDV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso dar acesso à minha equipe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Um mesmo login pode operar mais de uma empresa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O Veddi vai se integrar ao iFood, 99Food e Keeta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Estamos finalizando a integração. Ela permite conectar a loja de cada filial e receber os pedidos desses marketplaces no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Estará disponível em planos pagos ou com algum add-on contratado. Fale com a gente para entrar na lista."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso avisar meus clientes pelo WhatsApp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Estamos liberando esse recurso: você conecta o número do WhatsApp da sua loja e o Veddi avisa o cliente a cada etapa do pedido, com mensagens aprovadas pela Meta. Só recebem aviso clientes que aceitaram no chat. A Meta pode cobrar pelas mensagens direto na sua conta WhatsApp Business, sem passar pelo Veddi."
+        }
       }
     ]
   }
@@ -214,6 +269,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ════════════════════════════════
      NAVBAR
@@ -264,6 +320,7 @@
   </nav>
 </header>
 
+<main id="conteudo">
 
 <!-- ════════════════════════════════
      HERO
@@ -313,113 +370,188 @@
       <span class="section-label">Funcionalidades</span>
       <h2 class="section-title" id="features-title">Tudo que seu negócio precisa</h2>
       <p class="section-subtitle" style="margin-top:12px;">
-        Do salão ao delivery: cardápio digital, PDV, nota fiscal e controle de estoque — o Veddi cobre toda a operação do seu negócio.
+        Do salão ao delivery, o Veddi cobre toda a operação em módulos. Veja um resumo de cada um e abra o que quiser conhecer melhor.
       </p>
     </div>
 
-    <div class="features__grid">
-
-      <!-- 1. Cardápio Digital -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Cardápio Digital por Categorias e Produtos</h3>
-        <p class="feature-card__desc">Monte seu menu com categorias, fotos, descrições e preços. Controle a disponibilidade de cada item diretamente pelo painel, sem precisar de aplicativo.</p>
-      </article>
-
-      <!-- 2. PIX Automático -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Pagamentos PIX com Confirmação Automática</h3>
-        <p class="feature-card__desc">O cliente paga via PIX e o pedido é confirmado automaticamente. Zero trabalho manual, zero atraso.</p>
-      </article>
-
-      <!-- 3. Dashboard -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Dashboard, Relatórios e Controle de Estoque</h3>
-        <p class="feature-card__desc">Painel em tempo real com pedidos do dia, faturamento e estoque. Relatórios de vendas por período para você tomar decisões com dados.</p>
-      </article>
-
-      <!-- 4. Entrega -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Delivery, Retirada ou Consumo no Local</h3>
-        <p class="feature-card__desc">Configure as modalidades que seu negócio oferece. No delivery, o frete é calculado automaticamente por bairro ou distância no momento do pedido.</p>
-      </article>
-
-      <!-- 5. Link de Pedidos -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Pedidos pelo Seu Link Exclusivo</h3>
-        <p class="feature-card__desc">Cada empresa recebe um link próprio. Seus clientes montam o pedido, escolhem a modalidade e pagam — tudo sem baixar nenhum aplicativo.</p>
-      </article>
-
-      <!-- 6. Carteira -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Carteira e Gestão Financeira</h3>
-        <p class="feature-card__desc">Acompanhe seu saldo, solicite saques e consulte o histórico de repasses em tempo real. Controle financeiro completo direto no painel da sua empresa.</p>
-      </article>
-
-      <!-- 7. PDV -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 5.25h19.5m-16.5 4.5h13.5m-13.5 4.5h13.5m-13.5 4.5h13.5M2.25 9.75v-4.5A1.5 1.5 0 0 1 3.75 3.75h16.5a1.5 1.5 0 0 1 1.5 1.5v4.5m-19.5 0v9.75a1.5 1.5 0 0 0 1.5 1.5h16.5a1.5 1.5 0 0 0 1.5-1.5V9.75m-19.5 0h19.5"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">PDV com Mesas, Comandas e Caixa</h3>
-        <p class="feature-card__desc">Atenda no salão com mesas e comandas, abra e feche caixa com relatório de conferência, divida a conta em várias formas de pagamento e imprima comandas e recibos direto na sua impressora local.</p>
-      </article>
-
-      <!-- 8. Módulo Fiscal -->
-      <article class="feature-card fade-in">
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 3h6m-7.5 6h9a2.25 2.25 0 0 0 2.25-2.25V6.31a2.25 2.25 0 0 0-.659-1.591l-2.81-2.81A2.25 2.25 0 0 0 13.69 1.5H7.5A2.25 2.25 0 0 0 5.25 3.75v15A2.25 2.25 0 0 0 7.5 21Z"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Emissão de Nota Fiscal (NFC-e) Automática</h3>
-        <p class="feature-card__desc">Configure Inscrição Estadual, regime tributário e certificado digital uma vez. A partir daí, a NFC-e é emitida automaticamente assim que o pagamento do pedido é confirmado.</p>
-      </article>
-
-      <!-- 9. Integração iFood -->
-      <article class="feature-card feature-card--soon fade-in">
-        <span class="feature-card__soon-badge">Em breve</span>
-        <div class="feature-card__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661V18a2.25 2.25 0 0 0 2.25 2.25h15a2.25 2.25 0 0 0 2.25-2.25v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.012 1.244h3.22a2.25 2.25 0 0 0 2.012-1.244l.256-.512a2.25 2.25 0 0 1 2.012-1.244h3.86"/>
-          </svg>
-        </div>
-        <h3 class="feature-card__title">Integração com iFood</h3>
-        <p class="feature-card__desc">Estamos desenvolvendo a integração com o iFood para sincronizar cardápio e pedidos direto no painel do Veddi.</p>
-      </article>
-
+    <!-- MODULES:START (gerado por scripts/build_modulos.py — não editar à mão) -->
+    <div class="modules">
+    <div class="modules-group">
+      <div class="modules-group__head">
+        <h3 class="modules-group__title">Vendas online</h3>
+        <p class="modules-group__lead">Do cardápio ao pagamento: tudo que o cliente usa para pedir.</p>
+      </div>
+      <div class="modules-grid modules-grid--3">
+        <a class="module-card fade-in" href="/modulos/cardapio-digital.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Cardápio digital</h4>
+          <p class="module-card__desc">Categorias, fotos e preços, com disponibilidade controlada pelo painel.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/link-de-pedidos.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Pedidos pelo seu link</h4>
+          <p class="module-card__desc">Um link próprio para o cliente pedir e pagar, sem baixar aplicativo.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/delivery-retirada.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Delivery, retirada e salão</h4>
+          <p class="module-card__desc">Escolha as modalidades; o frete é calculado automaticamente.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/pagamentos.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Pagamentos PIX e cartão</h4>
+          <p class="module-card__desc">O pedido é confirmado sozinho. Ou receba na entrega, se preferir.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/agendamento-pausas.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Agendamento e pausas</h4>
+          <p class="module-card__desc">Pedidos agendados, feriados e pausa de produto em um toque.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/aceite-de-pedidos.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Aceite com alarme</h4>
+          <p class="module-card__desc">Alarme até aceitar, com prazo e estorno automático se passar do tempo.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+      </div>
     </div>
+
+    <div class="modules-group">
+      <div class="modules-group__head">
+        <h3 class="modules-group__title">Operação e atendimento</h3>
+        <p class="modules-group__lead">Salão, cozinha, bar, entrega e equipe no mesmo sistema.</p>
+      </div>
+      <div class="modules-grid modules-grid--3">
+        <a class="module-card fade-in" href="/modulos/pdv.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 5.25h19.5m-16.5 4.5h13.5m-13.5 4.5h13.5m-13.5 4.5h13.5M2.25 9.75v-4.5A1.5 1.5 0 0 1 3.75 3.75h16.5a1.5 1.5 0 0 1 1.5 1.5v4.5m-19.5 0v9.75a1.5 1.5 0 0 0 1.5 1.5h16.5a1.5 1.5 0 0 0 1.5-1.5V9.75m-19.5 0h19.5"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">PDV, mesas e caixa</h4>
+          <p class="module-card__desc">Atendimento no salão e no balcão, com caixa e divisão de conta.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/filas-cozinha-bar-entrega.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z"/></svg></div>
+            <span class="module-badge module-badge--included">Incluído no PDV</span>
+          </div>
+          <h4 class="module-card__title">Filas de cozinha, bar e entrega</h4>
+          <p class="module-card__desc">Cada estação vê só o que é dela, em uma fila feita para o celular.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/equipe-permissoes.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Equipe e permissões</h4>
+          <p class="module-card__desc">Usuários por função, papéis personalizados e vários negócios em um login.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="modules-group">
+      <div class="modules-group__head">
+        <h3 class="modules-group__title">Gestão e financeiro</h3>
+        <p class="modules-group__lead">Números, dinheiro e nota fiscal sob controle.</p>
+      </div>
+      <div class="modules-grid modules-grid--4">
+        <a class="module-card fade-in" href="/modulos/dashboard-relatorios.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Dashboard e estoque</h4>
+          <p class="module-card__desc">Pedidos do dia, faturamento e estoque em tempo real.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/itens-vendidos.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Itens vendidos</h4>
+          <p class="module-card__desc">O que mais vende, com comparação e sugestões para vender mais.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/carteira.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3"/></svg></div>
+            
+          </div>
+          <h4 class="module-card__title">Carteira financeira</h4>
+          <p class="module-card__desc">Extrato de cada venda, com taxas e valor líquido em tempo real.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/nota-fiscal.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 3h6m-7.5 6h9a2.25 2.25 0 0 0 2.25-2.25V6.31a2.25 2.25 0 0 0-.659-1.591l-2.81-2.81A2.25 2.25 0 0 0 13.69 1.5H7.5A2.25 2.25 0 0 0 5.25 3.75v15A2.25 2.25 0 0 0 7.5 21Z"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">Nota fiscal (NFC-e)</h4>
+          <p class="module-card__desc">Configure uma vez; a NFC-e sai sozinha a cada pagamento confirmado.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="modules-group">
+      <div class="modules-group__head">
+        <h3 class="modules-group__title">Em breve</h3>
+        <p class="modules-group__lead">Integrações que estamos finalizando.</p>
+      </div>
+      <div class="modules-grid modules-grid--2">
+        <a class="module-card fade-in" href="/modulos/marketplaces.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661V18a2.25 2.25 0 0 0 2.25 2.25h15a2.25 2.25 0 0 0 2.25-2.25v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.012 1.244h3.22a2.25 2.25 0 0 0 2.012-1.244l.256-.512a2.25 2.25 0 0 1 2.012-1.244h3.86"/></svg></div>
+            <span class="module-badge module-badge--soon">Em breve</span>
+          </div>
+          <h4 class="module-card__title">iFood, 99Food e Keeta</h4>
+          <p class="module-card__desc">Pedidos dos marketplaces no mesmo painel do seu link.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/whatsapp.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></div>
+            <span class="module-badge module-badge--soon">Em breve</span>
+          </div>
+          <h4 class="module-card__title">Avisos por WhatsApp</h4>
+          <p class="module-card__desc">O cliente é avisado a cada etapa, pelo número da sua loja.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+      </div>
+    </div>
+    </div>
+
+    <div class="features__more fade-in">
+      <a href="/modulos/" class="btn btn-primary">Ver todos os módulos <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+    </div>
+    <!-- MODULES:END -->
   </div>
 </section>
 
@@ -752,24 +884,27 @@
     </div>
 
     <div class="pricing__addons">
-      <p class="section-label" style="text-align:center;display:block;">Add-ons</p>
-      <h3 class="section-title" style="font-size:1.5rem;text-align:center;">Disponíveis em qualquer plano</h3>
-      <div class="features__grid" style="margin-top:32px;">
-        <article class="feature-card fade-in">
-          <h3 class="feature-card__title">PDV completo</h3>
-          <p class="feature-card__desc">Mesas, comandas, caixa, split de pagamento e impressão local.</p>
-          <p class="feature-card__desc"><strong>R$99/mês</strong></p>
-        </article>
-        <article class="feature-card fade-in">
-          <h3 class="feature-card__title">Módulo Fiscal</h3>
-          <p class="feature-card__desc">Emissão automática de NFC-e a cada pagamento confirmado.</p>
-          <p class="feature-card__desc"><strong>R$149/mês</strong></p>
-        </article>
-        <article class="feature-card fade-in">
-          <h3 class="feature-card__title">Módulo Garçom</h3>
-          <p class="feature-card__desc">Acesso mobile para garçons operarem mesas e comandas. Requer PDV ativo.</p>
-          <p class="feature-card__desc"><strong>R$99/mês</strong></p>
-        </article>
+      <span class="section-label">Add-ons</span>
+      <h3 class="pricing__addons-title">Disponíveis em qualquer plano</h3>
+      <div class="pricing__addons-grid">
+        <a class="addon-card fade-in" href="/modulos/pdv.html">
+          <h4 class="addon-card__title">PDV completo</h4>
+          <p class="addon-card__desc">Mesas, comandas, caixa com fechamento cego, split de pagamento, consumo de funcionário, filas de cozinha, bar e entrega e impressão local.</p>
+          <p class="addon-card__price"><strong>R$99</strong>/mês</p>
+          <span class="module-card__link">Conhecer o PDV <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="addon-card fade-in" href="/modulos/nota-fiscal.html">
+          <h4 class="addon-card__title">Módulo Fiscal</h4>
+          <p class="addon-card__desc">Emissão automática de NFC-e a cada pagamento confirmado.</p>
+          <p class="addon-card__price"><strong>R$149</strong>/mês</p>
+          <span class="module-card__link">Conhecer o Fiscal <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="addon-card fade-in" href="/modulos/pdv.html#garcom">
+          <h4 class="addon-card__title">Módulo Garçom</h4>
+          <p class="addon-card__desc">Acesso mobile para garçons operarem mesas e comandas. Requer PDV ativo.</p>
+          <p class="addon-card__price"><strong>R$99</strong>/mês</p>
+          <span class="module-card__link">Conhecer o Garçom <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
       </div>
     </div>
 
@@ -793,7 +928,7 @@
     </div>
 
     <p class="pricing__footnote">
-      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV e Fiscal cobrados à parte, em qualquer plano
+      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV, Garçom e Fiscal cobrados à parte, em qualquer plano
     </p>
   </div>
 </section>
@@ -815,7 +950,7 @@
     <div class="about__grid">
       <div class="about__text">
         <p>
-          O <strong>Veddi</strong> é uma plataforma brasileira de gestão e vendas para negócios de alimentação. Cardápio digital, PIX automático, controle de estoque e carteira financeira — tudo no canal do seu negócio, sem intermediários.
+          O <strong>Veddi</strong> é uma plataforma brasileira de gestão e vendas para negócios de alimentação. Cardápio digital, PIX e cartão, PDV, nota fiscal, controle de estoque e carteira financeira — tudo no canal do seu negócio, sem intermediários.
         </p>
         <p>
           Cada dono de negócio merece seus próprios dados, seu próprio canal e preços justos. Nossa missão é tornar isso simples e acessível para qualquer empreendedor.
@@ -899,7 +1034,7 @@
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>Assim que o cliente paga via PIX, o banco envia a confirmação automaticamente para o Veddi. Em segundos, o pedido aparece como "pago" no seu painel — sem que você precise verificar nada manualmente.</p>
+          <p>Assim que o cliente paga via PIX ou cartão, o parceiro de pagamento envia a confirmação automaticamente para o Veddi. Em segundos, o pedido aparece como "pago" no seu painel — sem que você precise verificar nada manualmente. O código PIX expira em 30 minutos.</p>
         </div>
       </div>
 
@@ -973,6 +1108,54 @@
         </div>
       </div>
 
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Como funciona o aceite dos pedidos?
+        </button>
+        <div class="faq__answer">
+          <p>Todo pedido novo toca um alarme no painel até alguém aceitar. Você pode definir um prazo de aceite: um pedido do chat que não for aceito a tempo é cancelado, o cliente é avisado e o pagamento online é estornado. Pedidos feitos no PDV não disparam o alarme.</p>
+        </div>
+      </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          O cliente pode pagar na entrega ou na retirada?
+        </button>
+        <div class="faq__answer">
+          <p>Sim. Em cada filial você escolhe as formas aceitas: pagamento online (PIX ou cartão) ou pagar ao receber, em dinheiro, maquininha ou PIX. Pagamentos feitos direto à loja não passam pela carteira do Veddi.</p>
+        </div>
+      </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Posso receber pedidos agendados e pausar a loja ou um produto?
+        </button>
+        <div class="faq__answer">
+          <p>Sim. O cliente pode agendar o pedido, mesmo com a loja fechada. Você cadastra pausas e feriados por filial, e caixa, cozinha e bar pausam um produto na hora quando ele acaba, o que vale no chat e no PDV.</p>
+        </div>
+      </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Posso dar acesso à minha equipe?
+        </button>
+        <div class="faq__answer">
+          <p>Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Um mesmo login pode operar mais de uma empresa.</p>
+        </div>
+      </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          O Veddi vai se integrar ao iFood, 99Food e Keeta?
+        </button>
+        <div class="faq__answer">
+          <p>Estamos finalizando a integração. Ela permite conectar a loja de cada filial e receber os pedidos desses marketplaces no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Estará disponível em planos pagos ou com algum add-on contratado. Fale com a gente para entrar na lista.</p>
+        </div>
+      </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Posso avisar meus clientes pelo WhatsApp?
+        </button>
+        <div class="faq__answer">
+          <p>Estamos liberando esse recurso: você conecta o número do WhatsApp da sua loja e o Veddi avisa o cliente a cada etapa do pedido, com mensagens aprovadas pela Meta. Só recebem aviso clientes que aceitaram no chat. A Meta pode cobrar pelas mensagens direto na sua conta WhatsApp Business, sem passar pelo Veddi.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1036,6 +1219,7 @@
   </div>
 </section>
 
+</main>
 
 <!-- ════════════════════════════════
      FOOTER
@@ -1072,6 +1256,7 @@
         <h4 class="footer__col-title">Plataforma</h4>
         <nav aria-label="Links da plataforma">
           <a href="#funcionalidades">Funcionalidades</a>
+          <a href="/modulos/">Todos os módulos</a>
           <a href="#planos">Planos e Preços</a>
           <a href="#como-funciona">Como Funciona</a>
           <a href="#perguntas">Perguntas Frequentes</a>
@@ -1094,6 +1279,7 @@
           <a href="termos-de-uso.html">Termos de Uso</a>
           <a href="politica-privacidade.html">Política de Privacidade</a>
           <a href="politica-cancelamento.html">Cancelamento e Reembolso</a>
+          <a href="politica-entrega.html">Política de Entrega</a>
         </nav>
       </div>
 

@@ -15,7 +15,7 @@
   <style>
     .policy-page { padding: 80px 0 100px; }
     .policy-page h1 { font-family: var(--font-heading); font-size: 2rem; color: var(--blue); margin-bottom: 8px; }
-    .policy-page .policy-updated { font-size: .85rem; color: #888; margin-bottom: 48px; }
+    .policy-page .policy-updated { font-size: .85rem; color: #6b7280; margin-bottom: 48px; }
     .policy-page h2 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--purple); margin: 36px 0 12px; }
     .policy-page p, .policy-page li { line-height: 1.8; color: var(--graphite); margin-bottom: 12px; }
     .policy-page ul { padding-left: 20px; list-style: disc; }
@@ -29,6 +29,7 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="navbar">
   <div class="container navbar__inner">
@@ -37,6 +38,7 @@
     </a>
     <nav class="navbar__links" aria-label="Navegação principal">
       <a href="/#funcionalidades">Funcionalidades</a>
+      <a href="/#como-funciona">Como Funciona</a>
       <a href="/#planos">Planos</a>
       <a href="/#quem-somos">Quem Somos</a>
       <a href="/#perguntas">FAQ</a>
@@ -52,6 +54,7 @@
   </div>
   <nav class="navbar__mobile" id="mobile-menu" aria-label="Menu mobile">
     <a href="/#funcionalidades">Funcionalidades</a>
+    <a href="/#como-funciona">Como Funciona</a>
     <a href="/#planos">Planos</a>
     <a href="/#quem-somos">Quem Somos</a>
     <a href="/#perguntas">FAQ</a>
@@ -61,7 +64,7 @@
   </nav>
 </header>
 
-<main class="policy-page">
+<main class="policy-page" id="conteudo">
   <div class="container" style="max-width: 800px;">
     <a href="/" class="policy-back">
       <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
@@ -69,7 +72,7 @@
     </a>
 
     <h1>Política de Privacidade</h1>
-    <p class="policy-updated">Última atualização: maio de 2025</p>
+    <p class="policy-updated">Última atualização: dezembro de 2026</p>
 
     <div class="policy-box">
       <p>Esta política descreve como a Veddi Tecnologia coleta, usa, armazena e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
@@ -86,13 +89,20 @@
       <li>Nome completo, e-mail, telefone e WhatsApp;</li>
       <li>CNPJ ou CPF, razão social e endereço do estabelecimento;</li>
       <li>Dados bancários para fins de saque e repasse (chave PIX);</li>
-      <li>Dados de acesso: IP, navegador, dispositivo e logs de atividade.</li>
+      <li>Dados de acesso: IP, navegador, dispositivo e logs de atividade;</li>
+      <li>Dados dos usuários da equipe (nome, e-mail, papel e filial) e registro das ações feitas no painel, para auditoria e suporte;</li>
+      <li>Dados fiscais informados para a emissão de notas (regime tributário, inscrição estadual, certificado digital e cadastro fiscal dos produtos);</li>
+      <li>Identificadores das integrações que você conecta (iFood, 99Food, Keeta e WhatsApp), incluindo tokens de acesso, armazenados criptografados.</li>
     </ul>
     <p><strong>Dados dos clientes finais dos estabelecimentos:</strong></p>
     <ul>
-      <li>Nome, telefone e endereço de entrega (informados no momento do pedido);</li>
-      <li>Histórico de pedidos e preferências de consumo.</li>
+      <li>Nome, telefone, e-mail e endereço de entrega (informados no momento do pedido), incluindo a localização aproximada obtida do endereço para calcular frete;</li>
+      <li>CPF ou CNPJ, quando o cliente pede para constar na nota fiscal;</li>
+      <li>Histórico de pedidos, valores, forma de pagamento e preferências de consumo, em qualquer canal (chat, PDV, iFood, 99Food e Keeta);</li>
+      <li>Código de verificação enviado por e-mail ou WhatsApp para confirmar o telefone, e a escolha do cliente de receber ou não avisos do pedido por WhatsApp;</li>
+      <li>Em pedidos de marketplaces, os dados que o próprio marketplace informa.</li>
     </ul>
+    <p>Não armazenamos o número completo nem o código de segurança de cartões: eles são enviados diretamente ao processador de pagamento.</p>
 
     <div class="policy-highlight">
       <p><strong>Importante:</strong> Os dados dos clientes finais pertencem ao estabelecimento (lojista). A Veddi os processa como operadora de dados, exclusivamente para viabilizar a operação dos pedidos.</p>
@@ -103,26 +113,33 @@
     <ul>
       <li>Criar e gerenciar sua conta na plataforma;</li>
       <li>Processar pedidos, pagamentos e repasses financeiros;</li>
-      <li>Enviar notificações operacionais (confirmações, alertas de pedido, avisos de cobrança);</li>
+      <li>Enviar notificações operacionais (confirmações, alertas de pedido, avisos de cobrança, falhas de integração);</li>
+      <li>Receber pedidos de marketplaces, emitir notas fiscais e avisar os clientes do pedido por WhatsApp, quando você ativa essas funções;</li>
       <li>Gerar relatórios e estatísticas dentro do painel;</li>
       <li>Cumprir obrigações legais e regulatórias;</li>
       <li>Prevenir fraudes e garantir a segurança da plataforma;</li>
       <li>Melhorar nossos produtos com base em dados agregados e anonimizados.</li>
     </ul>
     <p>Não utilizamos seus dados para fins de publicidade de terceiros nem os vendemos a nenhuma empresa.</p>
+    <p>A Veddi pode enviar e-mails de novidades aos administradores e gerentes das empresas, sempre com link de descadastro; clientes finais dos restaurantes não recebem essas campanhas. Registramos aberturas e cliques desses e-mails por até 12 meses para medir resultado.</p>
 
     <h2>4. Base legal para tratamento</h2>
     <ul>
       <li><strong>Execução de contrato:</strong> dados necessários para prestar o serviço contratado;</li>
       <li><strong>Obrigação legal:</strong> cumprimento de exigências fiscais e regulatórias;</li>
       <li><strong>Legítimo interesse:</strong> segurança, prevenção de fraudes e melhoria do serviço;</li>
-      <li><strong>Consentimento:</strong> comunicações de marketing (quando aplicável, com opção de descadastro).</li>
+      <li>Consentimento: comunicações de marketing e avisos do pedido por WhatsApp (o cliente pode parar de receber a qualquer momento, com opção de descadastro).</li>
     </ul>
 
     <h2>5. Compartilhamento de dados</h2>
     <p>Seus dados podem ser compartilhados com:</p>
     <ul>
-      <li><strong>Parceiros de processamento de pagamento:</strong> para viabilizar transações PIX e repasses financeiros;</li>
+      <li><strong>Parceiros de processamento de pagamento</strong> (Asaas e Vindi): para viabilizar cobranças, transações PIX e cartão, e repasses financeiros;</li>
+      <li><strong>Provedor fiscal</strong> (Focus NFe) e Secretaria da Fazenda: para emitir e cancelar notas fiscais, quando o módulo Fiscal está ativo;</li>
+      <li><strong>Meta (WhatsApp Cloud API):</strong> para enviar avisos do pedido e códigos de verificação, usando o telefone do cliente;</li>
+      <li><strong>Marketplaces</strong> (iFood, 99Food e Keeta): para receber pedidos e sincronizar cardápio, horários e status, quando você conecta a loja;</li>
+      <li><strong>Provedor de e-mail</strong> (Resend): para enviar e-mails da plataforma;</li>
+      <li><strong>Serviços de mapas e consultas públicas</strong> (Mapbox e BrasilAPI): para localizar endereços e consultar CNPJ e CEP;</li>
       <li><strong>Provedores de infraestrutura:</strong> servidores, banco de dados e CDN (com contratos de confidencialidade);</li>
       <li><strong>Autoridades públicas:</strong> quando exigido por lei, ordem judicial ou regulação.</li>
     </ul>
@@ -148,17 +165,20 @@
     <p>Para exercer qualquer direito, envie e-mail para <a href="mailto:contato@veddi.com.br" style="color: var(--purple);">contato@veddi.com.br</a> com assunto <strong>"Direitos LGPD"</strong>. Respondemos em até <strong>15 dias úteis</strong>.</p>
 
     <h2>8. Cookies e rastreamento</h2>
-    <p>A plataforma utiliza cookies para:</p>
+    <p>A plataforma utiliza cookies essenciais para:</p>
     <ul>
-      <li><strong>Funcionamento:</strong> manter sessão autenticada e preferências do painel;</li>
-      <li><strong>Analítica:</strong> medir uso e desempenho da plataforma (dados agregados, sem identificação individual).</li>
+      <li><strong>Funcionamento:</strong> manter a sessão autenticada, o carrinho do chat e as preferências do painel;</li>
+      <li><strong>Segurança:</strong> proteção contra requisições forjadas (CSRF).</li>
     </ul>
-    <p>Você pode gerenciar cookies pelo seu navegador. Desativar cookies essenciais pode comprometer o funcionamento do painel.</p>
+    <p>A Veddi não usa cookies de publicidade nem rastreadores de terceiros no painel ou neste site. <strong>Atenção:</strong> cada empresa pode, por conta própria, instalar o Meta Pixel, o Google Analytics ou o Google Ads na página de pedidos da sua loja. Esses recursos são de responsabilidade da empresa, que deve informar seus clientes e tratar os dados conforme a LGPD.</p>
+    <p>Você pode gerenciar cookies pelo seu navegador. Desativar cookies essenciais pode comprometer o funcionamento do painel e do chat.</p>
 
     <h2>9. Segurança</h2>
     <p>Adotamos medidas técnicas e organizacionais para proteger seus dados:</p>
     <ul>
       <li>Transmissão criptografada via HTTPS/TLS;</li>
+      <li>Isolamento dos dados de cada empresa e controle de acesso por papel e permissão;</li>
+      <li>Tokens de integração armazenados criptografados e nunca registrados em log;</li>
       <li>Acesso ao banco de dados restrito por autenticação e lista de IPs;</li>
       <li>Senhas armazenadas com hash criptográfico (nunca em texto puro);</li>
       <li>Monitoramento contínuo de acessos e anomalias.</li>
@@ -166,7 +186,7 @@
     <p>Em caso de incidente de segurança que afete seus dados, notificaremos os titulares afetados e a ANPD no prazo legal.</p>
 
     <h2>10. Transferência internacional</h2>
-    <p>Parte da infraestrutura da Veddi pode estar localizada fora do Brasil (servidores em nuvem). Nesses casos, garantimos que os provedores adotem nível de proteção equivalente ao exigido pela LGPD.</p>
+    <p>Parte da infraestrutura da Veddi e alguns prestadores (como Meta, provedor de e-mail e servidores em nuvem) podem tratar dados fora do Brasil. Nesses casos, garantimos que os provedores adotem nível de proteção equivalente ao exigido pela LGPD.</p>
 
     <h2>11. Alterações nesta política</h2>
     <p>Esta política pode ser atualizada. Mudanças relevantes serão comunicadas por e-mail ou aviso no painel. A data de última atualização sempre estará visível no topo desta página.</p>
@@ -212,10 +232,11 @@
       <div class="footer__col">
         <h4 class="footer__col-title">Plataforma</h4>
         <nav aria-label="Links da plataforma">
-          <a href="#funcionalidades">Funcionalidades</a>
-          <a href="#planos">Planos e Preços</a>
-          <a href="#como-funciona">Como Funciona</a>
-          <a href="#perguntas">Perguntas Frequentes</a>
+          <a href="/#funcionalidades">Funcionalidades</a>
+          <a href="/modulos/">Todos os módulos</a>
+          <a href="/#planos">Planos e Preços</a>
+          <a href="/#como-funciona">Como Funciona</a>
+          <a href="/#perguntas">Perguntas Frequentes</a>
         </nav>
       </div>
 
@@ -223,8 +244,8 @@
       <div class="footer__col">
         <h4 class="footer__col-title">Empresa</h4>
         <nav aria-label="Links da empresa">
-          <a href="#quem-somos">Quem Somos</a>
-          <a href="#contato">Fale Conosco</a>
+          <a href="/#quem-somos">Quem Somos</a>
+          <a href="/#contato">Fale Conosco</a>
         </nav>
       </div>
 
@@ -232,9 +253,10 @@
       <div class="footer__col">
         <h4 class="footer__col-title">Legal</h4>
         <nav aria-label="Links legais">
-          <a href="termos-de-uso.html">Termos de Uso</a>
-          <a href="politica-privacidade.html">Política de Privacidade</a>
-          <a href="politica-cancelamento.html">Cancelamento e Reembolso</a>
+          <a href="/termos-de-uso.html">Termos de Uso</a>
+          <a href="/politica-privacidade.html">Política de Privacidade</a>
+          <a href="/politica-cancelamento.html">Cancelamento e Reembolso</a>
+          <a href="/politica-entrega.html">Política de Entrega</a>
         </nav>
       </div>
 
