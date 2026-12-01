@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -115,10 +115,44 @@
 <section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pagamentos-formas.webp" aria-label="Ampliar imagem: Formas de pagamento por modalidade">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pagamentos-formas.webp" alt="Tela de pagamentos da filial, com caixas de seleção para dinheiro, cartão, PIX ao receber, PIX online e cartão online, em entrega e retirada." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Formas de pagamento por modalidade</h3>
+          <p>Em cada filial, marque o que aceita na entrega e na retirada: dinheiro, cartão na maquininha ou PIX direto para a loja ao receber, e PIX ou cartão online pelo chat. O PDV tem as suas próprias formas.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--compact fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pagamentos-status.webp" aria-label="Ampliar imagem: Pedido pago, sem conferir comprovante">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pagamentos-status.webp" alt="Detalhe de um pedido com os botões de status e o quadro de pagamento: método PIX, status Pago, data e valor." width="382" height="448" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Pedido pago, sem conferir comprovante</h3>
+          <p>No pedido, o status passa para Pago quando o parceiro confirma. O painel mostra método, data e valor e permite iniciar um reembolso quando necessário.</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+</section>
+
+<section class="mod-section mod-section--alt">
+    <div class="container">
+      <div class="mod-section__head">
         <span class="section-label">Pagamentos PIX e cartão</span>
         <h2 class="section-title">Como funciona</h2>
       </div>
-      <ol class="mod-steps mod-steps--3">
+      <ol class="mod-steps mod-steps--4">
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">1</span>
           <h3 class="mod-step__title">O cliente escolhe como pagar</h3>
@@ -134,11 +168,16 @@
           <h3 class="mod-step__title">O pedido aparece como pago</h3>
           <p class="mod-step__desc">Em segundos o pedido fica como “pago” no painel. O código PIX expira em 30 minutos.</p>
         </li>
+        <li class="mod-step fade-in">
+          <span class="mod-step__num" aria-hidden="true">4</span>
+          <h3 class="mod-step__title">As taxas já vêm descontadas</h3>
+          <p class="mod-step__desc">As taxas são calculadas e descontadas sozinhas, e o valor líquido da venda é lançado na carteira.</p>
+        </li>
       </ol>
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>
@@ -147,6 +186,7 @@
       <ul class="mod-features">
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>PIX e cartão de crédito com confirmação automática</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Pagar ao receber: dinheiro, maquininha ou PIX, escolhido por filial</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Formas de pagamento diferentes para o chat e para o PDV</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Valor líquido de cada venda lançado na carteira, já com as taxas</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Estorno solicitado automaticamente quando um pedido pago é cancelado</span></li>
       </ul>
@@ -157,7 +197,7 @@
     </div>
 </section>
 
-<section class="mod-section">
+<section class="mod-section mod-section--alt">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -284,6 +324,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>

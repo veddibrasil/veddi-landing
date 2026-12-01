@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -115,6 +115,62 @@
 <section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pdv-terminal.webp" aria-label="Ampliar imagem: Terminal de venda no balcão">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pdv-terminal.webp" alt="Terminal do PDV com categorias, produtos com foto, carrinho vazio e barra com caixa aberto, suprimento e sangria." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Terminal de venda no balcão</h3>
+          <p>Categorias, busca e cardápio com fotos de um lado, carrinho do outro. A barra do topo mostra o caixa aberto, o operador, o turno e atalhos de suprimento e sangria.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pdv-comandas.webp" aria-label="Ampliar imagem: Mesas e comandas">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pdv-comandas.webp" alt="Tela de mesas e comandas com as mesas numeradas e três mesas destacadas como abertas." width="1184" height="520" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Mesas e comandas</h3>
+          <p>Cada mesa abre a sua comanda. As mesas com conta aberta aparecem destacadas, com o número de comandas em andamento.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pdv-relatorio.webp" aria-label="Ampliar imagem: Relatório do PDV e sessões de caixa">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pdv-relatorio.webp" alt="Relatório do PDV com total vendido, valores em dinheiro, PIX e cartão, sessão de caixa aberta e lista de pedidos." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Relatório do PDV e sessões de caixa</h3>
+          <p>Veja o total vendido por forma de pagamento (dinheiro, PIX e cartão), as sessões de caixa com o valor esperado e a lista de pedidos do período.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pdv-taxas.webp" aria-label="Ampliar imagem: Taxa de serviço e couvert">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pdv-taxas.webp" alt="Tela de taxa de serviço de 10% e couvert artístico de valor fixo de 5 reais." width="1184" height="640" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Taxa de serviço e couvert</h3>
+          <p>Configure por filial a taxa de serviço (em percentual ou valor fixo) e o couvert artístico. Elas entram automaticamente nos pedidos do PDV.</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+</section>
+
+<section class="mod-section mod-section--alt">
+    <div class="container">
+      <div class="mod-section__head">
         <span class="section-label">PDV, mesas e caixa</span>
         <h2 class="section-title">Como funciona</h2>
       </div>
@@ -127,41 +183,44 @@
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">2</span>
           <h3 class="mod-step__title">Abra o caixa e atenda</h3>
-          <p class="mod-step__desc">Abra o caixa, abra mesas e comandas e lance os pedidos do salão e do balcão.</p>
+          <p class="mod-step__desc">Informe o troco inicial e abra o caixa. Venda no balcão ou em mesas e comandas, com busca de produto e leitor de código de barras.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">3</span>
           <h3 class="mod-step__title">Feche a conta</h3>
-          <p class="mod-step__desc">Divida a conta em várias formas de pagamento, cobre couvert e taxa de serviço e imprima o recibo.</p>
+          <p class="mod-step__desc">Aceite dinheiro (com troco calculado), maquininha e PIX, divida a conta em várias formas de pagamento, cobre couvert e taxa de serviço e imprima o recibo.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">4</span>
           <h3 class="mod-step__title">Feche o caixa</h3>
-          <p class="mod-step__desc">Feche o caixa com relatório, inclusive às cegas, com conferência pelo administrador.</p>
+          <p class="mod-step__desc">Registre suprimento e sangria durante o turno e feche o caixa com relatório, inclusive às cegas, com conferência pelo administrador.</p>
         </li>
       </ol>
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>
         <h2 class="section-title">O que você pode fazer</h2>
       </div>
       <ul class="mod-features">
-        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Mesas e comandas</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Mesas e comandas, cadastradas por filial</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Venda no balcão com busca e leitor de código de barras</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Abertura e fechamento de caixa com relatório, inclusive às cegas</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Suprimento e sangria durante o turno</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Dinheiro com troco calculado, maquininha e PIX</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Divisão da conta em várias formas de pagamento</span></li>
-        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Couvert e taxa de serviço</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Couvert e taxa de serviço, fixos ou em percentual</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Registro de consumo de funcionário</span></li>
-        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Impressão de comandas e recibos direto na sua impressora local</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Impressão de comandas e recibos direto na sua impressora local, com vias separadas para cozinha e bar</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Filas de cozinha, bar e entrega</span></li>
       </ul>
     </div>
 </section>
 
-<section class="mod-section">
+<section class="mod-section mod-section--alt">
     <div class="container" id="garcom">
       <div class="mod-section__head">
         <span class="section-label">Módulo Garçom · R$99/mês</span>
@@ -177,7 +236,7 @@
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -304,6 +363,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>

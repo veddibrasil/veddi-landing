@@ -24,11 +24,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules_data import GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
 
 ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
+IMAGES = json.loads((Path(__file__).resolve().parent / "images.json").read_text(encoding="utf-8"))
 BASE = "https://veddi.com.br"
 OG_IMAGE = BASE + "/assets/images/og-image.png"
 
 GROUP_OF = {s: g for g in GROUPS for s in g["slugs"]}
-TAG_CARD = {"addon": "Add-on", "included": "Incluído no PDV", "soon": "Em breve"}
+TAG_CARD = {"addon": "Add-on", "included": "Incluído no PDV", "soon": "Em breve", "partial": "Keeta em breve"}
 
 ARROW = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>'
 CHECK = '<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>'
@@ -182,7 +183,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>'''
 
 
@@ -221,7 +222,8 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>
 '''
@@ -250,6 +252,38 @@ def cta_banner(soon, cta):
     {btn}
   </div>
 </section>'''
+
+
+def shot_html(s):
+    w, h = IMAGES[s["file"]]
+    src = f'/assets/images/modulos/{s["file"]}.webp'
+    kind = s.get("kind", "wide")
+    bar = '<span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>' if kind != "phone" else ""
+    return f'''<figure class="shot shot--{kind} fade-in">
+        <button class="shot__frame" type="button" data-zoom="{src}" aria-label="Ampliar imagem: {ea(s["title"])}">
+          {bar}
+          <img src="{src}" alt="{ea(s["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">{e(s["title"])}</h3>
+          <p>{e(s["text"])}</p>
+        </figcaption>
+      </figure>'''
+
+
+def shots_section(m):
+    figs = "\n      ".join(shot_html(s) for s in m["shots"])
+    return f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      {figs}
+      </div>
+    </div>'''
 
 
 def module_page(slug):
@@ -292,6 +326,10 @@ def module_page(slug):
 </section>'''
 
     sections = []
+
+    # Veja na prática (telas reais do sistema, com dados fictícios)
+    if m.get("shots"):
+        sections.append(shots_section(m))
 
     # Como funciona
     steps = "\n".join(
@@ -426,6 +464,10 @@ def main():
     (ROOT / "modulos").mkdir(exist_ok=True)
     for slug in MODULES:
         (ROOT / "modulos" / f"{slug}.html").write_text(module_page(slug), encoding="utf-8")
+    # remove páginas de módulos que saíram do catálogo
+    for old in (ROOT / "modulos").glob("*.html"):
+        if old.stem != "index" and old.stem not in MODULES:
+            old.unlink()
     (ROOT / "modulos" / "index.html").write_text(hub_page(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
 

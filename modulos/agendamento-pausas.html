@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -115,6 +115,40 @@
 <section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pausas-feriados.webp" aria-label="Ampliar imagem: Feriados e pausas da filial">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pausas-feriados.webp" alt="Tela de pausas e feriados da filial, com formulário de nova pausa e lista de pausas cadastradas como Natal e Ano Novo." width="1184" height="760" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Feriados e pausas da filial</h3>
+          <p>Cadastre o período, com data e horário opcionais, e o motivo. Marque “repetir todo ano” para feriados como Natal e Ano Novo. As pausas cadastradas aparecem logo abaixo.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/pausar-produtos.webp" aria-label="Ampliar imagem: Pausar um produto com um clique">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/pausar-produtos.webp" alt="Lista de produtos da filial com o status À venda e o botão vermelho Pausar ao lado de cada item." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Pausar um produto com um clique</h3>
+          <p>Cozinha, bar e caixa pausam um item quando ele acaba e voltam a vendê-lo depois. A pausa tira o produto de venda na filial, no chat e no PDV ao mesmo tempo.</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+</section>
+
+<section class="mod-section mod-section--alt">
+    <div class="container">
+      <div class="mod-section__head">
         <span class="section-label">Agendamento e pausas</span>
         <h2 class="section-title">Como funciona</h2>
       </div>
@@ -122,23 +156,23 @@
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">1</span>
           <h3 class="mod-step__title">Cadastre pausas e feriados</h3>
-          <p class="mod-step__desc">Registre, por filial, os períodos em que a loja não funciona normalmente.</p>
+          <p class="mod-step__desc">Registre, por filial, os períodos em que a loja não funciona normalmente. Feriados podem se repetir todo ano.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">2</span>
           <h3 class="mod-step__title">O cliente agenda o pedido</h3>
-          <p class="mod-step__desc">Mesmo com a loja fechada, o cliente pode deixar o pedido agendado.</p>
+          <p class="mod-step__desc">Mesmo com a loja fechada, o cliente pode deixar o pedido agendado para um horário disponível.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">3</span>
           <h3 class="mod-step__title">Pause um produto na hora</h3>
-          <p class="mod-step__desc">Quando algo acaba, o caixa, a cozinha ou o bar pausam o produto direto do painel.</p>
+          <p class="mod-step__desc">Quando algo acaba, o caixa, a cozinha ou o bar pausam o produto direto do painel. Quando voltar, é só reativar.</p>
         </li>
       </ol>
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>
@@ -147,13 +181,14 @@
       <ul class="mod-features">
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Pedidos agendados com a loja fechada</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Horários de funcionamento, pausas e feriados por filial</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Pausas que se repetem todo ano, como Natal e Ano Novo</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Pausa de produto feita pela cozinha, pelo bar ou pelo caixa</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>A pausa vale no chat de pedidos e no PDV</span></li>
       </ul>
     </div>
 </section>
 
-<section class="mod-section">
+<section class="mod-section mod-section--alt">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -280,6 +315,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>

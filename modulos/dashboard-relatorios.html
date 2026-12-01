@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -115,22 +115,72 @@
 <section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/dashboard-resumo.webp" aria-label="Ampliar imagem: O resumo do seu dia">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/dashboard-resumo.webp" alt="Dashboard com o resumo da loja, link do chat de pedidos, pedidos de hoje, receita, pedidos em preparo e lista de pedidos do dia." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">O resumo do seu dia</h3>
+          <p>Pedidos de hoje, receita, pedidos em preparo e total de pedidos, atualizados sozinhos, com a lista dos pedidos do dia logo abaixo. Quem está começando vê também um passo a passo de configuração.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/relatorio-pedidos.webp" aria-label="Ampliar imagem: Relatório de pedidos">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/relatorio-pedidos.webp" alt="Relatório de pedidos com filtros, total de pedidos, receita, ticket médio e tabela de pedidos." width="1184" height="760" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Relatório de pedidos</h3>
+          <p>Filtre por período, filial, forma de pagamento e tipo. O relatório mostra o total de pedidos, a receita, o ticket médio e a principal forma de pagamento, e exporta em CSV e PDF.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/estoque.webp" aria-label="Ampliar imagem: Estoque por produto e por filial">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/estoque.webp" alt="Controle de estoque com produtos, quantidades, mínimos e status Baixo e OK." width="1184" height="900" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Estoque por produto e por filial</h3>
+          <p>Ative o controle nos produtos que quiser. A tela mostra a quantidade, o mínimo e o status de cada um, e destaca o que está com estoque baixo.</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+</section>
+
+<section class="mod-section mod-section--alt">
+    <div class="container">
+      <div class="mod-section__head">
         <span class="section-label">Dashboard e estoque</span>
         <h2 class="section-title">Como funciona</h2>
       </div>
-      <ol class="mod-steps mod-steps--3">
+      <ol class="mod-steps mod-steps--4">
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">1</span>
           <h3 class="mod-step__title">Acompanhe o dia</h3>
-          <p class="mod-step__desc">Veja os pedidos e o faturamento do dia no painel, em tempo real.</p>
+          <p class="mod-step__desc">Veja os pedidos, o faturamento e os pedidos pendentes do dia no painel, em tempo real.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">2</span>
           <h3 class="mod-step__title">Controle o estoque</h3>
-          <p class="mod-step__desc">O estoque acompanha os pedidos. Se a loja cancela um pedido, os itens voltam ao estoque automaticamente.</p>
+          <p class="mod-step__desc">O estoque tem baixa automática a cada venda e avisa quando está baixo. Se a loja cancela um pedido, os itens voltam ao estoque automaticamente.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">3</span>
+          <h3 class="mod-step__title">Consulte o histórico</h3>
+          <p class="mod-step__desc">Cada ajuste de estoque fica registrado com o motivo, para você saber o que aconteceu.</p>
+        </li>
+        <li class="mod-step fade-in">
+          <span class="mod-step__num" aria-hidden="true">4</span>
           <h3 class="mod-step__title">Analise por período</h3>
           <p class="mod-step__desc">Consulte relatórios de vendas por período para entender o que está funcionando.</p>
         </li>
@@ -138,7 +188,7 @@
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>
@@ -146,14 +196,16 @@
       </div>
       <ul class="mod-features">
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Painel em tempo real com pedidos do dia e faturamento</span></li>
-        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Controle de estoque ligado aos pedidos</span></li>
-        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Relatórios de vendas por período</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Controle de estoque por produto e por filial, com baixa automática</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Aviso de estoque baixo e histórico de cada ajuste, com o motivo</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Relatórios de pedidos por período, filial, forma de pagamento e tipo</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Ticket médio e exportação em CSV e PDF</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Relatório de caixa no fechamento, quando você usa o PDV</span></li>
       </ul>
     </div>
 </section>
 
-<section class="mod-section">
+<section class="mod-section mod-section--alt">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -280,6 +332,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>

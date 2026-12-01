@@ -109,3 +109,17 @@ git pull origin main
 - **Logos**: Adicionar `assets/images/logo_roxa.png` e `assets/images/logo_branca.png`
 - **Preços**: Editar diretamente no `index.html` se os planos mudarem
 - **Open Graph image**: Adicionar `assets/images/og-image.png` (1200×630px)
+
+## Google Analytics 4
+
+O site possui integração com Google Analytics 4 e consentimento opt-in. Nenhuma
+tag ou dado de analytics é enviado antes da autorização do visitante.
+
+O ID de medição `G-C48NBDSG6E`, associado ao contêiner `GTM-TS29GMG5`, está
+configurado em `assets/js/main.js`. Após publicar, abra o site, aceite os cookies
+de analytics e confira a visita no relatório **Tempo real** da propriedade GA4.
+
+São medidos visualizações de página e os eventos `signup_click`, `login_click`,
+`whatsapp_click`, `email_click` e `module_click`. URLs são enviadas sem query
+strings para reduzir o risco de coleta acidental de dados pessoais. A coleta só
+é ativada em `veddi.com.br` e `www.veddi.com.br`.

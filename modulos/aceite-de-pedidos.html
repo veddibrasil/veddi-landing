@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -115,6 +115,40 @@
 <section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      <figure class="shot shot--compact fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/aceite-popover.webp" aria-label="Ampliar imagem: O aviso que não deixa passar pedido">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/aceite-popover.webp" alt="Aviso do painel: 1 pedido aguardando aceite, com valor, tipo, prazo e os botões Aceitar pedido e Recusar." width="640" height="438" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">O aviso que não deixa passar pedido</h3>
+          <p>Cada pedido aguardando aceite aparece no painel com cliente, valor, tipo e o prazo para responder. Você aceita ou recusa na hora.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot shot--wide fade-in">
+        <button class="shot__frame" type="button" data-zoom="/assets/images/modulos/aceite-kanban.webp" aria-label="Ampliar imagem: Quadro de pedidos por etapa">
+          <span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/modulos/aceite-kanban.webp" alt="Quadro de pedidos com colunas Aguardando aceite, Agendado, Pendente e Ag. Pagamento, e um pedido com botões Aceitar e Recusar." width="1184" height="560" loading="lazy" decoding="async" />
+          <span class="shot__zoom" aria-hidden="true">Ampliar</span>
+        </button>
+        <figcaption class="shot__caption">
+          <h3 class="shot__title">Quadro de pedidos por etapa</h3>
+          <p>No quadro, a coluna “Aguardando aceite” destaca o que ainda precisa de resposta. Os demais pedidos ficam organizados por etapa, e você arrasta de uma para outra.</p>
+        </figcaption>
+      </figure>
+      </div>
+    </div>
+</section>
+
+<section class="mod-section mod-section--alt">
+    <div class="container">
+      <div class="mod-section__head">
         <span class="section-label">Aceite com alarme</span>
         <h2 class="section-title">Como funciona</h2>
       </div>
@@ -122,7 +156,7 @@
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">1</span>
           <h3 class="mod-step__title">O pedido chega</h3>
-          <p class="mod-step__desc">Um pedido novo toca o alarme no painel.</p>
+          <p class="mod-step__desc">Um pedido novo toca o alarme no painel. Balcão, cozinha e bar também podem aceitar.</p>
         </li>
         <li class="mod-step fade-in">
           <span class="mod-step__num" aria-hidden="true">2</span>
@@ -138,7 +172,7 @@
     </div>
 </section>
 
-<section class="mod-section mod-section--alt">
+<section class="mod-section">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>
@@ -146,14 +180,19 @@
       </div>
       <ul class="mod-features">
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Alarme no painel até o pedido ser aceito</span></li>
+        <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Aceite pelo balcão, pela cozinha ou pelo bar</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Prazo de aceite definido por você</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Cancelamento automático, aviso ao cliente e estorno do pagamento online</span></li>
         <li class="mod-feature fade-in"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Pedidos feitos no PDV não disparam o alarme</span></li>
       </ul>
+      <aside class="mod-note fade-in">
+        <h3 class="mod-note__title">Bom saber</h3>
+        <p>Para ouvir o alarme, ative o som no painel: enquanto estiver desligado, aparece o aviso “Som dos pedidos desligado” no topo, e basta tocar nele.</p>
+      </aside>
     </div>
 </section>
 
-<section class="mod-section">
+<section class="mod-section mod-section--alt">
     <div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -181,9 +220,9 @@
         <a class="module-card fade-in" href="/modulos/marketplaces.html">
           <div class="module-card__top">
             <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661V18a2.25 2.25 0 0 0 2.25 2.25h15a2.25 2.25 0 0 0 2.25-2.25v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.012 1.244h3.22a2.25 2.25 0 0 0 2.012-1.244l.256-.512a2.25 2.25 0 0 1 2.012-1.244h3.86"/></svg></div>
-            <span class="module-badge module-badge--soon">Em breve</span>
+            <span class="module-badge module-badge--partial">Keeta em breve</span>
           </div>
-          <h3 class="module-card__title">iFood, 99Food e Keeta</h3>
+          <h3 class="module-card__title">iFood e 99Food</h3>
           <p class="module-card__desc">Pedidos dos marketplaces no mesmo painel do seu link.</p>
           <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
@@ -280,6 +319,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>

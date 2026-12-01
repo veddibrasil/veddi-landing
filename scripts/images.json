@@ -1,0 +1,130 @@
+{
+ "aceite-kanban": [
+  1184,
+  560
+ ],
+ "aceite-popover": [
+  640,
+  438
+ ],
+ "cardapio-chat": [
+  780,
+  1688
+ ],
+ "cardapio-produtos": [
+  1184,
+  900
+ ],
+ "carteira-extrato": [
+  1184,
+  760
+ ],
+ "cupons": [
+  1184,
+  260
+ ],
+ "dashboard-resumo": [
+  1184,
+  900
+ ],
+ "entrega-bairros": [
+  1184,
+  700
+ ],
+ "equipe-tipos": [
+  1184,
+  900
+ ],
+ "equipe-usuarios": [
+  1184,
+  720
+ ],
+ "estoque": [
+  1184,
+  900
+ ],
+ "fila-bar": [
+  1184,
+  900
+ ],
+ "fila-cozinha": [
+  1184,
+  900
+ ],
+ "fila-entrega": [
+  1184,
+  900
+ ],
+ "fiscal-controle": [
+  1184,
+  900
+ ],
+ "fiscal-dados": [
+  1184,
+  900
+ ],
+ "fiscal-notas": [
+  1184,
+  900
+ ],
+ "itens-graficos": [
+  1184,
+  900
+ ],
+ "itens-ranking": [
+  1184,
+  700
+ ],
+ "link-card": [
+  1136,
+  354
+ ],
+ "link-chat": [
+  1280,
+  800
+ ],
+ "marketplaces-integracoes": [
+  1184,
+  340
+ ],
+ "pagamentos-formas": [
+  1184,
+  900
+ ],
+ "pagamentos-status": [
+  382,
+  448
+ ],
+ "pausar-produtos": [
+  1184,
+  900
+ ],
+ "pausas-feriados": [
+  1184,
+  760
+ ],
+ "pdv-comandas": [
+  1184,
+  520
+ ],
+ "pdv-mesas": [
+  1184,
+  460
+ ],
+ "pdv-relatorio": [
+  1184,
+  900
+ ],
+ "pdv-taxas": [
+  1184,
+  640
+ ],
+ "pdv-terminal": [
+  1184,
+  900
+ ],
+ "relatorio-pedidos": [
+  1184,
+  760
+ ]
+}

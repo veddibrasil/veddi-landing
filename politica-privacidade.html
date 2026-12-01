@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
   <style>
     .policy-page { padding: 80px 0 100px; }
     .policy-page h1 { font-family: var(--font-heading); font-size: 2rem; color: var(--blue); margin-bottom: 8px; }
@@ -128,7 +128,7 @@
       <li><strong>Execução de contrato:</strong> dados necessários para prestar o serviço contratado;</li>
       <li><strong>Obrigação legal:</strong> cumprimento de exigências fiscais e regulatórias;</li>
       <li><strong>Legítimo interesse:</strong> segurança, prevenção de fraudes e melhoria do serviço;</li>
-      <li>Consentimento: comunicações de marketing e avisos do pedido por WhatsApp (o cliente pode parar de receber a qualquer momento, com opção de descadastro).</li>
+      <li><strong>Consentimento:</strong> comunicações de marketing, avisos do pedido por WhatsApp e cookies de analytics no site institucional (o titular pode revogar a autorização a qualquer momento).</li>
     </ul>
 
     <h2>5. Compartilhamento de dados</h2>
@@ -141,15 +141,17 @@
       <li><strong>Provedor de e-mail</strong> (Resend): para enviar e-mails da plataforma;</li>
       <li><strong>Serviços de mapas e consultas públicas</strong> (Mapbox e BrasilAPI): para localizar endereços e consultar CNPJ e CEP;</li>
       <li><strong>Provedores de infraestrutura:</strong> servidores, banco de dados e CDN (com contratos de confidencialidade);</li>
+      <li><strong>Google Analytics:</strong> para medir, com autorização prévia, o uso do site institucional e os eventos de conversão descritos na seção 8;</li>
       <li><strong>Autoridades públicas:</strong> quando exigido por lei, ordem judicial ou regulação.</li>
     </ul>
-    <p>Não compartilhamos dados pessoais com anunciantes ou plataformas de marketing de terceiros.</p>
+    <p>Não compartilhamos dados pessoais com anunciantes. O Google Analytics é usado apenas para medição, mediante consentimento, e os sinais de publicidade e personalização permanecem desativados.</p>
 
     <h2>6. Retenção dos dados</h2>
     <ul>
       <li><strong>Conta ativa:</strong> dados mantidos durante toda a vigência do contrato;</li>
       <li><strong>Após cancelamento:</strong> dados retidos por até 90 dias para fins de auditoria e suporte, depois anonimizados ou excluídos;</li>
       <li><strong>Dados fiscais e financeiros:</strong> retidos pelo prazo exigido pela legislação brasileira (mínimo 5 anos).</li>
+      <li><strong>Dados de analytics do site:</strong> mantidos pelo período configurado na propriedade do Google Analytics e depois excluídos ou agregados, observadas as opções de exclusão disponibilizadas pelo provedor.</li>
     </ul>
 
     <h2>7. Seus direitos como titular (LGPD)</h2>
@@ -164,14 +166,16 @@
     </ul>
     <p>Para exercer qualquer direito, envie e-mail para <a href="mailto:contato@veddi.com.br" style="color: var(--purple);">contato@veddi.com.br</a> com assunto <strong>"Direitos LGPD"</strong>. Respondemos em até <strong>15 dias úteis</strong>.</p>
 
-    <h2>8. Cookies e rastreamento</h2>
+    <h2 id="cookies-rastreamento">8. Cookies e rastreamento</h2>
     <p>A plataforma utiliza cookies essenciais para:</p>
     <ul>
       <li><strong>Funcionamento:</strong> manter a sessão autenticada, o carrinho do chat e as preferências do painel;</li>
       <li><strong>Segurança:</strong> proteção contra requisições forjadas (CSRF).</li>
     </ul>
-    <p>A Veddi não usa cookies de publicidade nem rastreadores de terceiros no painel ou neste site. <strong>Atenção:</strong> cada empresa pode, por conta própria, instalar o Meta Pixel, o Google Analytics ou o Google Ads na página de pedidos da sua loja. Esses recursos são de responsabilidade da empresa, que deve informar seus clientes e tratar os dados conforme a LGPD.</p>
-    <p>Você pode gerenciar cookies pelo seu navegador. Desativar cookies essenciais pode comprometer o funcionamento do painel e do chat.</p>
+    <p>Neste site institucional, usamos o <strong>Google Analytics 4</strong> somente depois da sua autorização. A ferramenta registra informações como página acessada, data e horário, origem da visita, tipo de navegador e dispositivo, localização aproximada e cliques em ações como criar conta, login, WhatsApp e páginas de módulos. Não enviamos ao Google Analytics nome, e-mail, telefone, endereço ou o conteúdo de formulários e mensagens.</p>
+    <p>Os cookies de analytics são opcionais. Antes da sua escolha, a tag do Google não é carregada e nenhum dado de analytics é enviado. Você pode recusar sem perder nenhuma funcionalidade do site e mudar sua escolha a qualquer momento em <strong>Preferências de cookies</strong>, no rodapé. Ao revogar a autorização, interrompemos novos envios e removemos os cookies de analytics acessíveis neste domínio.</p>
+    <p>Não usamos cookies de publicidade neste site. Cada empresa pode, por conta própria, instalar o Meta Pixel, o Google Analytics ou o Google Ads na página de pedidos da sua loja. Esses recursos são de responsabilidade da empresa, que deve informar seus clientes e tratar os dados conforme a LGPD.</p>
+    <p>Você também pode gerenciar cookies pelo seu navegador. Desativar cookies essenciais pode comprometer o funcionamento do painel e do chat.</p>
 
     <h2>9. Segurança</h2>
     <p>Adotamos medidas técnicas e organizacionais para proteger seus dados:</p>
@@ -273,6 +277,6 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
