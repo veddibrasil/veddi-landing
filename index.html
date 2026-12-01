@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veddi — Seu restaurante online em minutos</title>
+  <title>Sistema para Restaurantes com Delivery e PDV | Veddi</title>
 
-  <meta name="description" content="Veddi é a plataforma completa para restaurantes, lanchonetes e delivery. Cardápio digital, pedidos online, PIX e cartão, PDV com comandas e caixa, filas de cozinha e bar, pedidos agendados, emissão de nota fiscal e carteira financeira." />
-  <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="cardápio digital, sistema de delivery, pedidos online restaurante, PIX automático restaurante, plataforma delivery, gestão restaurante online, delivery sem aplicativo, cardápio online, sistema PDV restaurante, PDV mesas e comandas, emissão de nota fiscal NFC-e, módulo fiscal restaurante" />
+  <meta name="description" content="Cardápio digital, pedidos online, PIX automático, PDV, comandas, filas de produção, nota fiscal e gestão para restaurantes. Comece grátis." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Veddi" />
   <meta name="theme-color" content="#7A00A3" />
   <link rel="canonical" href="https://veddi.com.br/" />
@@ -17,28 +16,35 @@
   <meta property="og:url" content="https://veddi.com.br/" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Veddi" />
-  <meta property="og:title" content="Veddi — Seu restaurante online em minutos" />
-  <meta property="og:description" content="Cardápio digital, pedidos pelo seu link, PIX automático, PDV com comandas e caixa, nota fiscal e gestão financeira — tudo em uma só plataforma. Comece grátis." />
+  <meta property="og:title" content="Sistema para Restaurantes com Delivery e PDV | Veddi" />
+  <meta property="og:description" content="Cardápio digital, pedidos online, PIX automático, PDV, comandas, nota fiscal e gestão para restaurantes em uma só plataforma." />
   <meta property="og:image" content="https://veddi.com.br/assets/images/og-image.png" />
+  <meta property="og:image:secure_url" content="https://veddi.com.br/assets/images/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Veddi — sistema para restaurantes, delivery e PDV" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@veddibrasil" />
-  <meta name="twitter:title" content="Veddi — Seu restaurante online em minutos" />
-  <meta name="twitter:description" content="Cardápio digital, pedidos pelo seu link, PIX automático, PDV, nota fiscal e gestão financeira. Comece grátis." />
+  <meta name="twitter:title" content="Sistema para Restaurantes com Delivery e PDV | Veddi" />
+  <meta name="twitter:description" content="Cardápio digital, pedidos online, PIX automático, PDV, nota fiscal e gestão para restaurantes. Comece grátis." />
   <meta name="twitter:image" content="https://veddi.com.br/assets/images/og-image.png" />
-
-  <!-- Preload crítico -->
-  <link rel="preload" href="assets/images/veddi_logo_2.png" as="image" />
+  <meta name="twitter:image:alt" content="Veddi — sistema para restaurantes, delivery e PDV" />
 
   <!-- JSON-LD: Organization -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://veddi.com.br/#organization",
     "name": "Veddi",
-    "url": "https://veddi.com.br",
-    "logo": "https://veddi.com.br/assets/images/veddi_logo_2.png",
+    "url": "https://veddi.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://veddi.com.br/assets/images/veddi_logo_2.png"
+    },
     "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático, PDV com comandas e caixa, emissão de nota fiscal e gestão financeira.",
     "email": "contato@veddi.com.br",
     "contactPoint": {
@@ -59,8 +65,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://veddi.com.br/#website",
     "name": "Veddi",
-    "url": "https://veddi.com.br"
+    "url": "https://veddi.com.br/",
+    "inLanguage": "pt-BR",
+    "publisher": { "@id": "https://veddi.com.br/#organization" }
   }
   </script>
 
@@ -69,10 +78,14 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://veddi.com.br/#software",
     "name": "Veddi",
+    "url": "https://veddi.com.br/",
+    "image": "https://veddi.com.br/assets/images/og-image.png",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "description": "Plataforma completa para restaurantes, lanchonetes e delivery com cardápio digital, PIX automático, controle de estoque, PDV com comandas e caixa, emissão de nota fiscal e gestão financeira.",
+    "provider": { "@id": "https://veddi.com.br/#organization" },
     "offers": [
       {
         "@type": "Offer",
@@ -117,6 +130,27 @@
         "description": "Add-on de emissão automática de NFC-e, disponível em qualquer plano"
       }
     ]
+  }
+  </script>
+
+  <!-- JSON-LD: WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://veddi.com.br/#webpage",
+    "url": "https://veddi.com.br/",
+    "name": "Sistema para Restaurantes com Delivery e PDV | Veddi",
+    "description": "Cardápio digital, pedidos online, PIX automático, PDV, comandas, filas de produção, nota fiscal e gestão para restaurantes. Comece grátis.",
+    "inLanguage": "pt-BR",
+    "isPartOf": { "@id": "https://veddi.com.br/#website" },
+    "about": { "@id": "https://veddi.com.br/#software" },
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://veddi.com.br/assets/images/og-image.png",
+      "width": 1200,
+      "height": 630
+    }
   }
   </script>
 
@@ -250,9 +284,10 @@
   }
   </script>
   <link rel="icon" type="image/png" href="./assets/images/favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon/ffavicon.svg" />
-  <link rel="shortcut icon" href="./assets/images/favicon/ffavicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/favicon/fapple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="./assets/images/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="./assets/images/favicon/site.webmanifest" />
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -268,45 +303,80 @@
 ═════════════════════════════════ -->
 <header class="navbar">
   <div class="container navbar__inner">
-
-    <!-- Logo -->
     <a href="/" class="navbar__logo" aria-label="Veddi — Página inicial">
-      <img src="assets/images/veddi_logo_2.png" alt="Veddi" />
-      
+      <img src="assets/images/veddi_logo_2.png" alt="Veddi" width="4000" height="1433" decoding="async" />
     </a>
-
-    <!-- Links desktop -->
     <nav class="navbar__links" aria-label="Navegação principal">
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#como-funciona">Como Funciona</a>
+      <a href="/" aria-current="page">Início</a>
+      <div class="navmenu">
+        <button class="navmenu__trigger" type="button" aria-expanded="false" aria-controls="navmenu-panel">Módulos <svg class="navmenu__caret" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg></button>
+        <div class="navmenu__panel" id="navmenu-panel" hidden>
+          <div class="navmenu__cols">
+            <div class="navmenu__col">
+              <p class="navmenu__title">Vendas online</p>
+              <a href="/modulos/cardapio-digital.html">Cardápio digital</a>
+              <a href="/modulos/link-de-pedidos.html">Pedidos pelo seu link</a>
+              <a href="/modulos/delivery-retirada.html">Delivery, retirada e salão</a>
+              <a href="/modulos/pagamentos.html">Pagamentos PIX e cartão</a>
+              <a href="/modulos/agendamento-pausas.html">Agendamento e pausas</a>
+              <a href="/modulos/aceite-de-pedidos.html">Aceite com alarme</a>
+            </div>
+            <div class="navmenu__col">
+              <p class="navmenu__title">Operação e atendimento</p>
+              <a href="/modulos/pdv.html">PDV, mesas e caixa</a>
+              <a href="/modulos/filas-cozinha-bar-entrega.html">Filas de cozinha, bar e entrega</a>
+              <a href="/modulos/equipe-permissoes.html">Equipe e permissões</a>
+              <a href="/modulos/marketplaces.html">iFood e 99Food</a>
+            </div>
+            <div class="navmenu__col">
+              <p class="navmenu__title">Gestão e financeiro</p>
+              <a href="/modulos/dashboard-relatorios.html">Dashboard e estoque</a>
+              <a href="/modulos/itens-vendidos.html">Itens vendidos</a>
+              <a href="/modulos/carteira.html">Carteira financeira</a>
+              <a href="/modulos/nota-fiscal.html">Nota fiscal (NFC-e)</a>
+            </div>
+          </div>
+          <a class="navmenu__all" href="/modulos/">Ver todos os módulos <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+        </div>
+      </div>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#planos">Planos</a>
-      <a href="#quem-somos">Quem Somos</a>
       <a href="#perguntas">FAQ</a>
-      <a href="#contato">Contato</a>
     </nav>
-
-    <!-- Ações desktop -->
     <div class="navbar__actions">
       <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
       <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Criar conta grátis</a>
     </div>
-
-    <!-- Hambúrguer mobile -->
     <button class="navbar__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
-
-  <!-- Menu mobile -->
   <nav class="navbar__mobile" id="mobile-menu" aria-label="Menu mobile">
-    <a href="#funcionalidades">Funcionalidades</a>
-    <a href="#como-funciona">Como Funciona</a>
+    <a href="/" aria-current="page">Início</a>
+    <details class="navbar__group">
+      <summary>Módulos <svg class="navmenu__caret" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg></summary>
+      <p class="navbar__group-title">Vendas online</p>
+      <a href="/modulos/cardapio-digital.html">Cardápio digital</a>
+      <a href="/modulos/link-de-pedidos.html">Pedidos pelo seu link</a>
+      <a href="/modulos/delivery-retirada.html">Delivery, retirada e salão</a>
+      <a href="/modulos/pagamentos.html">Pagamentos PIX e cartão</a>
+      <a href="/modulos/agendamento-pausas.html">Agendamento e pausas</a>
+      <a href="/modulos/aceite-de-pedidos.html">Aceite com alarme</a>
+      <p class="navbar__group-title">Operação e atendimento</p>
+      <a href="/modulos/pdv.html">PDV, mesas e caixa</a>
+      <a href="/modulos/filas-cozinha-bar-entrega.html">Filas de cozinha, bar e entrega</a>
+      <a href="/modulos/equipe-permissoes.html">Equipe e permissões</a>
+      <a href="/modulos/marketplaces.html">iFood e 99Food</a>
+      <p class="navbar__group-title">Gestão e financeiro</p>
+      <a href="/modulos/dashboard-relatorios.html">Dashboard e estoque</a>
+      <a href="/modulos/itens-vendidos.html">Itens vendidos</a>
+      <a href="/modulos/carteira.html">Carteira financeira</a>
+      <a href="/modulos/nota-fiscal.html">Nota fiscal (NFC-e)</a>
+      <a class="navbar__group-all" href="/modulos/">Ver todos os módulos</a>
+    </details>
+    <a href="#como-funciona">Como funciona</a>
     <a href="#planos">Planos</a>
-    <a href="#quem-somos">Quem Somos</a>
     <a href="#perguntas">FAQ</a>
-    <a href="#contato">Contato</a>
     <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
     <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Criar conta grátis</a>
   </nav>
@@ -1197,7 +1267,7 @@
       <!-- Marca -->
       <div class="footer__brand">
         <a href="/" class="footer__logo" aria-label="Veddi">
-          <img src="assets/images/veddi_logo_sem_fundo.png" alt="Veddi" />
+          <img src="assets/images/veddi_logo_sem_fundo.png" alt="Veddi" width="1089" height="865" loading="lazy" decoding="async" />
         </a>
         <p class="footer__brand-desc">Plataforma completa para restaurantes, lanchonetes e delivery venderem pelo canal próprio.</p>
         <div class="footer__social">
@@ -1271,5 +1341,6 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/nav.js" defer></script>
 </body>
 </html>

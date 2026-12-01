@@ -27,6 +27,7 @@ ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(en
 IMAGES = json.loads((Path(__file__).resolve().parent / "images.json").read_text(encoding="utf-8"))
 BASE = "https://veddi.com.br"
 OG_IMAGE = BASE + "/assets/images/og-image.png"
+LOGO = BASE + "/assets/images/veddi_logo_2.png"
 
 GROUP_OF = {s: g for g in GROUPS for s in g["slugs"]}
 TAG_CARD = {"addon": "Add-on", "included": "Incluído no PDV", "soon": "Em breve", "partial": "Keeta em breve"}
@@ -100,26 +101,53 @@ def landing_block():
 
 
 # ───────────────────────── shared chrome ─────────────────────────
+# Links da top bar (ordem do funil: o que é → como começa → quanto custa → dúvidas).
+# "Quem Somos" e "Contato" ficam só no rodapé; o contato rápido é o botão flutuante do WhatsApp.
 NAV_LINKS = [
-    ("/#funcionalidades", "Funcionalidades"),
-    ("/#como-funciona", "Como Funciona"),
-    ("/#planos", "Planos"),
-    ("/#quem-somos", "Quem Somos"),
-    ("/#perguntas", "FAQ"),
-    ("/#contato", "Contato"),
+    ("como-funciona", "Como funciona"),
+    ("planos", "Planos"),
+    ("perguntas", "FAQ"),
 ]
+CARET = '<svg class="navmenu__caret" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>'
 
 
-def header_html():
-    desk = "\n      ".join(f'<a href="{h}">{t}</a>' for h, t in NAV_LINKS)
-    mob = "\n    ".join(f'<a href="{h}">{t}</a>' for h, t in NAV_LINKS)
-    return f'''<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<header class="navbar">
+def header_html(anchor="/", assets="/", active=False, home=False):
+    """Top bar. anchor: prefixo das âncoras da landing ("" no index, "/" nas outras páginas).
+    assets: prefixo dos arquivos ("" nas páginas da raiz, "/" nas demais)."""
+    col_blocks = []
+    mob_blocks = []
+    for g in GROUPS:
+        links = "\n".join(f'              <a href="{url(sl)}">{e(MODULES[sl]["short"])}</a>' for sl in g["slugs"])
+        col_blocks.append(
+            '            <div class="navmenu__col">\n'
+            f'              <p class="navmenu__title">{e(g["title"])}</p>\n{links}\n'
+            '            </div>'
+        )
+        mlinks = "\n".join(f'      <a href="{url(sl)}">{e(MODULES[sl]["short"])}</a>' for sl in g["slugs"])
+        mob_blocks.append(f'      <p class="navbar__group-title">{e(g["title"])}</p>\n{mlinks}')
+    cols = "\n".join(col_blocks)
+    mob_groups = "\n".join(mob_blocks)
+    desk = "\n      ".join(f'<a href="{anchor}#{h}">{t}</a>' for h, t in NAV_LINKS)
+    mob = "\n    ".join(f'<a href="{anchor}#{h}">{t}</a>' for h, t in NAV_LINKS)
+    act = " is-active" if active else ""
+    cur = ' aria-current="page"' if home else ""
+    opened = " open" if active else ""
+    return f"""<header class="navbar">
   <div class="container navbar__inner">
     <a href="/" class="navbar__logo" aria-label="Veddi — Página inicial">
-      <img src="/assets/images/veddi_logo_2.png" alt="Veddi" />
+      <img src="{assets}assets/images/veddi_logo_2.png" alt="Veddi" width="4000" height="1433" decoding="async" />
     </a>
     <nav class="navbar__links" aria-label="Navegação principal">
+      <a href="/"{cur}>Início</a>
+      <div class="navmenu">
+        <button class="navmenu__trigger{act}" type="button" aria-expanded="false" aria-controls="navmenu-panel">Módulos {CARET}</button>
+        <div class="navmenu__panel" id="navmenu-panel" hidden>
+          <div class="navmenu__cols">
+{cols}
+          </div>
+          <a class="navmenu__all" href="/modulos/">Ver todos os módulos {ARROW}</a>
+        </div>
+      </div>
       {desk}
     </nav>
     <div class="navbar__actions">
@@ -131,11 +159,35 @@ def header_html():
     </button>
   </div>
   <nav class="navbar__mobile" id="mobile-menu" aria-label="Menu mobile">
+    <a href="/"{cur}>Início</a>
+    <details class="navbar__group"{opened}>
+      <summary>Módulos {CARET}</summary>
+{mob_groups}
+      <a class="navbar__group-all" href="/modulos/">Ver todos os módulos</a>
+    </details>
     {mob}
     <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
     <a href="{SIGNUP}" class="btn btn-primary">Criar conta grátis</a>
   </nav>
-</header>'''
+</header>"""
+
+
+SKIP = '<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>\n'
+
+
+def sync_headers():
+    """Mantém a top bar igual no index e nas páginas legais (que têm cópia própria do HTML)."""
+    targets = {"index.html": ("", "", True), "termos-de-uso.html": ("/", "", False), "politica-privacidade.html": ("/", "", False),
+               "politica-cancelamento.html": ("/", "", False), "politica-entrega.html": ("/", "", False)}
+    for name, (anchor, assets, home) in targets.items():
+        path = ROOT / name
+        html = path.read_text(encoding="utf-8")
+        html, n = re.subn(r'<header class="navbar">.*?</header>', lambda _: header_html(anchor, assets, home=home), html, count=1, flags=re.S)
+        if n != 1:
+            sys.exit(f"top bar não encontrada em {name}")
+        if "assets/js/nav.js" not in html:
+            html = re.sub(r'(<script src="assets/js/main\.js[^"]*"></script>)', r'\1\n<script src="assets/js/nav.js" defer></script>', html, count=1)
+        path.write_text(html, encoding="utf-8")
 
 
 def footer_html():
@@ -158,7 +210,7 @@ def head_html(title, description, path, extra_ld=""):
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{e(title)}</title>
   <meta name="description" content="{ea(description)}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Veddi" />
   <meta name="theme-color" content="#7A00A3" />
   <link rel="canonical" href="{canonical}" />
@@ -170,16 +222,23 @@ def head_html(title, description, path, extra_ld=""):
   <meta property="og:title" content="{ea(title)}" />
   <meta property="og:description" content="{ea(description)}" />
   <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image:secure_url" content="{OG_IMAGE}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Veddi — sistema para restaurantes, delivery e PDV" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@veddibrasil" />
   <meta name="twitter:title" content="{ea(title)}" />
   <meta name="twitter:description" content="{ea(description)}" />
   <meta name="twitter:image" content="{OG_IMAGE}" />
+  <meta name="twitter:image:alt" content="Veddi — sistema para restaurantes, delivery e PDV" />
 {extra_ld}
   <link rel="icon" type="image/png" href="/assets/images/favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/ffavicon.svg" />
-  <link rel="shortcut icon" href="/assets/images/favicon/ffavicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/fapple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -187,15 +246,77 @@ def head_html(title, description, path, extra_ld=""):
 </head>'''
 
 
-def breadcrumb_ld(items):
-    data = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p}
-            for i, (n, p) in enumerate(items)
-        ],
-    }
+def page_ld(title, description, path, items, page_type="WebPage", item_list=None):
+    """Dados estruturados compartilhados pelas páginas de módulos."""
+    canonical = BASE + path
+    breadcrumb_id = canonical + "#breadcrumb"
+    graph = [
+        {
+            "@type": "Organization",
+            "@id": BASE + "/#organization",
+            "name": "Veddi",
+            "url": BASE + "/",
+            "logo": {"@type": "ImageObject", "url": LOGO},
+        },
+        {
+            "@type": "WebSite",
+            "@id": BASE + "/#website",
+            "url": BASE + "/",
+            "name": "Veddi",
+            "inLanguage": "pt-BR",
+            "publisher": {"@id": BASE + "/#organization"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": breadcrumb_id,
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": name, "item": BASE + item_path}
+                for i, (name, item_path) in enumerate(items)
+            ],
+        },
+        {
+            "@type": page_type,
+            "@id": canonical + "#webpage",
+            "url": canonical,
+            "name": title,
+            "description": description,
+            "inLanguage": "pt-BR",
+            "isPartOf": {"@id": BASE + "/#website"},
+            "about": {
+                "@type": "SoftwareApplication",
+                "@id": BASE + "/#software",
+                "name": "Veddi",
+                "url": BASE + "/",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+            },
+            "breadcrumb": {"@id": breadcrumb_id},
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": OG_IMAGE,
+                "width": 1200,
+                "height": 630,
+            },
+        },
+    ]
+    if item_list:
+        list_id = canonical + "#modules"
+        graph[-1]["mainEntity"] = {"@id": list_id}
+        graph.append({
+            "@type": "ItemList",
+            "@id": list_id,
+            "numberOfItems": len(item_list),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": MODULES[slug]["title"],
+                    "url": BASE + url(slug),
+                }
+                for i, slug in enumerate(item_list)
+            ],
+        })
+    data = {"@context": "https://schema.org", "@graph": graph}
     return '  <script type="application/ld+json">\n  ' + json.dumps(data, ensure_ascii=False, indent=2).replace("\n", "\n  ") + "\n  </script>"
 
 
@@ -223,6 +344,7 @@ TAIL = '''
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
 </html>
@@ -405,9 +527,9 @@ def module_page(slug):
 
     cta = m.get("cta") or {"text": "", "href": ""}
     return (
-        head_html(title, description, path, breadcrumb_ld(crumbs))
+        head_html(title, description, path, page_ld(title, description, path, crumbs))
         + "\n<body>\n\n"
-        + header_html()
+        + SKIP + header_html(active=True)
         + '\n\n<main id="conteudo">\n'
         + hero + "\n\n" + body_sections + "\n\n" + cta_banner(soon, cta)
         + "\n</main>\n\n"
@@ -417,8 +539,8 @@ def module_page(slug):
 
 
 def hub_page():
-    title = "Módulos e funcionalidades — Veddi"
-    description = "Conheça cada módulo do Veddi: cardápio digital, pagamentos PIX e cartão, PDV, nota fiscal, filas de cozinha, relatórios, carteira e integrações."
+    title = "Módulos para restaurantes e delivery | Veddi"
+    description = "Conheça os módulos do Veddi: cardápio digital, pedidos online, pagamentos, PDV, filas de produção, relatórios, carteira e nota fiscal."
     crumbs = [("Início", "/"), ("Módulos", "/modulos/")]
     hero = f'''<section class="mod-hero mod-hero--hub">
   <div class="container">
@@ -442,9 +564,21 @@ def hub_page():
   </div>
 </section>'''
     return (
-        head_html(title, description, "/modulos/", breadcrumb_ld(crumbs))
+        head_html(
+            title,
+            description,
+            "/modulos/",
+            page_ld(
+                title,
+                description,
+                "/modulos/",
+                crumbs,
+                page_type="CollectionPage",
+                item_list=[slug for group in GROUPS for slug in group["slugs"]],
+            ),
+        )
         + "\n<body>\n\n"
-        + header_html()
+        + SKIP + header_html(active=True)
         + '\n\n<main id="conteudo">\n'
         + hero + "\n\n" + body + "\n\n" + cta_banner(False, {})
         + "\n</main>\n\n"
@@ -470,6 +604,7 @@ def main():
             old.unlink()
     (ROOT / "modulos" / "index.html").write_text(hub_page(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    sync_headers()
 
     index_path = ROOT / "index.html"
     index = index_path.read_text(encoding="utf-8")
