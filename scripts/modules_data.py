@@ -39,9 +39,9 @@ GROUPS = [
     {
         "id": "gestao",
         "title": "Gestão e financeiro",
-        "lead": "Números, dinheiro e nota fiscal sob controle.",
-        "cols": 4,
-        "slugs": ["dashboard-relatorios", "itens-vendidos", "carteira", "nota-fiscal"],
+        "lead": "Números, estoque de insumos, dinheiro e nota fiscal sob controle.",
+        "cols": 3,
+        "slugs": ["dashboard-relatorios", "estoque-geral", "itens-vendidos", "carteira", "nota-fiscal"],
     },
 ]
 
@@ -303,6 +303,7 @@ MODULES = {
             "Registro de consumo de funcionário",
             "Impressão de comandas e recibos direto na sua impressora local, com vias separadas para cozinha e bar",
             "Filas de cozinha, bar e entrega",
+            "No combo com o Módulo Fiscal, libera o Estoque Geral gratuitamente",
         ],
         "extra": {
             "id": "garcom",
@@ -524,12 +525,49 @@ MODULES = {
             "Lote mensal para o escritório de contabilidade",
             "CPF ou CNPJ na nota, quando o cliente pede",
             "Emissão feita por meio do provedor fiscal Focus NFe",
+            "No combo com o PDV, libera o Estoque Geral gratuitamente",
         ],
         "note": {
             "title": "Responsabilidade fiscal",
             "text": "A empresa é responsável pela correção dos seus dados fiscais: regime tributário, inscrição estadual, certificado digital, credenciamento na Secretaria da Fazenda, tributação e cadastro fiscal dos produtos. Notas rejeitadas ou pendentes devem ser corrigidas pela empresa, e a emissão automática pode ser pausada após rejeições seguidas. O Veddi não presta consultoria contábil ou tributária.",
         },
-        "related": ["pagamentos", "pdv", "carteira"],
+        "related": ["pagamentos", "pdv", "estoque-geral"],
+    },
+
+    "estoque-geral": {
+        "short": "Estoque Geral",
+        "title": "Estoque Geral: insumos, fichas técnicas, NF-e e CMV",
+        "blurb": "Controle ingredientes, embalagens, compras por XML, contagem e custo real.",
+        "tag": {"text": "Add-on · R$49/mês · Grátis com PDV + Fiscal", "kind": "addon"},
+        "lead": "Controle insumos e embalagens com fichas técnicas, importação de XML NF-e, contagem pelo celular, lista de compras e CMV real × teórico.",
+        "shots": [
+            {"file": "estoque", "kind": "wide",
+             "title": "Insumos e revenda no mesmo painel",
+             "text": "Acompanhe saldo por filial, estoque mínimo, ideal e alertas automáticos. O Estoque Geral se integra diretamente ao cardápio, ao PDV e aos pedidos online.",
+             "alt": "Tela de controle de estoque do painel Veddi com produtos, quantidades, mínimos e status de alerta."},
+        ],
+        "steps": [
+            ("Cadastre insumos ou use uma lista pronta", "Comece em minutos com kits prontos por segmento (hamburgueria, pizzaria, embalagens, limpeza) ou importe sua planilha CSV."),
+            ("Monte as fichas técnicas", "Vincule cada produto e adicional aos insumos consumidos, separando regras de viagem e salão e embalagens por pedido."),
+            ("Lance entradas por XML ou leitor", "Importe XML de NF-e (ou receba automaticamente pela Focus NFe) e confira com leitor USB, Bluetooth ou câmera do celular."),
+            ("Acompanhe compras, perdas e CMV", "Gere a lista de compras por fornecedor no WhatsApp, faça contagens cegas e compare CMV real × teórico e margem por produto."),
+        ],
+        "features": [
+            "Cadastro de insumos (ingredientes, embalagens, descartáveis e limpeza) por filial",
+            "Fichas técnicas por produto, adicional e contexto (viagem ou salão), com cópia em lote",
+            "Baixa automática de insumos a cada pedido no chat, PDV, totem e marketplaces",
+            "Auto-pausa opcional de produtos quando um insumo crítico zera",
+            "Importação de XML NF-e, conferência por código de barras e atualização do custo médio",
+            "Contagem física (inclusive cega), registro de perdas e transferência entre filiais",
+            "Lista de compras automática por fornecedor com envio por WhatsApp",
+            "Relatório de consumo, perdas, margem por produto e CMV real × teórico (com exportação CSV)",
+            "R$49/mês avulso ou incluso gratuitamente ao contratar PDV + Módulo Fiscal",
+        ],
+        "note": {
+            "title": "Grátis no combo PDV + Fiscal",
+            "text": "Empresas com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.",
+        },
+        "related": ["dashboard-relatorios", "pdv", "nota-fiscal"],
     },
 
     "marketplaces": {

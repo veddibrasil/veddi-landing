@@ -128,6 +128,13 @@
         "price": "149",
         "priceCurrency": "BRL",
         "description": "Add-on de emissão automática de NFC-e, disponível em qualquer plano"
+      },
+      {
+        "@type": "Offer",
+        "name": "Módulo Estoque Geral",
+        "price": "49",
+        "priceCurrency": "BRL",
+        "description": "Add-on de controle de insumos, fichas técnicas, entradas por XML NF-e, lista de compras e CMV. Grátis ao contratar PDV + Módulo Fiscal"
       }
     ]
   }
@@ -331,6 +338,7 @@
             <div class="navmenu__col">
               <p class="navmenu__title">Gestão e financeiro</p>
               <a href="/modulos/dashboard-relatorios.html">Dashboard e estoque</a>
+              <a href="/modulos/estoque-geral.html">Estoque Geral</a>
               <a href="/modulos/itens-vendidos.html">Itens vendidos</a>
               <a href="/modulos/carteira.html">Carteira financeira</a>
               <a href="/modulos/nota-fiscal.html">Nota fiscal (NFC-e)</a>
@@ -369,6 +377,7 @@
       <a href="/modulos/marketplaces.html">iFood e 99Food</a>
       <p class="navbar__group-title">Gestão e financeiro</p>
       <a href="/modulos/dashboard-relatorios.html">Dashboard e estoque</a>
+      <a href="/modulos/estoque-geral.html">Estoque Geral</a>
       <a href="/modulos/itens-vendidos.html">Itens vendidos</a>
       <a href="/modulos/carteira.html">Carteira financeira</a>
       <a href="/modulos/nota-fiscal.html">Nota fiscal (NFC-e)</a>
@@ -549,9 +558,9 @@
     <div class="modules-group">
       <div class="modules-group__head">
         <h3 class="modules-group__title">Gestão e financeiro</h3>
-        <p class="modules-group__lead">Números, dinheiro e nota fiscal sob controle.</p>
+        <p class="modules-group__lead">Números, estoque de insumos, dinheiro e nota fiscal sob controle.</p>
       </div>
-      <div class="modules-grid modules-grid--4">
+      <div class="modules-grid modules-grid--3">
         <a class="module-card fade-in" href="/modulos/dashboard-relatorios.html">
           <div class="module-card__top">
             <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></div>
@@ -559,6 +568,15 @@
           </div>
           <h4 class="module-card__title">Dashboard e estoque</h4>
           <p class="module-card__desc">Pedidos do dia, faturamento e estoque em tempo real.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/estoque-geral.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">Estoque Geral</h4>
+          <p class="module-card__desc">Controle ingredientes, embalagens, compras por XML, contagem e custo real.</p>
           <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
         <a class="module-card fade-in" href="/modulos/itens-vendidos.html">
@@ -949,6 +967,12 @@
           <p class="addon-card__price"><strong>R$99</strong>/mês</p>
           <span class="module-card__link">Conhecer o Garçom <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
+        <a class="addon-card fade-in" href="/modulos/estoque-geral.html">
+          <h4 class="addon-card__title">Estoque Geral</h4>
+          <p class="addon-card__desc">Insumos, fichas técnicas, entrada por XML NF-e, contagem, lista de compras e CMV. Grátis no combo PDV + Fiscal.</p>
+          <p class="addon-card__price"><strong>R$49</strong>/mês</p>
+          <span class="module-card__link">Conhecer o Estoque Geral <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
       </div>
     </div>
 
@@ -972,7 +996,7 @@
     </div>
 
     <p class="pricing__footnote">
-      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV, Garçom e Fiscal cobrados à parte, em qualquer plano
+      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV, Garçom, Fiscal e Estoque Geral (grátis no combo PDV + Fiscal) disponíveis em qualquer plano
     </p>
   </div>
 </section>
