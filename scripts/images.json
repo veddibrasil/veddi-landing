@@ -126,5 +126,33 @@
  "relatorio-pedidos": [
   1184,
   760
+ ],
+ "totem-cardapio": [
+  540,
+  960
+ ],
+ "totem-inicio": [
+  540,
+  960
+ ],
+ "totem-pagamento": [
+  540,
+  960
+ ],
+ "totem-painel": [
+  1184,
+  624
+ ],
+ "totem-senha": [
+  540,
+  960
+ ],
+ "rede-comparativo": [
+  1200,
+  419
+ ],
+ "rede-relatorio": [
+  1240,
+  875
  ]
 }

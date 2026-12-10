@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistema para Restaurantes com Delivery e PDV | Veddi</title>
 
-  <meta name="description" content="Cardápio digital, pedidos online, PIX automático, PDV, comandas, filas de produção, nota fiscal e gestão para restaurantes. Comece grátis." />
+  <meta name="description" content="Sistema para restaurantes sem comissão: cardápio digital, pedidos pelo seu link, PIX automático, PDV com comandas, totem, NFC-e e estoque. Teste 7 dias grátis." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Veddi" />
   <meta name="theme-color" content="#7A00A3" />
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Veddi" />
   <meta property="og:title" content="Sistema para Restaurantes com Delivery e PDV | Veddi" />
-  <meta property="og:description" content="Cardápio digital, pedidos online, PIX automático, PDV, comandas, nota fiscal e gestão para restaurantes em uma só plataforma." />
+  <meta property="og:description" content="Venda pelo seu link sem comissão e opere salão, cozinha, caixa e nota fiscal no mesmo sistema. Teste 7 dias grátis." />
   <meta property="og:image" content="https://veddi.com.br/assets/images/og-image.png" />
   <meta property="og:image:secure_url" content="https://veddi.com.br/assets/images/og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@veddibrasil" />
   <meta name="twitter:title" content="Sistema para Restaurantes com Delivery e PDV | Veddi" />
-  <meta name="twitter:description" content="Cardápio digital, pedidos online, PIX automático, PDV, nota fiscal e gestão para restaurantes. Comece grátis." />
+  <meta name="twitter:description" content="Venda pelo seu link sem comissão e opere salão, cozinha, caixa e nota fiscal no mesmo sistema. Teste 7 dias grátis." />
   <meta name="twitter:image" content="https://veddi.com.br/assets/images/og-image.png" />
   <meta name="twitter:image:alt" content="Veddi — sistema para restaurantes, delivery e PDV" />
 
@@ -89,31 +89,17 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "Free",
-        "price": "0",
+        "name": "VEDDI",
+        "price": "99",
         "priceCurrency": "BRL",
-        "description": "50 pedidos por mês, 1 filial, cardápio digital e PIX"
-      },
-      {
-        "@type": "Offer",
-        "name": "Essencial",
-        "price": "59",
-        "priceCurrency": "BRL",
-        "description": "Pedidos ilimitados, 1 filial, todas as funcionalidades, suporte por chat"
-      },
-      {
-        "@type": "Offer",
-        "name": "Pro",
-        "price": "119",
-        "priceCurrency": "BRL",
-        "description": "Pedidos ilimitados, até 3 filiais, todas as funcionalidades, suporte prioritário"
+        "description": "Plano mensal com 1 filial inclusa e R$79 por filial a mais, sem limite. Pedidos ilimitados e 7 dias de teste grátis"
       },
       {
         "@type": "Offer",
         "name": "PDV",
         "price": "99",
         "priceCurrency": "BRL",
-        "description": "Add-on de PDV com mesas, comandas, caixa e split de pagamento, disponível em qualquer plano"
+        "description": "Add-on por filial: PDV com mesas, comandas, caixa e divisão de pagamento"
       },
       {
         "@type": "Offer",
@@ -127,14 +113,28 @@
         "name": "Módulo Fiscal",
         "price": "149",
         "priceCurrency": "BRL",
-        "description": "Add-on de emissão automática de NFC-e, disponível em qualquer plano"
+        "description": "Add-on por filial: emissão automática de NFC-e"
       },
       {
         "@type": "Offer",
         "name": "Módulo Estoque Geral",
         "price": "49",
         "priceCurrency": "BRL",
-        "description": "Add-on de controle de insumos, fichas técnicas, entradas por XML NF-e, lista de compras e CMV. Grátis ao contratar PDV + Módulo Fiscal"
+        "description": "Add-on de controle de insumos, fichas técnicas, entradas por XML NF-e, lista de compras e CMV. Grátis na filial com PDV + Módulo Fiscal"
+      },
+      {
+        "@type": "Offer",
+        "name": "Módulo Totem",
+        "price": "199",
+        "priceCurrency": "BRL",
+        "description": "Add-on por filial: totem de autoatendimento, até 3 aparelhos, com painel de senhas"
+      },
+      {
+        "@type": "Offer",
+        "name": "Maquininha integrada",
+        "price": "60",
+        "priceCurrency": "BRL",
+        "description": "Valor mensal por maquininha vinculada ao PDV ou ao totem"
       }
     ]
   }
@@ -148,7 +148,7 @@
     "@id": "https://veddi.com.br/#webpage",
     "url": "https://veddi.com.br/",
     "name": "Sistema para Restaurantes com Delivery e PDV | Veddi",
-    "description": "Cardápio digital, pedidos online, PIX automático, PDV, comandas, filas de produção, nota fiscal e gestão para restaurantes. Comece grátis.",
+    "description": "Sistema para restaurantes sem comissão: cardápio digital, pedidos pelo seu link, PIX automático, PDV com comandas, totem, NFC-e e estoque. Teste 7 dias grátis.",
     "inLanguage": "pt-BR",
     "isPartOf": { "@id": "https://veddi.com.br/#website" },
     "about": { "@id": "https://veddi.com.br/#software" },
@@ -166,13 +166,14 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://veddi.com.br/#faq",
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "O que é a taxa de setup de R$99?",
+        "name": "O que é a taxa de ativação de R$99?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "É uma taxa única de ativação cobrada ao contratar o plano Essencial ou PRO. Ela cobre a configuração inicial da sua loja e a integração de pagamentos. O plano Free não tem taxa de setup. Não existe cobrança recorrente dessa taxa."
+          "text": "É uma taxa única cobrada junto com a primeira mensalidade, ao assinar depois do teste grátis. Ela cobre a ativação da conta e a integração de pagamentos. Não se repete e não é cobrada por filial."
         }
       },
       {
@@ -180,7 +181,7 @@
         "name": "Posso cancelar minha assinatura a qualquer momento?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim. Não existe fidelidade ou contrato de longo prazo. Você pode cancelar a assinatura quando quiser, direto pelo painel, sem burocracia."
+          "text": "Sim. Não existe fidelidade ou contrato de longo prazo. Você cancela quando quiser, direto pelo painel, e a loja continua no ar até o fim do período já pago."
         }
       },
       {
@@ -193,18 +194,26 @@
       },
       {
         "@type": "Question",
-        "name": "O plano Free tem alguma limitação importante?",
+        "name": "Como funciona o teste grátis?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O plano Free suporta até 50 pedidos por mês e cobra 1% sobre o valor de cada pedido. Não tem taxa de setup nem mensalidade. É ideal para quem está começando e quer validar o negócio. Quando crescer, é fácil migrar para um plano pago com pedidos ilimitados e 0% de taxa."
+          "text": "São 7 dias desde o cadastro, sem cartão de crédito, com 1 filial e pedidos ilimitados. Os módulos pagos são liberados depois da assinatura. Se você não assinar até o fim do teste, a loja é suspensa e os dados ficam salvos."
         }
       },
       {
         "@type": "Question",
-        "name": "Como funciona o suporte a múltiplas filiais?",
+        "name": "Como funciona a cobrança por filial?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No plano PRO você pode cadastrar até 3 filiais em uma única conta. Cada filial tem seu próprio cardápio, horários de funcionamento, configurações de entrega e usuários independentes. Você gerencia tudo a partir de um painel unificado com controle de papéis por filial."
+          "text": "O plano VEDDI custa R$99 por mês com 1 filial e R$79 por mês a cada filial a mais, sem limite. Com 3 filiais, por exemplo, são R$257 por mês. Ao adicionar uma filial no meio do ciclo, o valor proporcional é mostrado antes da confirmação. O cardápio é da rede e cada filial escolhe o que vende, com horários, entrega, caixa e equipe próprios, em um painel unificado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Consigo ver todas as filiais juntas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O painel de pedidos mostra todas as filiais e todos os canais, e o dashboard tem o comparativo de filiais, com faturamento, pedidos, ticket médio e cancelados de cada unidade em hoje, 7 ou 30 dias, contra o período anterior. Gerentes e equipe veem só a filial onde trabalham. Veja como funciona para redes."
         }
       },
       {
@@ -220,7 +229,7 @@
         "name": "O Veddi tem PDV para atendimento presencial?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim. O PDV é um add-on disponível em qualquer plano por R$99/mês. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local."
+          "text": "Sim. O PDV é um add-on de R$99/mês por filial. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local."
         }
       },
       {
@@ -228,7 +237,7 @@
         "name": "Como funciona a emissão de nota fiscal no Veddi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O Módulo Fiscal é um add-on de R$149/mês que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual."
+          "text": "O Módulo Fiscal é um add-on de R$149/mês por filial que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual."
         }
       },
       {
@@ -276,7 +285,7 @@
         "name": "Posso dar acesso à minha equipe?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Um mesmo login pode operar mais de uma empresa."
+          "text": "Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Cada pessoa tem o próprio login e vê só o que a função dela permite."
         }
       },
       {
@@ -284,7 +293,55 @@
         "name": "O Veddi integra com iFood e 99Food?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sim. Você conecta a loja de cada filial e recebe os pedidos do iFood e da 99Food no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Está disponível em planos pagos ou com algum add-on contratado, e a conexão depende da aprovação de cada plataforma. A integração com a Keeta está em finalização: fale com a gente para entrar na lista."
+          "text": "Sim. Você conecta a loja de cada filial e recebe os pedidos do iFood e da 99Food no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Está incluída no plano, sem add-on, e a conexão depende da aprovação de cada plataforma. A integração com a Keeta está em finalização: fale com a gente para entrar na lista."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona no celular, no tablet e no computador?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O Veddi roda no navegador, sem instalar nada: o painel e o PDV no computador ou tablet, as filas de cozinha, bar e entrega e o garçom no celular, e o cliente pede pelo celular a partir do seu link."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como funciona a maquininha integrada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O PDV e o totem enviam o valor para a maquininha e recebem a confirmação do pagamento, sem digitar nada. Custa R$60 por mês por maquininha, exige o PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que o garçom consegue fazer pelo celular?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Com o Módulo Garçom (R$99/mês por filial, requer o PDV), o garçom abre comandas e lança itens com adicionais e observações, e o pedido vai direto para as filas de cozinha e bar. O fechamento da conta fica com o caixa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que eu preciso para usar o totem?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Um aparelho com tela de toque (tablet, totem Android ou computador) com navegador. O módulo custa R$199/mês por filial, com até 3 totens. Para cobrar cartão no totem, use a maquininha integrada; também dá para o cliente pagar no caixa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso imprimir comandas e recibos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Com o PDV, cada filial cadastra as suas impressoras térmicas, por rede ou USB, uma por estação, com vias separadas para cozinha e bar. O computador que imprime usa o programa gratuito QZ Tray."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Os dados dos meus clientes ficam comigo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Os dados de quem pede pelo seu link pertencem ao seu negócio. O Veddi os processa como operador, só para viabilizar os pedidos, conforme a LGPD e a nossa Política de Privacidade."
         }
       }
     ]
@@ -300,7 +357,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="preload" as="image" href="assets/images/modulos/aceite-kanban.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -331,6 +389,9 @@
             <div class="navmenu__col">
               <p class="navmenu__title">Operação e atendimento</p>
               <a href="/modulos/pdv.html">PDV, mesas e caixa</a>
+              <a href="/modulos/garcom.html">Garçom no celular</a>
+              <a href="/modulos/maquininha.html">Maquininha integrada</a>
+              <a href="/modulos/totem.html">Totem de autoatendimento</a>
               <a href="/modulos/filas-cozinha-bar-entrega.html">Filas de cozinha, bar e entrega</a>
               <a href="/modulos/equipe-permissoes.html">Equipe e permissões</a>
               <a href="/modulos/marketplaces.html">iFood e 99Food</a>
@@ -347,13 +408,14 @@
           <a class="navmenu__all" href="/modulos/">Ver todos os módulos <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
         </div>
       </div>
+      <a href="/segmentos/rede-de-restaurantes.html">Para redes</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#planos">Planos</a>
       <a href="#perguntas">FAQ</a>
     </nav>
     <div class="navbar__actions">
       <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
-      <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Criar conta grátis</a>
+      <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Testar 7 dias grátis</a>
     </div>
     <button class="navbar__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -372,6 +434,9 @@
       <a href="/modulos/aceite-de-pedidos.html">Aceite com alarme</a>
       <p class="navbar__group-title">Operação e atendimento</p>
       <a href="/modulos/pdv.html">PDV, mesas e caixa</a>
+      <a href="/modulos/garcom.html">Garçom no celular</a>
+      <a href="/modulos/maquininha.html">Maquininha integrada</a>
+      <a href="/modulos/totem.html">Totem de autoatendimento</a>
       <a href="/modulos/filas-cozinha-bar-entrega.html">Filas de cozinha, bar e entrega</a>
       <a href="/modulos/equipe-permissoes.html">Equipe e permissões</a>
       <a href="/modulos/marketplaces.html">iFood e 99Food</a>
@@ -383,11 +448,12 @@
       <a href="/modulos/nota-fiscal.html">Nota fiscal (NFC-e)</a>
       <a class="navbar__group-all" href="/modulos/">Ver todos os módulos</a>
     </details>
+    <a href="/segmentos/rede-de-restaurantes.html">Para redes</a>
     <a href="#como-funciona">Como funciona</a>
     <a href="#planos">Planos</a>
     <a href="#perguntas">FAQ</a>
     <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
-    <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Criar conta grátis</a>
+    <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Testar 7 dias grátis</a>
   </nav>
 </header>
 
@@ -397,37 +463,102 @@
      HERO
 ═════════════════════════════════ -->
 <section class="hero" aria-label="Apresentação">
-  <!-- Blobs decorativos -->
-  <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
-  <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-  <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+  <div class="container hero__inner hero__inner--split">
+    <div class="hero__copy">
+      <div class="hero__badge">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        Sistema para restaurantes, lanchonetes e delivery
+      </div>
 
-  <div class="container hero__inner">
-    <div class="hero__badge" aria-hidden="true">
-      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-      Para restaurantes, lanchonetes e delivery
+      <h1 class="hero__title">
+        Venda pelo seu link,<br/>
+        <span>sem comissão.</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Cardápio digital, pedidos online com PIX confirmado sozinho, PDV com mesas e comandas, totem, nota fiscal e estoque. Salão, cozinha, caixa e delivery no mesmo sistema, por um preço fixo.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="https://app.veddi.com.br/cadastro" class="btn btn-white">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          Testar 7 dias grátis
+        </a>
+        <a href="#planos" class="btn btn-outline-white">Ver planos e preços</a>
+      </div>
+
+      <ul class="hero__micro" aria-label="Condições do teste">
+        <li>Sem cartão de crédito</li>
+        <li>Cadastro em menos de 5 minutos</li>
+        <li>Cancele quando quiser</li>
+      </ul>
     </div>
 
-    <h1 class="hero__title">
-      Seu negócio de alimentação<br/>
-      <span>online em minutos.</span>
-    </h1>
-
-    <p class="hero__subtitle">
-      Cardápio digital, pedidos pelo seu link exclusivo, PIX automático, PDV com mesas e comandas, emissão de nota fiscal e carteira financeira — tudo em um só lugar.
-    </p>
-
-    <div class="hero__ctas">
-      <a href="https://app.veddi.com.br/cadastro" class="btn btn-white">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-        Criar conta grátis
-      </a>
-      <a href="#planos" class="btn btn-outline-white">Ver planos e preços</a>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__screen">
+        <span class="shot__bar"><i></i><i></i><i></i></span>
+        <img src="assets/images/modulos/aceite-kanban.webp" alt="" width="1184" height="560" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero__phone">
+        <img src="assets/images/modulos/cardapio-chat.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" />
+      </div>
+      <div class="hero__toast">
+        <span class="hero__toast-dot"></span>
+        <span><strong>Pedido pago</strong> PIX confirmado</span>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="hero__social-proof" aria-label="Prova social">
-      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
-      Cadastro em <span class="text-orange">menos de 5 minutos</span> · Sem cartão de crédito
+<!-- ════════════════════════════════
+     PROVA (fatos do produto, sem números inventados)
+═════════════════════════════════ -->
+<section class="proof" aria-label="Por que o Veddi">
+  <div class="container">
+    <ul class="proof__list">
+      <li><strong>0%</strong><span>de comissão por pedido</span></li>
+      <li><strong>Ilimitados</strong><span>pedidos em qualquer filial</span></li>
+      <li><strong>Segundos</strong><span>para o PIX virar pedido pago</span></li>
+      <li><strong>1 painel</strong><span>para todas as filiais e todos os canais</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     REDES (várias filiais)
+═════════════════════════════════ -->
+<section class="rede-home" id="redes" aria-labelledby="rede-home-title">
+  <div class="container">
+    <div class="rede-home__head">
+      <span class="section-label">Para redes</span>
+      <h2 class="section-title" id="rede-home-title">Tem mais de uma unidade? A rede toda numa tela.</h2>
+      <p class="section-subtitle">Pedidos, cardápio, equipe e relatórios de todas as filiais no mesmo painel, e cada filial com o próprio caixa, entrega e nota. Cada filial a mais custa R$79 por mês.</p>
+    </div>
+    <!-- NETWORK:START (gerado por scripts/build_modulos.py — não editar à mão) -->
+    <div class="rede-matrix">
+        <div class="rede-matrix__col rede-matrix__col--rede fade-in">
+          <p class="rede-matrix__title">Na rede, uma vez só</p>
+          <ul>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Painel de pedidos com todas as filiais e todos os canais</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Cardápio: produtos, categorias, preços, fotos e opções</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Usuários, tipos de usuário e permissões</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Relatórios, comparativo de filiais e carteira</span></li>
+          </ul>
+        </div>
+        <div class="rede-matrix__col fade-in">
+          <p class="rede-matrix__title">Em cada filial, do jeito dela</p>
+          <ul>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Horário de funcionamento, pausas e área de entrega com frete</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>O que vende do cardápio e o estoque de cada produto</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Caixa, impressoras, mesas e taxa de serviço</span></li>
+            <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span>Formas de pagamento por canal, maquininha e totem</span></li>
+          </ul>
+        </div>
+      </div>
+    <!-- NETWORK:END -->
+    <div class="rede-home__cta">
+      <a href="/segmentos/rede-de-restaurantes.html" class="btn btn-primary" data-track="home-redes">Ver como funciona para redes</a>
+      <a href="#montar-plano" class="btn btn-ghost" data-track="home-redes-preco">Calcular o custo da rede</a>
     </div>
   </div>
 </section>
@@ -525,6 +656,33 @@
           <p class="module-card__desc">Atendimento no salão e no balcão, com caixa e divisão de conta.</p>
           <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
+        <a class="module-card fade-in" href="/modulos/garcom.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">Garçom no celular</h4>
+          <p class="module-card__desc">O garçom lança o pedido na mesa e ele vai direto para a cozinha e o bar.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/maquininha.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">Maquininha integrada</h4>
+          <p class="module-card__desc">O valor sai do sistema direto para a maquininha, sem digitar.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="module-card fade-in" href="/modulos/totem.html">
+          <div class="module-card__top">
+            <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5h3m-6.75 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-15a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 4.5v15a2.25 2.25 0 0 0 2.25 2.25Z"/></svg></div>
+            <span class="module-badge module-badge--addon">Add-on</span>
+          </div>
+          <h4 class="module-card__title">Totem de autoatendimento</h4>
+          <p class="module-card__desc">O cliente pede e paga sozinho e retira por senha.</p>
+          <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
         <a class="module-card fade-in" href="/modulos/filas-cozinha-bar-entrega.html">
           <div class="module-card__top">
             <div class="module-icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z"/></svg></div>
@@ -540,7 +698,7 @@
             
           </div>
           <h4 class="module-card__title">Equipe e permissões</h4>
-          <p class="module-card__desc">Usuários por função, papéis personalizados e vários negócios em um login.</p>
+          <p class="module-card__desc">Usuários por função, papéis personalizados e permissão por pessoa.</p>
           <span class="module-card__link">Saiba mais <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
         <a class="module-card fade-in" href="/modulos/marketplaces.html">
@@ -644,7 +802,7 @@
       <div class="how__step fade-in">
         <div class="how__number" aria-hidden="true">2</div>
         <h3 class="how__step-title">Monte seu cardápio e configure entregas</h3>
-        <p class="how__step-desc">Adicione categorias, produtos e fotos. Defina horários de funcionamento, zonas de entrega e modalidades disponíveis.</p>
+        <p class="how__step-desc">Adicione categorias, produtos e fotos. Defina horários, zonas de entrega e modalidades. Um <span class="text-orange">guia de primeiros passos</span> no painel mostra o que falta configurar.</p>
       </div>
 
       <div class="how__step fade-in">
@@ -656,8 +814,61 @@
     </div>
 
     <div class="how__cta fade-in">
-      <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Comece agora — é grátis</a>
+      <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Teste 7 dias grátis</a>
     </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     SIMULADOR DE COMISSÃO
+═════════════════════════════════ -->
+<section class="calc" id="simulador" aria-labelledby="calc-title">
+  <div class="container calc__inner">
+    <div class="calc__copy">
+      <span class="section-label">Simulador</span>
+      <h2 class="section-title" id="calc-title">Quanto a comissão leva do seu faturamento?</h2>
+      <p class="calc__lead">Marketplaces cobram uma porcentagem de cada pedido. No seu link, o custo é fixo. Mova os controles e veja a diferença no fim do mês.</p>
+      <ul class="calc__points">
+        <li>Você continua no iFood e na 99Food, se quiser: os pedidos caem no mesmo painel.</li>
+        <li>O cliente que já te conhece pede pelo seu link, e a margem fica com você.</li>
+      </ul>
+    </div>
+
+    <form class="calc__card" id="calc-form" aria-describedby="calc-note" onsubmit="return false">
+      <div class="calc__field">
+        <label for="calc-revenue">Faturamento mensal em marketplaces</label>
+        <output id="calc-revenue-out" for="calc-revenue">R$ 20.000</output>
+        <input type="range" id="calc-revenue" min="2000" max="150000" step="1000" value="20000" />
+      </div>
+      <div class="calc__field">
+        <label for="calc-rate">Comissão + taxas do marketplace</label>
+        <output id="calc-rate-out" for="calc-rate">20%</output>
+        <input type="range" id="calc-rate" min="8" max="30" step="1" value="20" />
+      </div>
+      <div class="calc__field">
+        <label for="calc-share">Pedidos que passariam para o seu link</label>
+        <output id="calc-share-out" for="calc-share">30%</output>
+        <input type="range" id="calc-share" min="10" max="100" step="5" value="30" />
+      </div>
+
+      <div class="calc__result" aria-live="polite">
+        <div>
+          <p class="calc__label">Comissão sobre esses pedidos</p>
+          <p class="calc__value calc__value--bad" id="calc-fee">R$ 1.200/mês</p>
+        </div>
+        <div>
+          <p class="calc__label">Plano Veddi</p>
+          <p class="calc__value" id="calc-veddi">R$ 99/mês</p>
+        </div>
+        <div class="calc__total">
+          <p class="calc__label">Fica com você</p>
+          <p class="calc__value calc__value--good" id="calc-save">R$ 1.101/mês</p>
+        </div>
+      </div>
+      <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary calc__cta" data-track="calc_signup">Testar 7 dias grátis</a>
+      <p class="calc__note" id="calc-note">Estimativa. A comissão real depende do seu plano em cada marketplace. Taxas de PIX e cartão existem nos dois canais e não entram na conta.</p>
+    </form>
   </div>
 </section>
 
@@ -670,7 +881,7 @@
     <div class="comparison__header">
       <span class="section-label">Comparativo</span>
       <h2 class="section-title" id="comparison-title">Veddi vs outros canais de venda</h2>
-      <p class="section-subtitle" style="margin-top:12px;">Veja por que cada vez mais restaurantes estão migrando para o canal próprio.</p>
+      <p class="section-subtitle" style="margin-top:12px;">Canal próprio para vender, um sistema só para operar.</p>
     </div>
     <div class="comparison__table-wrap">
       <table class="comparison__table" aria-label="Comparativo entre Veddi, marketplaces e WhatsApp manual">
@@ -685,7 +896,7 @@
         <tbody>
           <tr>
             <td>Comissão por pedido</td>
-            <td class="comparison__td--veddi"><strong>0% no plano pago</strong></td>
+            <td class="comparison__td--veddi"><strong>0%</strong></td>
             <td>15% – 30%</td>
             <td>0%</td>
           </tr>
@@ -720,6 +931,24 @@
             <td>✗</td>
           </tr>
           <tr>
+            <td>PDV, mesas, comandas e caixa</td>
+            <td class="comparison__td--veddi">✓ Add-on</td>
+            <td>✗</td>
+            <td>✗</td>
+          </tr>
+          <tr>
+            <td>Nota fiscal (NFC-e) automática</td>
+            <td class="comparison__td--veddi">✓ Add-on</td>
+            <td>✗</td>
+            <td>✗</td>
+          </tr>
+          <tr>
+            <td>Pedidos do iFood e 99Food no mesmo painel</td>
+            <td class="comparison__td--veddi">✓ Incluído</td>
+            <td>—</td>
+            <td>✗</td>
+          </tr>
+          <tr>
             <td>Sem dependência de plataforma</td>
             <td class="comparison__td--veddi">✓</td>
             <td>✗</td>
@@ -727,7 +956,7 @@
           </tr>
           <tr>
             <td>Custo mensal</td>
-            <td class="comparison__td--veddi"><strong>A partir de R$0</strong></td>
+            <td class="comparison__td--veddi"><strong>A partir de R$99</strong></td>
             <td>Variável (% do faturamento)</td>
             <td>R$0</td>
           </tr>
@@ -741,7 +970,7 @@
 <!-- ════════════════════════════════
      PARA QUEM É
 ═════════════════════════════════ -->
-<section class="audience" aria-labelledby="audience-title">
+<section class="audience" id="para-quem-e" aria-labelledby="audience-title">
   <div class="container">
     <div class="audience__header">
       <span class="section-label">Para quem é</span>
@@ -750,83 +979,52 @@
         De um negócio caseiro ao restaurante com filiais — a plataforma se adapta ao seu tamanho.
       </p>
     </div>
+    <!-- SEGMENTS:START (gerado por scripts/build_modulos.py — não editar à mão) -->
     <div class="audience__grid">
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <circle cx="12" cy="12" r="9"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l6.364 6.364"/>
-            <circle cx="8.5" cy="9" r="1.2" fill="currentColor" stroke="none"/>
-            <circle cx="15" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>
-            <circle cx="10" cy="16" r="1.2" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
+      <a class="audience__card audience__card--featured fade-in" href="/segmentos/rede-de-restaurantes.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4M5.5 16v-4h13v4"/></svg></div>
+        <h3>Rede de restaurantes</h3>
+        <p>Várias filiais em um painel só: pedidos, cardápio, equipe e relatórios da rede, com R$79 por filial a mais.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/pizzaria.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 12l6.364 6.364"/><circle cx="8.5" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg></div>
         <h3>Pizzaria</h3>
-        <p>Cardápio por sabores, combos e borda. Entrega por bairro com frete automático.</p>
-      </div>
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 9a7 7 0 0 1 14 0H5z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12.5h18"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5c1.5-.6 1.5.6 3 0s1.5.6 3 0 1.5.6 3 0 1.5.6 3 0 1.5.6 3 0"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 18h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z"/>
-          </svg>
-        </div>
+        <p>Tamanhos, bordas e adicionais, frete por bairro e pedidos agendados para a noite toda.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/hamburgueria.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 9a7 7 0 0 1 14 0H5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12.5h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5c1.5-.6 1.5.6 3 0s1.5.6 3 0 1.5.6 3 0 1.5.6 3 0 1.5.6 3 0"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 18h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z"/></svg></div>
         <h3>Hamburgueria</h3>
-        <p>Monte seu burguer com adicionais, pontos de carne e bebidas. Pedido sem erro.</p>
-      </div>
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3v4M8 3v4M10 3v4a2 2 0 0 1-4 0V7M8 8.5V21"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 3c0 0 3 2.5 3 7h-3V21"/>
-          </svg>
-        </div>
-        <h3>Restaurante e Marmitaria</h3>
-        <p>Cardápio diário, controle de estoque e relatório de vendas por período.</p>
-      </div>
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
-          </svg>
-        </div>
-        <h3>Comida Caseira e Saudável</h3>
-        <p>Venda pelo link sem precisar de aplicativo. Seus clientes pedem direto no celular.</p>
-      </div>
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 13Q12 22 20 13"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4l-1 9"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 4l1 9"/>
-          </svg>
-        </div>
-        <h3>Sushi e Japoneses</h3>
-        <p>Peças individuais, combos e rodízio avulso. Pagamento PIX confirmado na hora.</p>
-      </div>
-
-      <div class="audience__card fade-in">
-        <div class="audience__icon" aria-hidden="true">
-          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10l-1.5 12a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20L7 8z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 8h13"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 8V4M14.5 4l3-1.5"/>
-          </svg>
-        </div>
-        <h3>Açaí, Sucos e Lanchonete</h3>
-        <p>Itens simples com variações de tamanho e complementos. Rápido de configurar.</p>
-      </div>
-
+        <p>Ponto da carne, adicionais e totem para o cliente pedir sozinho no balcão.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/restaurante.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v4M8 3v4M10 3v4a2 2 0 0 1-4 0V7M8 8.5V21"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 3c0 0 3 2.5 3 7h-3V21"/></svg></div>
+        <h3>Restaurante e marmitaria</h3>
+        <p>Salão com mesas e garçom, marmitas no delivery, nota fiscal e custo real dos insumos.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/comida-caseira.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></div>
+        <h3>Comida caseira e saudável</h3>
+        <p>Venda pelo link no WhatsApp e no Instagram, com encomendas agendadas e PIX automático.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/japones.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 13Q12 22 20 13"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 4l-1 9"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 4l1 9"/></svg></div>
+        <h3>Sushi e japonês</h3>
+        <p>Cardápio com fotos, observações por peça, delivery próprio e salão com comandas.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
+      <a class="audience__card fade-in" href="/segmentos/acai-lanchonete.html">
+        <div class="audience__icon" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10l-1.5 12a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20L7 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.5 8h13"/><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 8V4M14.5 4l3-1.5"/></svg></div>
+        <h3>Açaí, sucos e lanchonete</h3>
+        <p>Tamanhos e complementos, venda rápida no balcão com leitor e senha de retirada.</p>
+        <span class="module-card__link">Ver como funciona <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+      </a>
     </div>
+    <!-- SEGMENTS:END -->
   </div>
 </section>
 
@@ -838,53 +1036,20 @@
   <div class="container">
     <div class="pricing__header">
       <span class="section-label">Planos e Preços</span>
-      <h2 class="section-title" id="pricing-title">Escolha o plano ideal para seu negócio</h2>
+      <h2 class="section-title" id="pricing-title">Um plano só, que cresce com suas filiais</h2>
       <p class="section-subtitle" style="margin-top:12px;">
-        Comece gratuitamente e escale conforme crescer. Sem contratos longos.
+        Teste 7 dias sem cartão. Sem taxa por pedido e sem contrato longo.
       </p>
     </div>
 
-    <div class="pricing__grid">
+    <div class="pricing__grid pricing__grid--single">
 
-      <!-- FREE -->
-      <div class="pricing-card fade-in">
-        <p class="pricing-card__plan">Free</p>
-        <p class="pricing-card__price"><sup>R$</sup>0</p>
-        <p class="pricing-card__period">por mês</p>
-        <span class="pricing-card__fee">+ 1% por pedido</span>
-        <hr class="pricing-card__divider" />
-        <ul class="pricing-card__features">
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            50 pedidos por mês
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            1 filial
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Cardápio digital
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Pagamento via PIX
-          </li>
-          <li class="pricing-card__feature pricing-card__feature--muted">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
-            Sem suporte por chat
-          </li>
-        </ul>
-        <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Começar grátis</a>
-      </div>
-
-      <!-- ESSENCIAL -->
       <div class="pricing-card pricing-card--highlighted fade-in">
-        <div class="pricing-card__badge" aria-label="Plano mais popular">Mais Popular</div>
-        <p class="pricing-card__plan">Essencial</p>
-        <p class="pricing-card__price"><sup>R$</sup>59</p>
-        <p class="pricing-card__period">por mês</p>
-        <span class="pricing-card__fee">0% de taxa por pedido</span>
+        <div class="pricing-card__badge">7 dias grátis</div>
+        <p class="pricing-card__plan">Veddi</p>
+        <p class="pricing-card__price"><sup>R$</sup>99</p>
+        <p class="pricing-card__period">por mês, com 1 filial</p>
+        <span class="pricing-card__fee">+ R$79/mês por filial a mais</span>
         <hr class="pricing-card__divider" />
         <ul class="pricing-card__features">
           <li class="pricing-card__feature">
@@ -893,85 +1058,145 @@
           </li>
           <li class="pricing-card__feature">
             <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            1 filial
+            1 filial inclusa
           </li>
           <li class="pricing-card__feature">
             <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Todas as funcionalidades
+            Filiais extras por R$79/mês, sem limite
           </li>
           <li class="pricing-card__feature">
             <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Suporte por chat
+            Cardápio digital, PIX e cartão
           </li>
-          <li class="pricing-card__feature pricing-card__feature--muted">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
-            Múltiplas filiais
+          <li class="pricing-card__feature">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+            Cupons, estoque por produto e relatórios
+          </li>
+          <li class="pricing-card__feature">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+            Personalização com a sua marca
+          </li>
+          <li class="pricing-card__feature">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+            Suporte por WhatsApp
           </li>
         </ul>
-        <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Assinar agora</a>
+        <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Testar 7 dias grátis</a>
       </div>
 
-      <!-- PRO -->
-      <div class="pricing-card fade-in">
-        <p class="pricing-card__plan">Pro</p>
-        <p class="pricing-card__price"><sup>R$</sup>119</p>
-        <p class="pricing-card__period">por mês</p>
-        <span class="pricing-card__fee">0% de taxa por pedido</span>
-        <hr class="pricing-card__divider" />
-        <ul class="pricing-card__features">
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Pedidos ilimitados
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Até 3 filiais
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Todas as funcionalidades
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Suporte prioritário
-          </li>
-          <li class="pricing-card__feature">
-            <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-            Gestão multifilial
-          </li>
-        </ul>
-        <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary">Assinar agora</a>
-      </div>
+    </div>
 
+    <p class="pricing__example">1 filial: <strong>R$99</strong> · 2 filiais: <strong>R$178</strong> · 3 filiais: <strong>R$257</strong> · 5 filiais: <strong>R$415</strong> por mês, sem contar os add-ons.</p>
+    <p class="pricing__network">Tem várias filiais? <a href="/segmentos/rede-de-restaurantes.html#quanto-custa" data-track="pricing-redes">Veja o custo da rede</a></p>
+
+    <div class="builder" id="montar-plano">
+      <div class="builder__head">
+        <span class="section-label">Simule</span>
+        <h3 class="pricing__addons-title">Monte o seu plano</h3>
+        <p class="builder__lead">Escolha quantas filiais e o que cada uma usa. O total aparece na hora.</p>
+      </div>
+      <form class="builder__grid" id="builder-form" onsubmit="return false">
+        <div class="builder__col">
+          <div class="builder__row">
+            <span class="builder__row-label" id="builder-branches-label">Filiais</span>
+            <div class="stepper" role="group" aria-labelledby="builder-branches-label">
+              <button type="button" class="stepper__btn" data-step="-1" data-target="builder-branches" aria-label="Menos uma filial">−</button>
+              <input type="number" id="builder-branches" min="1" max="50" value="1" inputmode="numeric" aria-labelledby="builder-branches-label" />
+              <button type="button" class="stepper__btn" data-step="1" data-target="builder-branches" aria-label="Mais uma filial">+</button>
+            </div>
+          </div>
+          <p class="builder__hint">Add-ons marcados valem para todas as filiais.</p>
+          <label class="builder__opt">
+            <input type="checkbox" name="addon" value="pdv" data-price="99" />
+            <span class="builder__check"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+            <span class="builder__opt-text"><strong>PDV, mesas e caixa</strong><small>Balcão, comandas, caixa, filas de cozinha e bar</small></span>
+            <span class="builder__opt-price">R$99</span>
+          </label>
+          <label class="builder__opt">
+            <input type="checkbox" name="addon" value="garcom" data-price="99" data-requires="pdv" />
+            <span class="builder__check"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+            <span class="builder__opt-text"><strong>Garçom no celular</strong><small>Comandas pelo celular. Requer PDV</small></span>
+            <span class="builder__opt-price">R$99</span>
+          </label>
+          <label class="builder__opt">
+            <input type="checkbox" name="addon" value="fiscal" data-price="149" />
+            <span class="builder__check"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+            <span class="builder__opt-text"><strong>Módulo Fiscal</strong><small>NFC-e automática a cada pagamento</small></span>
+            <span class="builder__opt-price">R$149</span>
+          </label>
+          <label class="builder__opt">
+            <input type="checkbox" name="addon" value="estoque" data-price="49" />
+            <span class="builder__check"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+            <span class="builder__opt-text"><strong>Estoque Geral</strong><small>Insumos, fichas técnicas e CMV. Grátis com PDV + Fiscal</small></span>
+            <span class="builder__opt-price">R$49</span>
+          </label>
+          <label class="builder__opt">
+            <input type="checkbox" name="addon" value="totem" data-price="199" />
+            <span class="builder__check"><svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg></span>
+            <span class="builder__opt-text"><strong>Totem de autoatendimento</strong><small>Até 3 totens por filial, com painel de senhas</small></span>
+            <span class="builder__opt-price">R$199</span>
+          </label>
+          <div class="builder__row">
+            <span class="builder__row-label" id="builder-pos-label">Maquininhas integradas <small>R$60 cada · requer PDV</small></span>
+            <div class="stepper" role="group" aria-labelledby="builder-pos-label">
+              <button type="button" class="stepper__btn" data-step="-1" data-target="builder-pos" aria-label="Menos uma maquininha">−</button>
+              <input type="number" id="builder-pos" min="0" max="99" value="0" inputmode="numeric" aria-labelledby="builder-pos-label" />
+              <button type="button" class="stepper__btn" data-step="1" data-target="builder-pos" aria-label="Mais uma maquininha">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="builder__summary" aria-live="polite">
+          <p class="builder__summary-label">Total por mês</p>
+          <p class="builder__total"><sup>R$</sup><span id="builder-total">99</span></p>
+          <ul class="builder__lines" id="builder-lines">
+            <li><span>Plano Veddi (1 filial)</span><strong>R$99</strong></li>
+          </ul>
+          <p class="builder__warn" id="builder-warn" hidden></p>
+          <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary" data-track="builder_signup">Testar 7 dias grátis</a>
+          <p class="builder__foot">Sem taxa por pedido. Taxa de ativação de R$99 uma única vez, na primeira assinatura.</p>
+        </div>
+      </form>
     </div>
 
     <div class="pricing__addons">
       <span class="section-label">Add-ons</span>
-      <h3 class="pricing__addons-title">Disponíveis em qualquer plano</h3>
+      <h3 class="pricing__addons-title">Contrate por filial só o que usar</h3>
       <div class="pricing__addons-grid">
         <a class="addon-card fade-in" href="/modulos/pdv.html">
           <h4 class="addon-card__title">PDV completo</h4>
           <p class="addon-card__desc">Mesas, comandas, caixa com fechamento cego, split de pagamento, consumo de funcionário, filas de cozinha, bar e entrega e impressão local.</p>
-          <p class="addon-card__price"><strong>R$99</strong>/mês</p>
+          <p class="addon-card__price"><strong>R$99</strong>/mês por filial</p>
           <span class="module-card__link">Conhecer o PDV <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
         <a class="addon-card fade-in" href="/modulos/nota-fiscal.html">
           <h4 class="addon-card__title">Módulo Fiscal</h4>
           <p class="addon-card__desc">Emissão automática de NFC-e a cada pagamento confirmado.</p>
-          <p class="addon-card__price"><strong>R$149</strong>/mês</p>
+          <p class="addon-card__price"><strong>R$149</strong>/mês por filial</p>
           <span class="module-card__link">Conhecer o Fiscal <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
-        <a class="addon-card fade-in" href="/modulos/pdv.html#garcom">
+        <a class="addon-card fade-in" href="/modulos/garcom.html">
           <h4 class="addon-card__title">Módulo Garçom</h4>
-          <p class="addon-card__desc">Acesso mobile para garçons operarem mesas e comandas. Requer PDV ativo.</p>
-          <p class="addon-card__price"><strong>R$99</strong>/mês</p>
+          <p class="addon-card__desc">O garçom lança o pedido na mesa pelo celular e ele vai direto para cozinha e bar. Requer PDV ativo.</p>
+          <p class="addon-card__price"><strong>R$99</strong>/mês por filial</p>
           <span class="module-card__link">Conhecer o Garçom <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
         <a class="addon-card fade-in" href="/modulos/estoque-geral.html">
           <h4 class="addon-card__title">Estoque Geral</h4>
-          <p class="addon-card__desc">Insumos, fichas técnicas, entrada por XML NF-e, contagem, lista de compras e CMV. Grátis no combo PDV + Fiscal.</p>
-          <p class="addon-card__price"><strong>R$49</strong>/mês</p>
+          <p class="addon-card__desc">Insumos, fichas técnicas, entrada por XML NF-e, contagem, lista de compras e CMV. Grátis na filial com PDV + Fiscal.</p>
+          <p class="addon-card__price"><strong>R$49</strong>/mês por filial</p>
           <span class="module-card__link">Conhecer o Estoque Geral <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="addon-card fade-in" href="/modulos/totem.html">
+          <h4 class="addon-card__title">Totem de autoatendimento</h4>
+          <p class="addon-card__desc">O cliente pede e paga sozinho e retira por senha. Até 3 totens por filial, com painel de senhas na TV.</p>
+          <p class="addon-card__price"><strong>R$199</strong>/mês por filial</p>
+          <span class="module-card__link">Conhecer o Totem <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
+        </a>
+        <a class="addon-card fade-in" href="/modulos/maquininha.html">
+          <h4 class="addon-card__title">Maquininha integrada</h4>
+          <p class="addon-card__desc">A cobrança sai do PDV ou do totem direto para a maquininha, sem digitar o valor. Requer o PDV na filial.</p>
+          <p class="addon-card__price"><strong>R$60</strong>/mês por maquininha</p>
+          <span class="module-card__link">Conhecer a Maquininha <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
         </a>
       </div>
     </div>
@@ -983,7 +1208,7 @@
       </div>
       <div class="trust-badge">
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
-        <span>Sem cartão no Free</span>
+        <span>7 dias grátis sem cartão</span>
       </div>
       <div class="trust-badge">
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
@@ -996,7 +1221,7 @@
     </div>
 
     <p class="pricing__footnote">
-      <strong>Taxa de setup R$99</strong> cobrada uma única vez ao contratar plano pago · Free sem setup · Cancele quando quiser · Add-ons de PDV, Garçom, Fiscal e Estoque Geral (grátis no combo PDV + Fiscal) disponíveis em qualquer plano
+      <strong>Taxa de ativação R$99</strong> cobrada uma única vez, na primeira assinatura · Sem taxa por pedido · Cancele quando quiser · Estoque Geral grátis na filial com PDV + Fiscal · Taxas do meio de pagamento (PIX e cartão) são à parte
     </p>
   </div>
 </section>
@@ -1078,11 +1303,11 @@
 
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
-          O que é a taxa de setup de R$99?
+          O que é a taxa de ativação de R$99?
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>É uma taxa única de ativação cobrada ao contratar o plano Essencial ou PRO. Ela cobre a configuração inicial da sua loja e a integração de pagamentos. O plano Free não tem taxa de setup. Não existe cobrança recorrente dessa taxa.</p>
+          <p>É uma taxa única cobrada junto com a primeira mensalidade, ao assinar depois do teste grátis. Ela cobre a ativação da conta e a integração de pagamentos. Não se repete e não é cobrada por filial.</p>
         </div>
       </div>
 
@@ -1092,7 +1317,7 @@
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>Sim. Não existe fidelidade ou contrato de longo prazo. Você pode cancelar a assinatura quando quiser, direto pelo painel, sem burocracia.</p>
+          <p>Sim. Não existe fidelidade ou contrato de longo prazo. Você cancela quando quiser, direto pelo painel, e a loja continua no ar até o fim do período já pago.</p>
         </div>
       </div>
 
@@ -1108,21 +1333,31 @@
 
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
-          O plano Free tem alguma limitação importante?
+          Como funciona o teste grátis?
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>O plano Free suporta até 50 pedidos por mês e cobra 1% sobre o valor de cada pedido. Não tem taxa de setup nem mensalidade. É ideal para quem está começando e quer validar o negócio. Quando crescer, é fácil migrar para um plano pago com pedidos ilimitados e 0% de taxa.</p>
+          <p>São 7 dias desde o cadastro, sem cartão de crédito, com 1 filial e pedidos ilimitados. Os módulos pagos são liberados depois da assinatura. Se você não assinar até o fim do teste, a loja é suspensa e os dados ficam salvos.</p>
         </div>
       </div>
 
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
-          Como funciona o suporte a múltiplas filiais?
+          Como funciona a cobrança por filial?
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>No plano PRO você pode cadastrar até 3 filiais em uma única conta. Cada filial tem seu próprio cardápio, horários de funcionamento, configurações de entrega e usuários independentes. Você gerencia tudo a partir de um painel unificado com controle de papéis por filial.</p>
+          <p>O plano VEDDI custa R$99 por mês com 1 filial e R$79 por mês a cada filial a mais, sem limite. Com 3 filiais, por exemplo, são R$257 por mês. Ao adicionar uma filial no meio do ciclo, o valor proporcional é mostrado antes da confirmação. O cardápio é da rede e cada filial escolhe o que vende, com horários, entrega, caixa e equipe próprios, em um painel unificado.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Consigo ver todas as filiais juntas?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Sim. O painel de pedidos mostra todas as filiais e todos os canais, e o dashboard tem o comparativo de filiais, com faturamento, pedidos, ticket médio e cancelados de cada unidade em hoje, 7 ou 30 dias, contra o período anterior. Gerentes e equipe veem só a filial onde trabalham. <a href="/segmentos/rede-de-restaurantes.html">Veja como funciona para redes</a>.</p>
         </div>
       </div>
 
@@ -1142,7 +1377,7 @@
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>Sim. O PDV é um add-on disponível em qualquer plano por R$99/mês. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local.</p>
+          <p>Sim. O PDV é um add-on de R$99/mês por filial. Ele inclui mesas e comandas, abertura e fechamento de caixa com relatório, divisão de conta em múltiplas formas de pagamento, cobrança de couvert e taxa de serviço, e impressão de comandas e recibos direto na sua impressora local.</p>
         </div>
       </div>
 
@@ -1152,7 +1387,7 @@
           <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>O Módulo Fiscal é um add-on de R$149/mês que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual.</p>
+          <p>O Módulo Fiscal é um add-on de R$149/mês por filial que emite NFC-e automaticamente assim que o pagamento do pedido é confirmado. Basta configurar Inscrição Estadual, regime tributário e certificado digital uma vez — o resto acontece sem intervenção manual.</p>
         </div>
       </div>
 
@@ -1179,6 +1414,7 @@
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
           Como funciona o aceite dos pedidos?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
           <p>Todo pedido novo toca um alarme no painel até alguém aceitar. Você pode definir um prazo de aceite: um pedido do chat que não for aceito a tempo é cancelado, o cliente é avisado e o pagamento online é estornado. Pedidos feitos no PDV não disparam o alarme.</p>
@@ -1187,6 +1423,7 @@
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
           O cliente pode pagar na entrega ou na retirada?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
           <p>Sim. Em cada filial você escolhe as formas aceitas: pagamento online (PIX ou cartão) ou pagar ao receber, em dinheiro, maquininha ou PIX. Pagamentos feitos direto à loja não passam pela carteira do Veddi.</p>
@@ -1195,6 +1432,7 @@
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
           Posso receber pedidos agendados e pausar a loja ou um produto?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
           <p>Sim. O cliente pode agendar o pedido, mesmo com a loja fechada. Você cadastra pausas e feriados por filial, e caixa, cozinha e bar pausam um produto na hora quando ele acaba, o que vale no chat e no PDV.</p>
@@ -1203,19 +1441,81 @@
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
           Posso dar acesso à minha equipe?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Um mesmo login pode operar mais de uma empresa.</p>
+          <p>Sim. Crie usuários com papéis de gerente de filial, caixa, cozinha, bar, entrega e garçom, ou monte papéis personalizados com as permissões que quiser. Cada pessoa tem o próprio login e vê só o que a função dela permite.</p>
         </div>
       </div>
       <div class="faq__item" role="listitem">
         <button class="faq__question" aria-expanded="false">
           O Veddi integra com iFood e 99Food?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
         </button>
         <div class="faq__answer">
-          <p>Sim. Você conecta a loja de cada filial e recebe os pedidos do iFood e da 99Food no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Está disponível em planos pagos ou com algum add-on contratado, e a conexão depende da aprovação de cada plataforma. A integração com a Keeta está em finalização: fale com a gente para entrar na lista.</p>
+          <p>Sim. Você conecta a loja de cada filial e recebe os pedidos do iFood e da 99Food no mesmo painel, com aceite, status, cardápio e pausas sincronizados. Está incluída no plano, sem add-on, e a conexão depende da aprovação de cada plataforma. A integração com a Keeta está em finalização: fale com a gente para entrar na lista.</p>
         </div>
       </div>
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Funciona no celular, no tablet e no computador?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Sim. O Veddi roda no navegador, sem instalar nada: o painel e o PDV no computador ou tablet, as filas de cozinha, bar e entrega e o garçom no celular, e o cliente pede pelo celular a partir do seu link.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Como funciona a maquininha integrada?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>O PDV e o totem enviam o valor para a maquininha e recebem a confirmação do pagamento, sem digitar nada. Custa R$60 por mês por maquininha, exige o PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          O que o garçom consegue fazer pelo celular?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Com o Módulo Garçom (R$99/mês por filial, requer o PDV), o garçom abre comandas e lança itens com adicionais e observações, e o pedido vai direto para as filas de cozinha e bar. O fechamento da conta fica com o caixa.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          O que eu preciso para usar o totem?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Um aparelho com tela de toque (tablet, totem Android ou computador) com navegador. O módulo custa R$199/mês por filial, com até 3 totens. Para cobrar cartão no totem, use a maquininha integrada; também dá para o cliente pagar no caixa.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Posso imprimir comandas e recibos?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Sim. Com o PDV, cada filial cadastra as suas impressoras térmicas, por rede ou USB, uma por estação, com vias separadas para cozinha e bar. O computador que imprime usa o programa gratuito QZ Tray.</p>
+        </div>
+      </div>
+
+      <div class="faq__item" role="listitem">
+        <button class="faq__question" aria-expanded="false">
+          Os dados dos meus clientes ficam comigo?
+          <svg class="faq__chevron" fill="none" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </button>
+        <div class="faq__answer">
+          <p>Sim. Os dados de quem pede pelo seu link pertencem ao seu negócio. O Veddi os processa como operador, só para viabilizar os pedidos, conforme a LGPD e a nossa Política de Privacidade.</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1274,7 +1574,7 @@
     <h2 class="cta-banner__title">Pronto para colocar seu negócio <span class="text-orange">online?</span></h2>
     <p class="cta-banner__sub">Configure sua loja em <span class="text-orange">minutos</span>. Sem contrato, sem complicação.</p>
     <a href="https://app.veddi.com.br/cadastro" class="btn btn-white">
-      Criar conta grátis — R$0
+      Testar 7 dias grátis
     </a>
   </div>
 </section>
@@ -1320,6 +1620,21 @@
           <a href="#planos">Planos e Preços</a>
           <a href="#como-funciona">Como Funciona</a>
           <a href="#perguntas">Perguntas Frequentes</a>
+          <a href="https://app.veddi.com.br/docs">Central de ajuda</a>
+        </nav>
+      </div>
+
+      <!-- Segmentos -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Para o seu negócio</h4>
+        <nav aria-label="Páginas por tipo de negócio">
+          <a href="/segmentos/rede-de-restaurantes.html">Rede de restaurantes</a>
+          <a href="/segmentos/pizzaria.html">Pizzaria</a>
+          <a href="/segmentos/hamburgueria.html">Hamburgueria</a>
+          <a href="/segmentos/restaurante.html">Restaurante e marmitaria</a>
+          <a href="/segmentos/comida-caseira.html">Comida caseira e saudável</a>
+          <a href="/segmentos/japones.html">Sushi e japonês</a>
+          <a href="/segmentos/acai-lanchonete.html">Açaí, sucos e lanchonete</a>
         </nav>
       </div>
 
@@ -1361,10 +1676,16 @@
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
 </a>
 
+<!-- CTA fixo no celular -->
+<div class="sticky-cta" id="sticky-cta" hidden>
+  <p class="sticky-cta__text"><strong>7 dias grátis</strong> · sem cartão</p>
+  <a href="https://app.veddi.com.br/cadastro" class="btn btn-primary" data-track="sticky_cta">Testar grátis</a>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=3"></script>
 <script src="assets/js/nav.js" defer></script>
 </body>
 </html>

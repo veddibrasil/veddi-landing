@@ -16,6 +16,7 @@ def public_pages():
     return [
         ROOT / "index.html",
         *sorted((ROOT / "modulos").glob("*.html")),
+        *sorted((ROOT / "segmentos").glob("*.html")),
         *sorted(ROOT.glob("politica-*.html")),
         ROOT / "termos-de-uso.html",
     ]

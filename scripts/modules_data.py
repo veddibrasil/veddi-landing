@@ -34,7 +34,10 @@ GROUPS = [
         "title": "Operação e atendimento",
         "lead": "Salão, cozinha, bar, entrega, equipe e marketplaces no mesmo sistema.",
         "cols": 4,
-        "slugs": ["pdv", "filas-cozinha-bar-entrega", "equipe-permissoes", "marketplaces"],
+        "slugs": [
+            "pdv", "garcom", "maquininha", "totem",
+            "filas-cozinha-bar-entrega", "equipe-permissoes", "marketplaces",
+        ],
     },
     {
         "id": "gestao",
@@ -130,6 +133,7 @@ MODULES = {
             "text": "Meta Pixel, Google Analytics e Google Ads são de responsabilidade da empresa, que deve informar seus clientes e tratar os dados conforme a LGPD.",
         },
         "related": ["cardapio-digital", "pagamentos", "aceite-de-pedidos"],
+        "segments": ["comida-caseira", "pizzaria", "hamburgueria"],
     },
 
     "delivery-retirada": {
@@ -161,6 +165,7 @@ MODULES = {
             "text": "A entrega física dos pedidos é responsabilidade do estabelecimento. O Veddi fornece a tecnologia para gerenciar pedidos e pagamentos.",
         },
         "related": ["link-de-pedidos", "filas-cozinha-bar-entrega", "pagamentos"],
+        "segments": ["pizzaria", "comida-caseira"],
     },
 
     "pagamentos": {
@@ -266,7 +271,7 @@ MODULES = {
         "short": "PDV, mesas e caixa",
         "title": "PDV com mesas, comandas e caixa",
         "blurb": "Atendimento no salão e no balcão, com caixa e divisão de conta.",
-        "tag": {"text": "Add-on · R$99/mês", "kind": "addon"},
+        "tag": {"text": "Add-on · R$99/mês por filial", "kind": "addon"},
         "lead": "Atenda no salão e no balcão com mesas e comandas, controle o caixa e divida a conta, tudo no mesmo sistema que recebe os pedidos online.",
         "shots": [
             {"file": "pdv-terminal", "kind": "wide",
@@ -287,7 +292,7 @@ MODULES = {
              "alt": "Tela de taxa de serviço de 10% e couvert artístico de valor fixo de 5 reais."},
         ],
         "steps": [
-            ("Ative o PDV", "É um add-on disponível em qualquer plano. Ao ativar no meio do ciclo, o valor proporcional é mostrado antes da confirmação."),
+            ("Ative o PDV", "É um add-on contratado por filial. Ao ativar no meio do ciclo, o valor proporcional é mostrado antes da confirmação."),
             ("Abra o caixa e atenda", "Informe o troco inicial e abra o caixa. Venda no balcão ou em mesas e comandas, com busca de produto e leitor de código de barras."),
             ("Feche a conta", "Aceite dinheiro (com troco calculado), maquininha e PIX, divida a conta em várias formas de pagamento, cobre couvert e taxa de serviço e imprima o recibo."),
             ("Feche o caixa", "Registre suprimento e sangria durante o turno e feche o caixa com relatório, inclusive às cegas, com conferência pelo administrador."),
@@ -305,19 +310,125 @@ MODULES = {
             "Filas de cozinha, bar e entrega",
             "No combo com o Módulo Fiscal, libera o Estoque Geral gratuitamente",
         ],
-        "extra": {
-            "id": "garcom",
-            "label": "Módulo Garçom · R$99/mês",
-            "title": "Garçom com acesso pelo celular",
-            "lead": "Add-on para os garçons operarem mesas e comandas pelo celular.",
-            "bullets": [
-                "Acesso mobile para operar mesas e comandas",
-                "Papel de garçom na equipe, com as permissões que você definir",
-                "Requer o PDV ativo",
-            ],
-            "note": "O Garçom depende do PDV: cancelar o PDV cancela também o Garçom. Ambos são cobrados na mesma fatura do plano.",
+        "related": ["garcom", "maquininha", "filas-cozinha-bar-entrega"],
+        "segments": ["rede-de-restaurantes", "restaurante", "acai-lanchonete", "japones"],
+    },
+
+    "garcom": {
+        "short": "Garçom no celular",
+        "title": "Módulo Garçom: comandas pelo celular",
+        "blurb": "O garçom lança o pedido na mesa e ele vai direto para a cozinha e o bar.",
+        "tag": {"text": "Add-on · R$99/mês por filial", "kind": "addon"},
+        "lead": "O garçom abre a comanda e lança os itens pelo celular, na mesa. O pedido segue direto para a fila da cozinha e do bar, e o caixa fecha a conta.",
+        "shots": [
+            {"file": "pdv-comandas", "kind": "wide",
+             "title": "Mesas e comandas na palma da mão",
+             "text": "O garçom vê as mesas da filial, abre uma comanda e lança os itens do cardápio, com adicionais e observações.",
+             "alt": "Tela de mesas e comandas com as mesas numeradas e três mesas destacadas como abertas."},
+            {"file": "fila-bar", "kind": "wide",
+             "title": "O pedido chega na estação certa",
+             "text": "Cada item vai para a fila da sua estação: bebidas para o bar, pratos para a cozinha. Sem papel e sem ida até o balcão.",
+             "alt": "Tela Minha fila Bar com pedidos de bebidas de entrega e de mesas."},
+        ],
+        "steps": [
+            ("Ative o Garçom na filial", "É um add-on de R$99/mês por filial e funciona junto com o PDV."),
+            ("Cadastre os garçons", "Cada garçom recebe o próprio login com o papel de garçom. Dá para criar um garçom rápido direto pela tela de comandas."),
+            ("Lance o pedido na mesa", "Pelo celular, o garçom abre a comanda, escolhe os itens e envia. Cozinha e bar recebem na hora."),
+            ("O caixa fecha a conta", "O garçom não mexe no caixa: o fechamento, a divisão da conta e o pagamento ficam com quem opera o PDV."),
+        ],
+        "features": [
+            "Mesas e comandas no celular do garçom",
+            "Itens com adicionais e observações, iguais aos do cardápio",
+            "Pedido enviado direto para as filas de cozinha e bar",
+            "Login próprio para cada garçom, com papel de garçom",
+            "Sem acesso ao caixa nem ao fechamento da conta",
+            "Funciona no navegador do celular, sem instalar aplicativo",
+        ],
+        "note": {
+            "title": "Requer o PDV",
+            "text": "O Garçom depende do PDV na mesma filial: cancelar o PDV cancela também o Garçom. Os dois são cobrados na mesma fatura do plano.",
         },
-        "related": ["filas-cozinha-bar-entrega", "equipe-permissoes", "nota-fiscal"],
+        "related": ["pdv", "filas-cozinha-bar-entrega", "maquininha"],
+        "segments": ["restaurante", "japones"],
+    },
+
+    "maquininha": {
+        "short": "Maquininha integrada",
+        "title": "Maquininha integrada ao PDV e ao totem",
+        "blurb": "O valor sai do sistema direto para a maquininha, sem digitar.",
+        "tag": {"text": "Add-on · R$60/mês por maquininha", "kind": "addon"},
+        "lead": "O PDV e o totem enviam o valor da venda para a maquininha e recebem a confirmação do pagamento, sem digitar nada e sem erro de valor.",
+        "steps": [
+            ("Vincule a maquininha à filial", "Cadastre a maquininha Smart POS na filial pelo painel. Cada maquininha custa R$60/mês."),
+            ("Cobre pelo sistema", "No PDV ou no totem, escolha cartão: o valor vai sozinho para a maquininha."),
+            ("O cliente paga na máquina", "Aproximação, chip ou senha, como sempre. O sistema recebe a confirmação na hora."),
+            ("Confira depois", "A tela de conciliação mostra as cobranças feitas na maquininha, para fechar o caixa sem surpresa."),
+        ],
+        "features": [
+            "Valor enviado pelo sistema, sem digitação",
+            "Confirmação do pagamento direto na venda",
+            "Cartão no PDV, nas comandas e no totem",
+            "Pix na maquininha do totem",
+            "Várias maquininhas por filial",
+            "Conciliação das cobranças feitas na maquininha",
+        ],
+        "note": {
+            "title": "O que você precisa",
+            "text": "O módulo PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte e o dinheiro cai direto na sua conta da credenciadora.",
+        },
+        "related": ["pdv", "totem", "pagamentos"],
+        "segments": ["hamburgueria", "acai-lanchonete"],
+    },
+
+    "totem": {
+        "short": "Totem de autoatendimento",
+        "title": "Totem de autoatendimento para pedir e pagar",
+        "blurb": "O cliente pede e paga sozinho e retira por senha.",
+        "tag": {"text": "Add-on · R$199/mês por filial", "kind": "addon"},
+        "lead": "O cliente pede e paga sozinho no totem e retira o pedido por senha, com o mesmo cardápio e o mesmo painel da sua loja.",
+        "shots": [
+            {"file": "totem-inicio", "kind": "phone",
+             "title": "Tela de início",
+             "text": "O totem fica em tela cheia, com a sua marca, convidando o cliente a começar o pedido.",
+             "alt": "Tela inicial do totem da loja de exemplo, com a frase Peça aqui, sem fila, e o botão Toque para começar."},
+            {"file": "totem-cardapio", "kind": "phone",
+             "title": "Escolha no cardápio",
+             "text": "Categorias no topo, produtos em cartões e o total do pedido sempre visível.",
+             "alt": "Cardápio do totem com categorias, produtos com preço e a barra do pedido com o total."},
+            {"file": "totem-pagamento", "kind": "phone",
+             "title": "Pagamento",
+             "text": "Cartão, Pix ou pagamento no caixa, conforme o que você ligar em cada totem.",
+             "alt": "Tela do totem perguntando como o cliente quer pagar, com as opções Cartão, Pix e Pagar no caixa."},
+            {"file": "totem-senha", "kind": "phone",
+             "title": "Senha de retirada",
+             "text": "Cada pedido recebe uma senha. Quem paga no caixa informa a senha ao atendente, e o preparo começa depois do pagamento.",
+             "alt": "Tela do totem com a senha 001 e a orientação para pagar no caixa."},
+            {"file": "totem-painel", "kind": "wide",
+             "title": "Totens no painel",
+             "text": "Cadastre os totens de cada filial, gere o código de pareamento e crie o link do painel de senhas para a TV.",
+             "alt": "Tela de totens no painel, com o endereço de instalação, um totem online e o painel de senhas."},
+        ],
+        "steps": [
+            ("Ative o módulo na filial", "É um add-on de R$199/mês por filial, com até 3 totens em cada uma."),
+            ("Instale e pareie o aparelho", "Abra o endereço do totem no navegador do aparelho, instale o app e informe o código gerado no painel."),
+            ("O cliente pede e paga", "No cartão ou Pix, ou no caixa. O pedido só vai para a cozinha depois de pago."),
+            ("Chame pela senha", "A TV do salão mostra o que está em preparo e o que está pronto."),
+        ],
+        "features": [
+            "Pedido e pagamento sem atendente",
+            "Cartão e Pix na maquininha do totem, ou pagamento no caixa",
+            "Senha de retirada por filial e por dia",
+            "Painel de senhas na TV, só com o número",
+            "Mesmo cardápio, preços e estoque da loja",
+            "Cupons de desconto também no totem",
+            "NFC-e para quem tem o Módulo Fiscal",
+        ],
+        "note": {
+            "title": "O que você precisa",
+            "text": "Um aparelho com tela de toque (tablet, totem Android ou computador). Cartão no totem usa a maquininha integrada, de R$60/mês, que exige o módulo PDV na filial.",
+        },
+        "related": ["pdv", "filas-cozinha-bar-entrega", "pagamentos"],
+        "segments": ["hamburgueria", "acai-lanchonete"],
     },
 
     "filas-cozinha-bar-entrega": {
@@ -355,7 +466,7 @@ MODULES = {
         ],
         "note": {
             "title": "Faz parte do PDV",
-            "text": "As filas de cozinha, bar e entrega fazem parte do módulo PDV (R$99/mês, disponível em qualquer plano).",
+            "text": "As filas de cozinha, bar e entrega fazem parte do módulo PDV (R$99/mês por filial).",
         },
         "related": ["pdv", "equipe-permissoes", "aceite-de-pedidos"],
     },
@@ -363,7 +474,7 @@ MODULES = {
     "equipe-permissoes": {
         "short": "Equipe e permissões",
         "title": "Equipe, papéis e permissões",
-        "blurb": "Usuários por função, papéis personalizados e vários negócios em um login.",
+        "blurb": "Usuários por função, papéis personalizados e permissão por pessoa.",
         "lead": "Crie usuários para cada função da operação ou monte papéis personalizados, com as permissões que fizerem sentido para o seu negócio.",
         "shots": [
             {"file": "equipe-usuarios", "kind": "wide",
@@ -379,7 +490,6 @@ MODULES = {
             ("Crie os usuários", "Cada pessoa da equipe recebe o próprio login."),
             ("Escolha o tipo", "Administrador, gerente de filial, caixa, cozinha, bar, entrega, garçom, ou um tipo personalizado com as permissões que você quiser."),
             ("Ajuste por pessoa, se precisar", "Além do tipo, dá para liberar ou bloquear uma permissão individual para cada usuário."),
-            ("Troque de empresa quando precisar", "Um mesmo login pode operar mais de uma empresa, trocando pelo menu lateral."),
         ],
         "features": [
             "Tipos prontos: administrador, gerente de filial, caixa, cozinha, bar, entrega e garçom",
@@ -392,6 +502,7 @@ MODULES = {
             "title": "Bom saber",
             "text": "O administrador responde pelas permissões que concede e deve remover o acesso de quem deixa a equipe.",
         },
+        "segments": ["rede-de-restaurantes"],
         "related": ["pdv", "filas-cozinha-bar-entrega", "dashboard-relatorios"],
     },
 
@@ -422,12 +533,14 @@ MODULES = {
         ],
         "features": [
             "Painel em tempo real com pedidos do dia e faturamento",
+            "Comparativo de filiais: faturamento, pedidos, ticket médio, cancelados e variação de cada unidade",
             "Controle de estoque por produto e por filial, com baixa automática",
             "Aviso de estoque baixo e histórico de cada ajuste, com o motivo",
             "Relatórios de pedidos por período, filial, forma de pagamento e tipo",
             "Ticket médio e exportação em CSV e PDF",
             "Relatório de caixa no fechamento, quando você usa o PDV",
         ],
+        "segments": ["rede-de-restaurantes"],
         "related": ["itens-vendidos", "carteira", "pdv"],
     },
 
@@ -496,7 +609,7 @@ MODULES = {
         "short": "Nota fiscal (NFC-e)",
         "title": "Emissão de nota fiscal (NFC-e) automática",
         "blurb": "Configure uma vez; a NFC-e sai sozinha a cada pagamento confirmado.",
-        "tag": {"text": "Add-on · R$149/mês", "kind": "addon"},
+        "tag": {"text": "Add-on · R$149/mês por filial", "kind": "addon"},
         "lead": "Configure seus dados fiscais uma vez. A partir daí, a NFC-e é emitida automaticamente assim que o pagamento do pedido é confirmado.",
         "shots": [
             {"file": "fiscal-dados", "kind": "wide",
@@ -513,7 +626,7 @@ MODULES = {
              "alt": "Controle de notas fiscais com filtros e lista de pedidos pagos com a situação sem nota e a ação Emitir."},
         ],
         "steps": [
-            ("Ative o Módulo Fiscal", "É um add-on disponível em qualquer plano, cobrado na mesma fatura."),
+            ("Ative o Módulo Fiscal", "É um add-on contratado por filial, cobrado na mesma fatura do plano."),
             ("Configure uma única vez", "Informe Inscrição Estadual, regime tributário e certificado digital."),
             ("A nota é emitida sozinha", "Com o pagamento confirmado, a NFC-e é emitida automaticamente por filial, sem intervenção manual. Também é possível emitir direto no PDV ou em lote pelo Controle de notas."),
             ("Cancelamento junto com o pedido", "Se o pedido for cancelado dentro do prazo fiscal, a nota é cancelada junto."),
@@ -531,6 +644,7 @@ MODULES = {
             "title": "Responsabilidade fiscal",
             "text": "A empresa é responsável pela correção dos seus dados fiscais: regime tributário, inscrição estadual, certificado digital, credenciamento na Secretaria da Fazenda, tributação e cadastro fiscal dos produtos. Notas rejeitadas ou pendentes devem ser corrigidas pela empresa, e a emissão automática pode ser pausada após rejeições seguidas. O Veddi não presta consultoria contábil ou tributária.",
         },
+        "segments": ["rede-de-restaurantes"],
         "related": ["pagamentos", "pdv", "estoque-geral"],
     },
 
@@ -538,7 +652,7 @@ MODULES = {
         "short": "Estoque Geral",
         "title": "Estoque Geral: insumos, fichas técnicas, NF-e e CMV",
         "blurb": "Controle ingredientes, embalagens, compras por XML, contagem e custo real.",
-        "tag": {"text": "Add-on · R$49/mês · Grátis com PDV + Fiscal", "kind": "addon"},
+        "tag": {"text": "Add-on · R$49/mês por filial · Grátis com PDV + Fiscal", "kind": "addon"},
         "lead": "Controle insumos e embalagens com fichas técnicas, importação de XML NF-e, contagem pelo celular, lista de compras e CMV real × teórico.",
         "shots": [
             {"file": "estoque", "kind": "wide",
@@ -561,12 +675,13 @@ MODULES = {
             "Contagem física (inclusive cega), registro de perdas e transferência entre filiais",
             "Lista de compras automática por fornecedor com envio por WhatsApp",
             "Relatório de consumo, perdas, margem por produto e CMV real × teórico (com exportação CSV)",
-            "R$49/mês avulso ou incluso gratuitamente ao contratar PDV + Módulo Fiscal",
+            "R$49/mês por filial, ou grátis na filial com PDV + Módulo Fiscal",
         ],
         "note": {
             "title": "Grátis no combo PDV + Fiscal",
-            "text": "Empresas com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.",
+            "text": "Filiais com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.",
         },
+        "segments": ["rede-de-restaurantes"],
         "related": ["dashboard-relatorios", "pdv", "nota-fiscal"],
     },
 
@@ -592,12 +707,13 @@ MODULES = {
             "Aceite, status, cardápio e pausas sincronizados",
             "Você escolhe em quais marketplaces cada produto aparece",
             "Conexão por filial, que você controla",
-            "Disponível em plano pago ou com algum add-on contratado",
+            "Incluída no plano, sem add-on",
         ],
         "note": {
             "title": "Keeta: em breve",
             "text": "A integração com a Keeta está em finalização. Fale com a gente para entrar na lista. Os pedidos de cada marketplace seguem as regras de aceite, cancelamento, pagamento e repasse da própria plataforma.",
         },
+        "segments": ["rede-de-restaurantes"],
         "related": ["aceite-de-pedidos", "agendamento-pausas", "cardapio-digital"],
     },
 }

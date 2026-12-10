@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules_data import GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
+from segments_data import COMBOS, LABELS, NETWORK, NETWORK_SLUG, PRICES, SEGMENTS, combo_total  # noqa: E402
 
 ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
 IMAGES = json.loads((Path(__file__).resolve().parent / "images.json").read_text(encoding="utf-8"))
@@ -111,7 +112,7 @@ NAV_LINKS = [
 CARET = '<svg class="navmenu__caret" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>'
 
 
-def header_html(anchor="/", assets="/", active=False, home=False):
+def header_html(anchor="/", assets="/", active=False, home=False, rede=False):
     """Top bar. anchor: prefixo das âncoras da landing ("" no index, "/" nas outras páginas).
     assets: prefixo dos arquivos ("" nas páginas da raiz, "/" nas demais)."""
     col_blocks = []
@@ -132,6 +133,8 @@ def header_html(anchor="/", assets="/", active=False, home=False):
     act = " is-active" if active else ""
     cur = ' aria-current="page"' if home else ""
     opened = " open" if active else ""
+    rede_cur = ' aria-current="page"' if rede else ""
+    rede_link = f'<a href="{seg_url(NETWORK_SLUG)}"{rede_cur}>Para redes</a>'
     return f"""<header class="navbar">
   <div class="container navbar__inner">
     <a href="/" class="navbar__logo" aria-label="Veddi — Página inicial">
@@ -148,11 +151,12 @@ def header_html(anchor="/", assets="/", active=False, home=False):
           <a class="navmenu__all" href="/modulos/">Ver todos os módulos {ARROW}</a>
         </div>
       </div>
+      {rede_link}
       {desk}
     </nav>
     <div class="navbar__actions">
       <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
-      <a href="{SIGNUP}" class="btn btn-primary">Criar conta grátis</a>
+      <a href="{SIGNUP}" class="btn btn-primary">Testar 7 dias grátis</a>
     </div>
     <button class="navbar__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -165,9 +169,10 @@ def header_html(anchor="/", assets="/", active=False, home=False):
 {mob_groups}
       <a class="navbar__group-all" href="/modulos/">Ver todos os módulos</a>
     </details>
+    {rede_link}
     {mob}
     <a href="https://app.veddi.com.br/admin/login" class="btn btn-ghost">Entrar</a>
-    <a href="{SIGNUP}" class="btn btn-primary">Criar conta grátis</a>
+    <a href="{SIGNUP}" class="btn btn-primary">Testar 7 dias grátis</a>
   </nav>
 </header>"""
 
@@ -185,6 +190,11 @@ def sync_headers():
         html, n = re.subn(r'<header class="navbar">.*?</header>', lambda _: header_html(anchor, assets, home=home), html, count=1, flags=re.S)
         if n != 1:
             sys.exit(f"top bar não encontrada em {name}")
+        if name != "index.html":
+            foot = footer_html().replace('src="/assets/', 'src="assets/')
+            html, n = re.subn(r'<footer class="footer".*?</footer>', lambda _: foot, html, count=1, flags=re.S)
+            if n != 1:
+                sys.exit(f"rodapé não encontrado em {name}")
         if "assets/js/nav.js" not in html:
             html = re.sub(r'(<script src="assets/js/main\.js[^"]*"></script>)', r'\1\n<script src="assets/js/nav.js" defer></script>', html, count=1)
         path.write_text(html, encoding="utf-8")
@@ -242,7 +252,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=4" />
 </head>'''
 
 
@@ -343,7 +353,7 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=2"></script>
+<script src="/assets/js/main.js?v=3"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
@@ -361,12 +371,12 @@ def whatsapp_svg():
 def cta_banner(soon, cta):
     if soon:
         title = 'Quer ser dos <span class="text-orange">primeiros</span> a usar?'
-        sub = "Fale com a gente e entre na lista. Enquanto isso, você já pode criar sua conta grátis."
+        sub = "Fale com a gente e entre na lista. Enquanto isso, você já pode testar o Veddi por 7 dias."
         btn = f'<a href="{ea(cta["href"])}" target="_blank" rel="noopener" class="btn btn-white">{e(cta["text"])}</a>'
     else:
         title = 'Pronto para colocar seu negócio <span class="text-orange">online?</span>'
         sub = 'Configure sua loja em <span class="text-orange">minutos</span>. Sem contrato, sem complicação.'
-        btn = f'<a href="{SIGNUP}" class="btn btn-white">Criar conta grátis — R$0</a>'
+        btn = f'<a href="{SIGNUP}" class="btn btn-white">Testar 7 dias grátis</a>'
     return f'''<section class="cta-banner" aria-label="Chamada para ação">
   <div class="cta-banner__inner">
     <h2 class="cta-banner__title">{title}</h2>
@@ -420,9 +430,9 @@ def module_page(slug):
     # CTAs do hero
     if m.get("cta"):
         primary = f'<a href="{ea(m["cta"]["href"])}" target="_blank" rel="noopener" class="btn btn-white">{e(m["cta"]["text"])}</a>'
-        secondary = f'<a href="{SIGNUP}" class="btn btn-outline-white">Criar conta grátis</a>'
+        secondary = f'<a href="{SIGNUP}" class="btn btn-outline-white">Testar 7 dias grátis</a>'
     else:
-        primary = f'<a href="{SIGNUP}" class="btn btn-white">{ARROW} Criar conta grátis</a>'
+        primary = f'<a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>'
         secondary = '<a href="/#planos" class="btn btn-outline-white">Ver planos e preços</a>'
 
     tags = "" if soon else f'<span class="mod-tag">{e(g["title"])}</span>'
@@ -491,9 +501,8 @@ def module_page(slug):
       </ul>{note}
     </div>''')
 
-    # Extra (Garçom no PDV)
-    if m.get("extra"):
-        x = m["extra"]
+    # Extras (Maquininha e Garçom no PDV)
+    for x in m.get("extra", []):
         bullets = "\n".join(f'        <li class="mod-feature fade-in">{CHECK}<span>{e(b)}</span></li>' for b in x["bullets"])
         xnote = f'\n      <aside class="mod-note fade-in"><p>{e(x["note"])}</p></aside>' if x.get("note") else ""
         sections.append(f'''<div class="container" id="{x["id"]}">
@@ -509,6 +518,8 @@ def module_page(slug):
 
     # Veja também
     rel = "\n        ".join(card(s, "h3") for s in m["related"])
+    sections.append(segments_strip(m.get("segments", [])) if m.get("segments") else "")
+    sections = [x for x in sections if x]
     sections.append(f'''<div class="container">
       <div class="mod-section__head">
         <span class="section-label">Veja também</span>
@@ -540,7 +551,7 @@ def module_page(slug):
 
 def hub_page():
     title = "Módulos para restaurantes e delivery | Veddi"
-    description = "Conheça os módulos do Veddi: cardápio digital, pedidos online, pagamentos, PDV, filas de produção, relatórios, carteira e nota fiscal."
+    description = "Conheça os módulos do Veddi: cardápio digital, pedidos online, pagamentos, PDV, garçom, maquininha, totem, filas de produção, estoque, carteira e nota fiscal."
     crumbs = [("Início", "/"), ("Módulos", "/modulos/")]
     hero = f'''<section class="mod-hero mod-hero--hub">
   <div class="container">
@@ -550,7 +561,7 @@ def hub_page():
       <h1 class="mod-hero__title">Tudo que o Veddi faz, módulo a módulo</h1>
       <p class="mod-hero__lead">Escolha um módulo para ver como ele funciona na prática, o que está incluído e como se encaixa na sua operação.</p>
       <div class="mod-hero__ctas">
-        <a href="{SIGNUP}" class="btn btn-white">{ARROW} Criar conta grátis</a>
+        <a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>
         <a href="/#planos" class="btn btn-outline-white">Ver planos e preços</a>
       </div>
     </div>
@@ -587,8 +598,461 @@ def hub_page():
     )
 
 
+# ───────────────────────── segmentos ─────────────────────────
+def seg_url(slug):
+    return f"/segmentos/{slug}.html"
+
+
+def seg_icon(slug, cls="audience__icon"):
+    paths = "".join(SEGMENTS[slug]["icon"])
+    return (f'<div class="{cls}" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" '
+            f'stroke-width="1.8" stroke="currentColor">{paths}</svg></div>')
+
+
+def brl(value):
+    return f"R${value:,.0f}".replace(",", ".")
+
+
+def segment_card(slug, tag="h3"):
+    sg = SEGMENTS[slug]
+    feat = " audience__card--featured" if sg.get("featured") else ""
+    return f'''<a class="audience__card{feat} fade-in" href="{seg_url(slug)}">
+        {seg_icon(slug)}
+        <{tag}>{e(sg["short"])}</{tag}>
+        <p>{e(sg["card"])}</p>
+        <span class="module-card__link">Ver como funciona {ARROW}</span>
+      </a>'''
+
+
+def segments_block():
+    cards = "\n      ".join(segment_card(s) for s in SEGMENTS)
+    return f'''<!-- SEGMENTS:START (gerado por scripts/build_modulos.py — não editar à mão) -->
+    <div class="audience__grid">
+      {cards}
+    </div>
+    <!-- SEGMENTS:END -->'''
+
+
+def segments_strip(slugs):
+    cards = "\n        ".join(segment_card(s) for s in slugs)
+    return f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Para o seu negócio</span>
+        <h2 class="section-title">Quem mais usa</h2>
+      </div>
+      <div class="audience__grid">
+        {cards}
+      </div>
+    </div>'''
+
+
+def combo_html(key):
+    c = COMBOS[key]
+    rows = "\n".join(
+        f'            <li><span>{e(LABELS[i])}</span><strong>{brl(PRICES[i])}</strong></li>' for i in c["items"]
+    )
+    for i in c.get("free", []):
+        rows += f'\n            <li class="combo__free"><span>{e(LABELS[i])}</span><strong>Grátis</strong></li>'
+    return f'''<div class="combo fade-in">
+          <p class="combo__name">{e(c["name"])}</p>
+          <p class="combo__total"><sup>R$</sup>{combo_total(key)}<span>/mês</span></p>
+          <ul class="combo__items">
+{rows}
+          </ul>
+        </div>'''
+
+
+def faq_ld(items, canonical):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": canonical + "#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items
+        ],
+    }
+    return '  <script type="application/ld+json">\n  ' + json.dumps(data, ensure_ascii=False, indent=2).replace("\n", "\n  ") + "\n  </script>"
+
+
+def faq_html(items):
+    return "\n".join(
+        f'''        <details class="seg-faq fade-in">
+          <summary>{e(q)}</summary>
+          <p>{e(a)}</p>
+        </details>'''
+        for q, a in items
+    )
+
+
+def segment_page(slug):
+    sg = SEGMENTS[slug]
+    path = seg_url(slug)
+    title = sg["title"]
+    description = sg["description"]
+    crumbs = [("Início", "/"), ("Para quem é", "/#para-quem-e"), (sg["short"], path)]
+    ld = page_ld(title, description, path, crumbs) + "\n" + faq_ld(sg["faq"], BASE + path)
+
+    hero = f'''<section class="mod-hero">
+  <div class="container">
+    {breadcrumb_html(crumbs)}
+    <div class="mod-hero__body">
+      {seg_icon(slug, "mod-hero__icon")}
+      <div class="mod-hero__text">
+        <div class="mod-hero__tags"><span class="mod-tag">Para {e(sg["short"].lower())}</span> <span class="mod-tag mod-tag--addon">0% de comissão</span></div>
+        <h1 class="mod-hero__title">{e(sg["h1"])}</h1>
+        <p class="mod-hero__lead">{e(sg["lead"])}</p>
+        <div class="mod-hero__ctas">
+          <a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>
+          <a href="#quanto-custa" class="btn btn-outline-white">Ver quanto custa</a>
+        </div>
+        <p class="mod-hero__micro">Sem cartão de crédito · Pedidos ilimitados · Cancele quando quiser</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+    sections = []
+    steps = "\n".join(
+        f'''        <li class="mod-step fade-in">
+          <span class="mod-step__num" aria-hidden="true">{i}</span>
+          <h3 class="mod-step__title">{e(t)}</h3>
+          <p class="mod-step__desc">{e(d)}</p>
+        </li>'''
+        for i, (t, d) in enumerate(sg["wins"], 1)
+    )
+    sections.append(f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">{e(sg["short"])}</span>
+        <h2 class="section-title">O que muda na sua operação</h2>
+      </div>
+      <ol class="mod-steps mod-steps--{len(sg["wins"])}">
+{steps}
+      </ol>
+    </div>''')
+
+    shot = dict(sg["shot"])
+    sections.append(f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Na prática</span>
+        <h2 class="section-title">Veja como é por dentro</h2>
+        <p class="section-subtitle">Telas reais do sistema, com dados fictícios de uma loja de exemplo.</p>
+      </div>
+      <div class="shots">
+      {shot_html(shot)}
+      </div>
+    </div>''')
+
+    feats = "\n".join(f'        <li class="mod-feature fade-in">{CHECK}<span>{e(f)}</span></li>' for f in sg["features"])
+    sections.append(f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Recursos</span>
+        <h2 class="section-title">O que mais ajuda no dia a dia</h2>
+      </div>
+      <ul class="mod-features">
+{feats}
+      </ul>
+    </div>''')
+
+    combos = "\n        ".join(combo_html(k) for k in sg["combos"])
+    sections.append(f'''<div class="container" id="quanto-custa">
+      <div class="mod-section__head">
+        <span class="section-label">Quanto custa</span>
+        <h2 class="section-title">Preço fixo, sem comissão por pedido</h2>
+        <p class="section-subtitle">Exemplos com 1 filial. Cada filial a mais custa {brl(PRICES["branch"])}/mês, e os add-ons são contratados por filial.</p>
+      </div>
+      <div class="combos combos--{len(sg["combos"])}">
+        {combos}
+      </div>
+      <p class="combos__note">7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · <a href="/#planos">Montar o meu plano</a></p>
+    </div>''')
+
+    rel = "\n        ".join(card(s, "h3") for s in sg["modules"])
+    sections.append(f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Módulos</span>
+        <h2 class="section-title">Os módulos que mais combinam</h2>
+      </div>
+      <div class="modules-grid modules-grid--3">
+        {rel}
+      </div>
+      <p class="mod-all"><a href="/modulos/">Ver todos os módulos {ARROW}</a></p>
+    </div>''')
+
+    sections.append(f'''<div class="container">
+      <div class="mod-section__head">
+        <span class="section-label">Dúvidas</span>
+        <h2 class="section-title">Perguntas de quem tem {e(sg["short"].lower())}</h2>
+      </div>
+      <div class="seg-faqs">
+{faq_html(sg["faq"])}
+      </div>
+    </div>''')
+
+    others = [s for s in SEGMENTS if s != slug]
+    sections.append(segments_strip(others).replace("Quem mais usa", "Outros negócios no Veddi"))
+
+    body_sections = "\n\n".join(
+        f'<section class="mod-section{" mod-section--alt" if i % 2 else ""}">\n    {x}\n</section>'
+        for i, x in enumerate(sections)
+    )
+    return (
+        head_html(title, description, path, ld)
+        + "\n<body>\n\n"
+        + SKIP + header_html()
+        + '\n\n<main id="conteudo">\n'
+        + hero + "\n\n" + body_sections + "\n\n" + cta_banner(False, {})
+        + "\n</main>\n\n"
+        + footer_html()
+        + TAIL.format(wa=whatsapp_svg())
+    )
+
+
+# ───────────────────────── rede de restaurantes ─────────────────────────
+def network_price(branches, items):
+    """Plano com N filiais + add-ons por filial (Estoque grátis com PDV + Fiscal, como no montador)."""
+    return PRICES["base"] + (branches - 1) * PRICES["branch"] + sum(PRICES[i] * branches for i in items)
+
+
+def numbered_steps(items):
+    lis = "\n".join(
+        f'''        <li class="mod-step fade-in">
+          <span class="mod-step__num" aria-hidden="true">{i}</span>
+          <h3 class="mod-step__title">{e(t)}</h3>
+          <p class="mod-step__desc">{e(d)}</p>
+        </li>'''
+        for i, (t, d) in enumerate(items, 1)
+    )
+    return f'<ol class="mod-steps mod-steps--{len(items)}">\n{lis}\n      </ol>'
+
+
+def plain_cards(items, cls=""):
+    lis = "\n".join(
+        f'''        <li class="mod-step mod-step--plain fade-in">
+          <h3 class="mod-step__title">{e(t)}</h3>
+          <p class="mod-step__desc">{e(d)}</p>
+        </li>'''
+        for t, d in items
+    )
+    return f'<ul class="mod-steps mod-steps--{len(items)} {cls}">\n{lis}\n      </ul>'
+
+
+def head(label, title, sub=""):
+    sub_html = f'\n        <p class="section-subtitle">{sub}</p>' if sub else ""
+    return f'''<div class="mod-section__head">
+        <span class="section-label">{e(label)}</span>
+        <h2 class="section-title">{title}</h2>{sub_html}
+      </div>'''
+
+
+def network_matrix(compact=False):
+    """Tabela "Na rede / Em cada filial". compact: versão curta para a home."""
+    m = NETWORK["matrix"]
+    rede = m["rede"][:4] if compact else m["rede"]
+    filial = m["filial"][:4] if compact else m["filial"]
+    col = lambda items: "\n".join(f'            <li>{CHECK}<span>{e(x)}</span></li>' for x in items)
+    return f'''<div class="rede-matrix">
+        <div class="rede-matrix__col rede-matrix__col--rede fade-in">
+          <p class="rede-matrix__title">Na rede, uma vez só</p>
+          <ul>
+{col(rede)}
+          </ul>
+        </div>
+        <div class="rede-matrix__col fade-in">
+          <p class="rede-matrix__title">Em cada filial, do jeito dela</p>
+          <ul>
+{col(filial)}
+          </ul>
+        </div>
+      </div>'''
+
+
+def network_prices():
+    rows = []
+    for n in NETWORK["price_rows"]:
+        rows.append(
+            f'''          <tr>
+            <td><a href="/?filiais={n}#montar-plano" data-track="rede-precos">{n} filiais</a></td>
+            <td>{brl(network_price(n, []))}</td>
+            <td>{brl(network_price(n, ["pdv"]))}</td>
+            <td class="comparison__td--veddi">{brl(network_price(n, ["pdv", "fiscal"]))}</td>
+          </tr>'''
+        )
+    body = "\n".join(rows)
+    return f'''<div class="comparison__table-wrap rede-table rede-prices">
+        <table class="comparison__table">
+          <caption class="sr-only">Preço mensal do Veddi por número de filiais</caption>
+          <thead>
+            <tr>
+              <th scope="col">Filiais</th>
+              <th scope="col">Plano Veddi</th>
+              <th scope="col">+ PDV</th>
+              <th scope="col" class="comparison__th--veddi">+ PDV e Fiscal</th>
+            </tr>
+          </thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>'''
+
+
+def network_compare():
+    rows = "\n".join(
+        f'''          <tr>
+            <td>{e(a)}</td>
+            <td>{e(b)}</td>
+            <td class="comparison__td--veddi">{e(c)}</td>
+          </tr>'''
+        for a, b, c in NETWORK["compare"]
+    )
+    return f'''<div class="comparison__table-wrap rede-table">
+        <table class="comparison__table">
+          <caption class="sr-only">Comparativo entre usar um sistema por loja e usar o Veddi na rede</caption>
+          <thead>
+            <tr>
+              <th scope="col">No dia a dia</th>
+              <th scope="col">Um sistema por loja</th>
+              <th scope="col" class="comparison__th--veddi">Veddi</th>
+            </tr>
+          </thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>'''
+
+
+def rede_page():
+    slug = NETWORK_SLUG
+    sg = SEGMENTS[slug]
+    path = seg_url(slug)
+    title = sg["title"]
+    description = sg["description"]
+    crumbs = [("Início", "/"), ("Para quem é", "/#para-quem-e"), (sg["short"], path)]
+    ld = page_ld(title, description, path, crumbs) + "\n" + faq_ld(sg["faq"], BASE + path)
+
+    hero = f'''<section class="mod-hero">
+  <div class="container">
+    {breadcrumb_html(crumbs)}
+    <div class="mod-hero__body">
+      {seg_icon(slug, "mod-hero__icon")}
+      <div class="mod-hero__text">
+        <div class="mod-hero__tags"><span class="mod-tag">Para redes e filiais</span> <span class="mod-tag mod-tag--addon">{brl(PRICES["branch"])} por filial a mais</span></div>
+        <h1 class="mod-hero__title">{e(sg["h1"])}</h1>
+        <p class="mod-hero__lead">{e(sg["lead"])}</p>
+        <div class="mod-hero__ctas">
+          <a href="{SIGNUP}" class="btn btn-white" data-track="rede-hero">{ARROW} Testar 7 dias grátis</a>
+          <a href="#quanto-custa" class="btn btn-outline-white">Calcular para minhas filiais</a>
+        </div>
+        <p class="mod-hero__micro">Sem cartão de crédito · Sem limite de filiais · Cancele quando quiser</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+    n5 = network_price(5, [])
+    sections = [
+        f'''<div class="container">
+      {head("O problema", "Mais lojas não deveria significar mais sistemas")}
+      {plain_cards(NETWORK["pains"], "rede-pains")}
+    </div>''',
+        f'''<div class="container">
+      {head("Um fluxo só", "O que é da rede fica num lugar. O que é da loja, fica na loja.", "Você configura uma vez o que vale para todas as unidades, e cada filial ajusta só o que é dela.")}
+      {network_matrix()}
+    </div>''',
+        f'''<div class="container">
+      {head("Na prática", "Toda a rede numa tela", "Telas reais do sistema, com dados fictícios de uma rede de exemplo com três filiais.")}
+      <div class="shots">
+      {"".join(shot_html(s) for s in NETWORK["shots"])}
+      </div>
+    </div>''',
+        f'''<div class="container">
+      {head("Caminho do pedido", "Do link da marca até o relatório da rede")}
+      {numbered_steps(NETWORK["flow"])}
+    </div>''',
+        f'''<div class="container">
+      {head("Quem vê o quê", "Cada um vê a parte que é dele")}
+      {plain_cards(NETWORK["roles"])}
+      <p class="mod-all"><a href="{url("equipe-permissoes")}">Ver equipe e permissões {ARROW}</a></p>
+    </div>''',
+        f'''<div class="container">
+      {head("Filial nova", "Abrir uma unidade leva minutos, não semanas")}
+      {numbered_steps(NETWORK["open_branch"])}
+    </div>''',
+        f'''<div class="container" id="quanto-custa">
+      {head("Quanto custa", "Preço público por filial, sem comissão", f"{brl(PRICES['base'])}/mês com 1 filial e {brl(PRICES['branch'])}/mês a cada filial a mais. PDV ({brl(PRICES['pdv'])}) e Fiscal ({brl(PRICES['fiscal'])}) são por filial, e o Estoque Geral sai grátis com os dois.")}
+      {network_prices()}
+      <p class="combos__note">Valores por mês · Maquininha, totem e garçom à parte · Taxa de ativação de R$99 cobrada uma vez · 7 dias grátis sem cartão · <a href="/?filiais=5#montar-plano" data-track="rede-precos">Montar o plano da minha rede</a></p>
+    </div>''',
+        f'''<div class="container">
+      {head("Comparativo", "Um sistema por loja ou uma rede no Veddi")}
+      {network_compare()}
+    </div>''',
+    ]
+
+    rel = "\n        ".join(card(s, "h3") for s in sg["modules"])
+    sections.append(f'''<div class="container">
+      {head("Módulos", "Os módulos que mais ajudam uma rede")}
+      <div class="modules-grid modules-grid--3">
+        {rel}
+      </div>
+      <p class="mod-all"><a href="/modulos/">Ver todos os módulos {ARROW}</a></p>
+    </div>''')
+
+    sections.append(f'''<div class="container">
+      {head("Dúvidas", "Perguntas de quem tem mais de uma unidade")}
+      <div class="seg-faqs">
+{faq_html(sg["faq"])}
+      </div>
+    </div>''')
+
+    others = [s for s in SEGMENTS if s != slug]
+    sections.append(segments_strip(others).replace("Quem mais usa", "Para cada tipo de negócio da rede"))
+
+    body_sections = "\n\n".join(
+        f'<section class="mod-section{" mod-section--alt" if i % 2 else ""}">\n    {x}\n</section>'
+        for i, x in enumerate(sections)
+    )
+    cta = f'''<section class="cta-banner" aria-label="Chamada para ação">
+  <div class="cta-banner__inner">
+    <h2 class="cta-banner__title">Coloque a rede toda em <span class="text-orange">uma tela</span></h2>
+    <p class="cta-banner__sub">Teste 7 dias grátis com quantas filiais quiser. Com 5 filiais, o plano fica em {brl(n5)} por mês.</p>
+    <a href="{SIGNUP}" class="btn btn-white" data-track="rede-cta">Testar 7 dias grátis</a>
+  </div>
+</section>'''
+    return (
+        head_html(title, description, path, ld)
+        + "\n<body>\n\n"
+        + SKIP + header_html(rede=True)
+        + '\n\n<main id="conteudo">\n'
+        + hero + "\n\n" + body_sections + "\n\n" + cta
+        + "\n</main>\n\n"
+        + footer_html()
+        + TAIL.format(wa=whatsapp_svg())
+    )
+
+
+# ───────────────────────── FAQ da landing ─────────────────────────
+def sync_faq_ld(index):
+    """Gera o JSON-LD FAQPage a partir do FAQ visível (as duas cópias nunca divergem)."""
+    from html import unescape
+    items = []
+    for m in re.finditer(r'<button class="faq__question"[^>]*>(.*?)</button>\s*<div class="faq__answer">(.*?)</div>', index, re.S):
+        q = unescape(re.sub(r"\s+", " ", re.sub(r"<svg.*?</svg>|<[^>]+>", "", m.group(1), flags=re.S)).strip())
+        a = unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip())
+        items.append((q, a))
+    if not items:
+        sys.exit("FAQ não encontrado em index.html")
+    block = "<!-- JSON-LD: FAQPage -->\n" + faq_ld(items, BASE + "/")
+    new, n = re.subn(r'<!-- JSON-LD: FAQPage -->\s*<script type="application/ld\+json">.*?</script>', lambda _: block, index, count=1, flags=re.S)
+    if n != 1:
+        sys.exit("JSON-LD FAQPage não encontrado em index.html")
+    return new
+
+
 def sitemap():
     urls = [("/", "1.0"), ("/modulos/", "0.9")] + [(url(s), "0.8") for g in GROUPS for s in g["slugs"]]
+    urls += [(seg_url(s), "0.8") for s in SEGMENTS]
     urls += [(f"/{p}", "0.3") for p in ("termos-de-uso.html", "politica-privacidade.html", "politica-cancelamento.html", "politica-entrega.html")]
     items = "\n".join(f"  <url><loc>{BASE}{p}</loc><priority>{pr}</priority></url>" for p, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n'
@@ -603,6 +1067,13 @@ def main():
         if old.stem != "index" and old.stem not in MODULES:
             old.unlink()
     (ROOT / "modulos" / "index.html").write_text(hub_page(), encoding="utf-8")
+    (ROOT / "segmentos").mkdir(exist_ok=True)
+    for slug in SEGMENTS:
+        page = rede_page() if slug == NETWORK_SLUG else segment_page(slug)
+        (ROOT / "segmentos" / f"{slug}.html").write_text(page, encoding="utf-8")
+    for old in (ROOT / "segmentos").glob("*.html"):
+        if old.stem not in SEGMENTS:
+            old.unlink()
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     sync_headers()
 
@@ -611,8 +1082,16 @@ def main():
     new, n = re.subn(r"<!-- MODULES:START.*?<!-- MODULES:END -->", lambda _: landing_block(), index, flags=re.S)
     if n != 1:
         sys.exit("Marcadores MODULES:START/END não encontrados em index.html")
+    new, n = re.subn(r"<!-- SEGMENTS:START.*?<!-- SEGMENTS:END -->", lambda _: segments_block(), new, flags=re.S)
+    if n != 1:
+        sys.exit("Marcadores SEGMENTS:START/END não encontrados em index.html")
+    block = "<!-- NETWORK:START (gerado por scripts/build_modulos.py — não editar à mão) -->\n    " + network_matrix(compact=True) + "\n    <!-- NETWORK:END -->"
+    new, n = re.subn(r"<!-- NETWORK:START.*?<!-- NETWORK:END -->", lambda _: block, new, flags=re.S)
+    if n != 1:
+        sys.exit("Marcadores NETWORK:START/END não encontrados em index.html")
+    new = sync_faq_ld(new)
     index_path.write_text(new, encoding="utf-8")
-    print(f"ok: {len(MODULES)} páginas + hub + sitemap + landing")
+    print(f"ok: {len(MODULES)} módulos + {len(SEGMENTS)} segmentos + hub + sitemap + landing")
 
 
 if __name__ == "__main__":

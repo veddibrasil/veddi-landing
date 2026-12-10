@@ -242,6 +242,7 @@ const GA_MEASUREMENT_ID = 'G-C48NBDSG6E';
     else if (/^(https?:\/\/)?(wa\.me|api\.whatsapp\.com)/i.test(href)) eventName = 'whatsapp_click';
     else if (/^mailto:/i.test(href)) eventName = 'email_click';
     else if (/^\/modulos\//i.test(href)) eventName = 'module_click';
+    else if (/^\/segmentos\//i.test(href)) eventName = 'segment_click';
 
     if (!eventName) return;
 
@@ -250,7 +251,7 @@ const GA_MEASUREMENT_ID = 'G-C48NBDSG6E';
       ...currentPage(),
       link_url: cleanUrl(href),
       link_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 80),
-      cta_location: section?.id || section?.className?.toString().split(' ')[0] || 'page',
+      cta_location: link.dataset.track || section?.id || section?.className?.toString().split(' ')[0] || 'page',
       transport_type: 'beacon',
     });
   });
@@ -258,4 +259,152 @@ const GA_MEASUREMENT_ID = 'G-C48NBDSG6E';
   const consent = readConsent();
   if (consent === 'granted') enableAnalytics();
   else if (consent !== 'denied') showBanner();
+})();
+
+// ── Formatação em reais ──
+const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
+
+// ── Simulador de comissão ──
+(() => {
+  const form = document.getElementById('calc-form');
+  if (!form) return;
+
+  const PLAN = 99;
+  const revenue = form.querySelector('#calc-revenue');
+  const rate = form.querySelector('#calc-rate');
+  const share = form.querySelector('#calc-share');
+  const out = (id) => form.querySelector(id);
+
+  const update = () => {
+    const fee = Number(revenue.value) * (Number(rate.value) / 100) * (Number(share.value) / 100);
+    const save = Math.max(fee - PLAN, 0);
+    out('#calc-revenue-out').textContent = formatBRL(revenue.value);
+    out('#calc-rate-out').textContent = rate.value + '%';
+    out('#calc-share-out').textContent = share.value + '%';
+    out('#calc-fee').textContent = formatBRL(fee) + '/mês';
+    out('#calc-veddi').textContent = formatBRL(PLAN) + '/mês';
+    out('#calc-save').textContent = formatBRL(save) + '/mês';
+  };
+
+  [revenue, rate, share].forEach((input) => input.addEventListener('input', update));
+  update();
+})();
+
+// ── Monte o seu plano ──
+(() => {
+  const form = document.getElementById('builder-form');
+  if (!form) return;
+
+  const BASE = 99;
+  const EXTRA_BRANCH = 79;
+  const POS = 60;
+  const LABELS = {
+    pdv: 'PDV', garcom: 'Garçom', fiscal: 'Módulo Fiscal', estoque: 'Estoque Geral', totem: 'Totem',
+  };
+  const branchesInput = form.querySelector('#builder-branches');
+  const posInput = form.querySelector('#builder-pos');
+  const checks = [...form.querySelectorAll('input[name="addon"]')];
+  const totalEl = document.getElementById('builder-total');
+  const linesEl = document.getElementById('builder-lines');
+  const warnEl = document.getElementById('builder-warn');
+
+  const clamp = (input) => {
+    const min = Number(input.min || 0);
+    const max = Number(input.max || 999);
+    const value = Math.round(Number(input.value) || min);
+    input.value = Math.min(Math.max(value, min), max);
+    return Number(input.value);
+  };
+
+  const line = (label, value, free = false) => {
+    const li = document.createElement('li');
+    if (free) li.className = 'is-free';
+    const span = document.createElement('span');
+    span.textContent = label;
+    const strong = document.createElement('strong');
+    strong.textContent = free ? 'Grátis' : formatBRL(value);
+    li.append(span, strong);
+    return li;
+  };
+
+  const update = () => {
+    const branches = clamp(branchesInput);
+    const pos = clamp(posInput);
+    const on = Object.fromEntries(checks.map((c) => [c.value, c.checked]));
+    const warnings = [];
+
+    // Garçom e maquininha dependem do PDV na filial.
+    if (on.garcom && !on.pdv) warnings.push('O Garçom requer o PDV.');
+    if (pos > 0 && !on.pdv) warnings.push('A maquininha integrada requer o PDV.');
+
+    const lines = [];
+    let total = BASE + (branches - 1) * EXTRA_BRANCH;
+    lines.push(line(`Plano Veddi (${branches} ${branches === 1 ? 'filial' : 'filiais'})`, total));
+
+    checks.forEach((check) => {
+      if (!check.checked) return;
+      const key = check.value;
+      const free = key === 'estoque' && on.pdv && on.fiscal;
+      const value = free ? 0 : Number(check.dataset.price) * branches;
+      total += value;
+      const suffix = branches > 1 ? ` × ${branches}` : '';
+      lines.push(line(LABELS[key] + suffix, value, free));
+    });
+
+    if (pos > 0) {
+      total += pos * POS;
+      lines.push(line(`Maquininha${pos > 1 ? ` × ${pos}` : ''}`, pos * POS));
+    }
+
+    totalEl.textContent = Math.round(total).toLocaleString('pt-BR');
+    linesEl.replaceChildren(...lines);
+    warnEl.hidden = warnings.length === 0;
+    warnEl.textContent = warnings.join(' ');
+  };
+
+  form.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-step]') : null;
+    if (!button) return;
+    const input = document.getElementById(button.dataset.target);
+    input.value = Number(input.value || 0) + Number(button.dataset.step);
+    update();
+  });
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  // /?filiais=N#montar-plano (links da página de redes) já abre com N filiais.
+  const fromUrl = Number(new URLSearchParams(window.location.search).get('filiais'));
+  if (Number.isInteger(fromUrl) && fromUrl > 1) branchesInput.value = fromUrl;
+  update();
+})();
+
+// ── CTA fixo no celular (aparece depois do topo, some perto do CTA final) ──
+(() => {
+  const bar = document.getElementById('sticky-cta');
+  const hero = document.querySelector('.hero');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+
+  const endTargets = [...document.querySelectorAll('.cta-banner, .footer')];
+  let heroVisible = true;
+  const endVisible = new Set();
+
+  const render = () => {
+    const consentOpen = !!document.querySelector('.analytics-consent:not([hidden])');
+    const show = !heroVisible && endVisible.size === 0 && !consentOpen;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-sticky-cta', show);
+  };
+
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    render();
+  }).observe(hero);
+
+  const endObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => (entry.isIntersecting ? endVisible.add(entry.target) : endVisible.delete(entry.target)));
+    render();
+  });
+  endTargets.forEach((el) => endObserver.observe(el));
+
+  document.addEventListener('click', () => window.setTimeout(render, 250));
 })();
