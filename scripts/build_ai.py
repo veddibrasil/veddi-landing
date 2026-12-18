@@ -326,7 +326,10 @@ def page_markdown(path, url_path):
     first = blocks.pop(h1) if h1 is not None else f"# {title}"
     body = "\n\n".join(blocks)
     quote = "" if desc in body else f"> {desc}\n\n"
+    links = lambda items: " · ".join(f"[{label}]({BASE}/{f})" for f, label in items)
     return (f"{first}\n\n{quote}{body}\n\n---\n\n"
+            f"Empresa: {links(INSTITUTIONAL)}\n\n"
+            f"Legal: {links(LEGAL)}\n\n"
             f"Fonte: {canonical} · VEDDI TECH LTDA, CNPJ {CNPJ}\n")
 
 
@@ -475,20 +478,35 @@ WEBMCP_JS = """(() => {
       list_segments: async () => out({ segments: (await load()).segments.map((s) => pick(s, ['slug', 'name', 'summary', 'url'])) }),
       get_segment: async ({ slug } = {}) => find((await load()).segments, slug, 'Tipo de negócio'),
     };
+    const safe = (call) => { try { Promise.resolve(call()).catch(() => {}); } catch (_) {} };
     let done = false;
     const register = () => {
-      const mc = navigator.modelContext;
-      if (done || !mc || typeof mc.registerTool !== 'function') return done;
+      if (done) return true;
+      const tm = window.toolManager;
+      if (typeof tm?.registerTool === 'function') {
+        done = true;
+        TOOLS.forEach(({ key, name, ...forModel }) => safe(() => tm.registerTool({ name, naturalLanguageProperties: forModel, execute: RUN[key] })));
+        return true;
+      }
+      const mc = [document.modelContext, navigator.modelContext].find((c) => typeof c?.registerTool === 'function');
+      if (!mc) return false;
       done = true;
-      TOOLS.forEach(({ key, ...tool }) => { try { mc.registerTool({ ...tool, execute: RUN[key] }); } catch (_) {} });
+      TOOLS.forEach(({ key, ...tool }) => safe(() => mc.registerTool({ ...tool, execute: RUN[key] })));
       return true;
     };
-    if (!register()) window.addEventListener('load', register, { once: true });
+    if (!register()) {
+      document.addEventListener('DOMContentLoaded', register, { once: true });
+      window.addEventListener('load', register, { once: true });
+    }
   })();"""
 
 
 def webmcp_block():
-    """Registro WebMCP (navigator.modelContext) inline no <head>: ferramentas somente leitura."""
+    """Registro WebMCP inline no <head>: ferramentas somente leitura.
+
+    Detecta o método registerTool, não só o objeto: window.toolManager (rascunho atual, campos em
+    naturalLanguageProperties), document.modelContext (Chrome) ou navigator.modelContext (legado).
+    """
     tools = [{
         "key": t["name"],
         "name": WEBMCP_PREFIX + t["name"],

@@ -183,9 +183,16 @@ def check_ai_readiness(errors, warnings, pages, locations):
             warnings.append(f"termos-de-uso.html não cita o add-on {p['name']} (R${PRICES[p['key']]})")
 
     # Página inicial com links para quem somos, contato e páginas legais
-    for required in ('href="sobre.html"', 'href="contato.html"', 'href="termos-de-uso.html"', 'href="politica-privacidade.html"'):
-        if required not in home:
-            errors.append(f"index.html: sem link para {required}")
+    for required in ("sobre.html", "contato.html", "termos-de-uso.html", "politica-privacidade.html"):
+        if f'href="/{required}"' not in home:
+            errors.append(f"index.html: sem link para /{required}")
+        if f"(https://veddi.com.br/{required})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
+            errors.append(f"index.md: sem link para /{required} (agentes leem a versão Markdown)")
+
+    # WebMCP: detecta registerTool em window.toolManager, document.modelContext e navigator.modelContext
+    for needle in ("window.toolManager", "document.modelContext", "navigator.modelContext"):
+        if needle not in home:
+            errors.append(f"index.html: bloco WebMCP não testa {needle}")
 
     # Verificação de Bing e Yandex (o Google Search Console usa registro TXT no DNS)
     for meta, service in (("msvalidate.01", "Bing Webmaster Tools"), ("yandex-verification", "Yandex Webmaster")):

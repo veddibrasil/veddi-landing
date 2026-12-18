@@ -87,4 +87,8 @@ Configure sua loja em minutos. Sem contrato, sem complicação.
 
 ---
 
+Empresa: [Quem somos](https://veddi.com.br/sobre.html) · [Contato](https://veddi.com.br/contato.html)
+
+Legal: [Termos de Uso](https://veddi.com.br/termos-de-uso.html) · [Política de Privacidade](https://veddi.com.br/politica-privacidade.html) · [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html) · [Política de Entrega](https://veddi.com.br/politica-entrega.html)
+
 Fonte: https://veddi.com.br/modulos/delivery-retirada.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90
