@@ -3719,7 +3719,7 @@ Novos cadastros têm **7 dias de teste grátis**, sem cartão, com 1 filial e se
 
 Quem já assinava os planos Essencial ou Pro, hoje fora de venda, mantém o preço e o limite de filiais até trocar de plano ou adicionar uma filial. Nesse momento a assinatura passa para o plano VEDDI, depois de a empresa confirmar o novo valor.
 
-Módulos opcionais são contratados por filial e cobrados na mesma fatura: **PDV** (R$99/mês), **Garçom** (R$99/mês, exige o PDV na filial), **Fiscal** (R$149/mês), **Totem** (R$199/mês, até 3 totens) e **Estoque Geral** (R$49/mês, sem custo na filial com PDV e Fiscal). Cada **maquininha integrada** custa R$60/mês. Ao ativar um módulo, uma maquininha ou uma filial no meio do ciclo, pode ser cobrado um valor proporcional até o próximo vencimento, informado antes da confirmação. Taxas dos meios de pagamento (PIX e cartão) são à parte.
+Módulos opcionais são contratados por filial e cobrados na mesma fatura: **PDV** (R$99/mês), **Garçom** (R$99/mês, exige o PDV na filial), **Fiscal** (R$149/mês), **Totem** (R$199/mês, até 3 totens), **Estoque Geral** (R$49/mês, sem custo na filial com PDV e Fiscal) e **Financeiro** (R$49/mês). Cada **maquininha integrada** custa R$60/mês. Ao ativar um módulo, uma maquininha ou uma filial no meio do ciclo, pode ser cobrado um valor proporcional até o próximo vencimento, informado antes da confirmação. Taxas dos meios de pagamento (PIX e cartão) são à parte.
 
 As mensalidades são cobradas antecipadamente, por ciclos mensais, no cartão de crédito. O não pagamento coloca a conta em atraso e, persistindo o débito, pode levar ao bloqueio do acesso. Em **Assinatura** é possível atualizar o cartão e quitar as faturas vencidas, e o acesso é liberado após a quitação. Mudanças de preço serão comunicadas com no mínimo 15 dias de antecedência. As regras de cancelamento e reembolso estão na [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html).
 
@@ -3734,6 +3734,7 @@ Você pode utilizar a plataforma para:
 - Receber no painel pedidos do iFood, 99Food e Keeta, conectando cada loja;
 - Avisar seus clientes sobre o andamento do pedido por WhatsApp;
 - Emitir notas fiscais pelo módulo Fiscal;
+- Organizar contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE pelo módulo Financeiro;
 - Controlar estoque, emitir relatórios e gerenciar sua carteira financeira.
 
 ## 5. Uso proibido
@@ -3776,6 +3777,8 @@ Cada empresa conecta o próprio número de WhatsApp para avisar seus clientes so
 ## 10. Emissão fiscal
 
 O módulo Fiscal emite NFC-e (e NF-e nos casos previstos) por meio da Focus NFe. A empresa é a única responsável pela correção de seus dados fiscais: regime tributário, inscrição estadual, certificado digital, credenciamento junto à Secretaria da Fazenda, tributação e cadastro fiscal dos produtos. Notas rejeitadas ou pendentes devem ser corrigidas pela empresa, e a emissão automática pode ser pausada após rejeições seguidas. A Veddi não presta consultoria contábil ou tributária e não responde por multas ou autuações decorrentes de dados incorretos.
+
+O módulo Financeiro calcula uma estimativa de impostos para planejamento e provisão. A apuração e a declaração dos tributos são de responsabilidade da empresa e do seu contador; a Veddi não presta consultoria contábil ou tributária.
 
 ## 11. Comunicações da plataforma
 
