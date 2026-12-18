@@ -11,7 +11,9 @@ veddi-landing/
   scripts/            ← geradores (build_modulos.py, build_ai.py), validador e deploy
   sitemap.xml · robots.txt · .htaccess           ← sitemap gerado; .htaccess vai para a Hostinger
   llms.txt · llms-full.txt · **/*.md             ← GERADOS por build_ai.py (versões para agentes de IA)
-  .well-known/mcp/server-card.json               ← GERADO por build_ai.py
+  .well-known/mcp/server-card.json · mcp/data.json  ← GERADOS por build_ai.py
+  mcp/index.php                                  ← servidor MCP público (somente leitura) em /mcp
+  <32 hex>.txt                                   ← chave IndexNow (não apagar)
   termos-de-uso.html · politica-*.html  ← páginas legais
   assets/
     css/style.css     ← estilos
@@ -39,6 +41,9 @@ e o HTML já gerado para produzir:
 - `sitemap.xml` com `<lastmod>` = data do último commit de cada página (hoje, se ela tem mudança não commitada);
 - uma versão `.md` de cada página pública, a partir do `<main>` do HTML, e o `<link rel="alternate">` para ela;
 - `llms.txt`, `llms-full.txt` e `.well-known/mcp/server-card.json`;
+- `mcp/data.json`, lido pelo servidor MCP `mcp/index.php` (Streamable HTTP sem sessão em
+  `https://veddi.com.br/mcp`, ferramentas `get_plans`, `list_modules`, `get_module`,
+  `list_segments`, `get_segment`);
 - as ofertas do JSON-LD `SoftwareApplication` no `index.html` e os dados da ferramenta WebMCP
   `veddi_get_plans` em `assets/js/main.js` (entre `PLANS:START` e `PLANS:END`).
 
@@ -96,7 +101,8 @@ SSH por chave (porta 65002; dados em hPanel → Avançado → Acesso SSH).
 python3 scripts/build_modulos.py   # se mudou conteúdo
 scripts/deploy.sh                  # simulação: lista o que vai mudar
 scripts/deploy.sh --go             # publica (roda o check_seo.py antes)
-scripts/check_live.sh              # confere produção: Markdown, headers, 404, bloqueios
+scripts/check_live.sh              # confere produção: Markdown, headers, MCP, 404, bloqueios
+scripts/indexnow.sh                # avisa Bing/Yandex (IndexNow) das URLs do sitemap
 ```
 
 O deploy sobe só os arquivos do site público. Não edite arquivos direto no gerenciador de
