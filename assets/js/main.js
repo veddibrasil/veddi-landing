@@ -299,7 +299,7 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
   const EXTRA_BRANCH = 79;
   const POS = 60;
   const LABELS = {
-    pdv: 'PDV', garcom: 'Garçom', fiscal: 'Módulo Fiscal', estoque: 'Estoque Geral', totem: 'Totem',
+    pdv: 'PDV', garcom: 'Garçom', fiscal: 'Módulo Fiscal', estoque: 'Estoque Geral', financeiro: 'Módulo Financeiro', totem: 'Totem',
   };
   const branchesInput = form.querySelector('#builder-branches');
   const posInput = form.querySelector('#builder-pos');

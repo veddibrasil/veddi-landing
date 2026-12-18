@@ -36,7 +36,7 @@ GROUPS = [
         "cols": 4,
         "slugs": [
             "pdv", "garcom", "maquininha", "totem",
-            "filas-cozinha-bar-entrega", "equipe-permissoes", "marketplaces",
+            "filas-cozinha-bar-entrega", "equipe-permissoes", "marketplaces", "whatsapp",
         ],
     },
     {
@@ -44,7 +44,7 @@ GROUPS = [
         "title": "Gestão e financeiro",
         "lead": "Números, estoque de insumos, dinheiro e nota fiscal sob controle.",
         "cols": 3,
-        "slugs": ["dashboard-relatorios", "estoque-geral", "itens-vendidos", "carteira", "nota-fiscal"],
+        "slugs": ["dashboard-relatorios", "financeiro", "estoque-geral", "itens-vendidos", "carteira", "nota-fiscal"],
     },
 ]
 
@@ -602,7 +602,7 @@ MODULES = {
             "title": "Bom saber",
             "text": "Pagamentos feitos direto à loja (dinheiro, maquininha, PIX ao receber) não passam pela carteira e ficam sob responsabilidade da empresa.",
         },
-        "related": ["pagamentos", "dashboard-relatorios", "nota-fiscal"],
+        "related": ["pagamentos", "financeiro", "nota-fiscal"],
     },
 
     "nota-fiscal": {
@@ -648,6 +648,37 @@ MODULES = {
         "related": ["pagamentos", "pdv", "estoque-geral"],
     },
 
+    "financeiro": {
+        "short": "Módulo Financeiro",
+        "title": "Módulo Financeiro: contas, fluxo de caixa, DRE e impostos",
+        "blurb": "Contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE.",
+        "tag": {"text": "Add-on · R$49/mês por filial", "kind": "addon"},
+        "lead": "Organize o dinheiro do restaurante: contas a pagar e a receber, recebíveis das vendas, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos.",
+        "steps": [
+            ("Cadastre suas contas", "Banco, caixa de cada filial, conta do parceiro de pagamento, marketplaces, maquininhas e cartão da empresa, com saldo inicial. O plano de contas para restaurante já vem pronto."),
+            ("As vendas viram recebíveis sozinhas", "Pagamentos online, maquininha, marketplaces e o caixa do PDV viram recebíveis previstos, com taxa e data de cada meio. Compras do estoque viram contas a pagar."),
+            ("Concilie com o extrato do banco", "Importe o extrato em OFX ou CSV. O sistema casa os lançamentos sozinho, sugere o resto e aprende com as suas regras."),
+            ("Feche o mês com o contador", "Veja fluxo de caixa e DRE, confira a estimativa de impostos e envie ao contador o pacote do mês."),
+        ],
+        "features": [
+            "Contas a pagar e a receber, com parcelas, anexos e recorrência (aluguel, salários, energia)",
+            "Compras do Estoque Geral viram contas a pagar, com as parcelas da nota",
+            "Recebíveis automáticos de PIX, cartão online, maquininha, marketplaces e dinheiro do caixa",
+            "Repasses dos marketplaces conferidos com as vendas",
+            "Conciliação bancária por OFX ou CSV, com casamento automático e regras",
+            "Fluxo de caixa realizado e previsto, por dia, semana ou mês",
+            "DRE por competência ou caixa, por filial ou consolidado",
+            "Painel com saldos, vencimentos, CMV e margem",
+            "Estimativa de impostos (Simples Nacional e MEI) com provisão do DAS",
+            "Pacote mensal para o contador e acesso de contador só para leitura",
+        ],
+        "note": {
+            "title": "Bom saber",
+            "text": "Os impostos calculados pelo módulo são uma estimativa para planejamento e provisão. Quem apura e declara é o seu contador. O Veddi não presta consultoria contábil ou tributária.",
+        },
+        "related": ["carteira", "estoque-geral", "dashboard-relatorios"],
+    },
+
     "estoque-geral": {
         "short": "Estoque Geral",
         "title": "Estoque Geral: insumos, fichas técnicas, NF-e e CMV",
@@ -682,15 +713,14 @@ MODULES = {
             "text": "Filiais com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.",
         },
         "segments": ["rede-de-restaurantes"],
-        "related": ["dashboard-relatorios", "pdv", "nota-fiscal"],
+        "related": ["financeiro", "pdv", "nota-fiscal"],
     },
 
     "marketplaces": {
-        "short": "iFood e 99Food",
-        "title": "Integração com iFood e 99Food",
+        "short": "iFood, 99Food e Keeta",
+        "title": "Integração com iFood, 99Food e Keeta",
         "blurb": "Pedidos dos marketplaces no mesmo painel do seu link.",
-        "tag": {"text": "Keeta em breve", "kind": "partial"},
-        "lead": "Receba os pedidos do iFood e da 99Food no mesmo painel do seu link e do PDV, sem ficar trocando de tablet. A integração com a Keeta está chegando.",
+        "lead": "Receba os pedidos do iFood, da 99Food e da Keeta no mesmo painel do seu link e do PDV, sem ficar trocando de tablet.",
         "shots": [
             {"file": "marketplaces-integracoes", "kind": "wide",
              "title": "Integrações no painel",
@@ -699,21 +729,50 @@ MODULES = {
         ],
         "steps": [
             ("Conecte a loja de cada filial", "Você autoriza a conexão, filial a filial, e pode desconectar a qualquer momento. A conexão depende da aprovação de cada marketplace."),
-            ("Receba tudo no mesmo painel", "Os pedidos do iFood e da 99Food caem junto com os do seu link e do PDV. Aceite e etapas do pedido são feitos direto pelo Veddi."),
+            ("Receba tudo no mesmo painel", "Os pedidos do iFood, da 99Food e da Keeta caem junto com os do seu link e do PDV. Aceite e etapas do pedido são feitos direto pelo Veddi."),
             ("Cardápio e pausas sincronizados", "Cardápio, horários e pausas ficam alinhados entre o Veddi e os marketplaces: a pausa de um produto ou da loja vale nos dois lados."),
         ],
         "features": [
-            "Pedidos do iFood e da 99Food no painel do Veddi",
+            "Pedidos do iFood, da 99Food e da Keeta no painel do Veddi",
             "Aceite, status, cardápio e pausas sincronizados",
             "Você escolhe em quais marketplaces cada produto aparece",
             "Conexão por filial, que você controla",
             "Incluída no plano, sem add-on",
         ],
         "note": {
-            "title": "Keeta: em breve",
-            "text": "A integração com a Keeta está em finalização. Fale com a gente para entrar na lista. Os pedidos de cada marketplace seguem as regras de aceite, cancelamento, pagamento e repasse da própria plataforma.",
+            "title": "Bom saber",
+            "text": "Os pedidos de cada marketplace seguem as regras de aceite, cancelamento, pagamento e repasse da própria plataforma.",
         },
         "segments": ["rede-de-restaurantes"],
         "related": ["aceite-de-pedidos", "agendamento-pausas", "cardapio-digital"],
+    },
+
+    "whatsapp": {
+        "short": "Pedidos pelo WhatsApp",
+        "title": "Pedidos pelo WhatsApp, por conversa",
+        "blurb": "O cliente pede conversando no WhatsApp e o sistema entende o pedido.",
+        "tag": {"text": "Em desenvolvimento", "kind": "soon"},
+        "lead": "Em desenvolvimento: o cliente faz o pedido conversando no WhatsApp e o sistema entende, monta o pedido e manda direto para o seu painel.",
+        "steps_title": "Como vai funcionar",
+        "steps": [
+            ("O cliente chama no WhatsApp", "Ele escreve do jeito dele, como faria com um atendente: “quero duas pizzas grandes, uma calabresa e uma marguerita”."),
+            ("O sistema entende e monta o pedido", "O atendimento consulta o seu cardápio, os preços, os adicionais, a taxa de entrega e os cupons, e tira as dúvidas do cliente."),
+            ("O cliente confirma o resumo", "Antes de fechar, o cliente recebe o resumo com itens, valores e forma de pagamento para confirmar."),
+            ("O pedido cai no seu painel", "O pedido entra no Veddi como os do seu link, com aceite, alarme, impressão e acompanhamento de cada etapa."),
+        ],
+        "features": [
+            "Pedido feito por conversa no WhatsApp, sem o cliente sair do app",
+            "Entende o pedido escrito do jeito do cliente e pergunta o que faltar",
+            "Preços, adicionais, taxa de entrega e cupons sempre do seu cardápio no Veddi",
+            "Resumo do pedido confirmado pelo cliente antes de fechar",
+            "Pagamento na entrega ou PIX online",
+            "Pedidos no mesmo painel do link, do PDV e dos marketplaces",
+        ],
+        "note": {
+            "title": "Bom saber",
+            "text": "A integração ainda está em desenvolvimento e os recursos podem mudar até o lançamento. Fale com a gente para entrar na lista e ser avisado quando estiver disponível.",
+        },
+        "cta": {"text": "Quero entrar na lista", "href": WHATSAPP + "?text=Ol%C3%A1,%20quero%20saber%20quando%20os%20pedidos%20pelo%20WhatsApp%20estiverem%20dispon%C3%ADveis", "external": True},
+        "related": ["link-de-pedidos", "aceite-de-pedidos", "marketplaces"],
     },
 }

@@ -353,7 +353,7 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=3"></script>
+<script src="/assets/js/main.js?v=4"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
@@ -551,7 +551,7 @@ def module_page(slug):
 
 def hub_page():
     title = "Módulos para restaurantes e delivery | Veddi"
-    description = "Conheça os módulos do Veddi: cardápio digital, pedidos online, pagamentos, PDV, garçom, maquininha, totem, filas de produção, estoque, carteira e nota fiscal."
+    description = "Conheça os módulos do Veddi: cardápio digital, pedidos online, pagamentos, PDV, garçom, maquininha, totem, filas de produção, estoque, financeiro e nota fiscal."
     crumbs = [("Início", "/"), ("Módulos", "/modulos/")]
     hero = f'''<section class="mod-hero mod-hero--hub">
   <div class="container">

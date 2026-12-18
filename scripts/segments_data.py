@@ -108,7 +108,7 @@ NETWORK = {
             "Caixa, impressoras, mesas e taxa de serviço",
             "Formas de pagamento por canal, maquininha e totem",
             "Nota fiscal com o CNPJ da filial",
-            "Loja própria no iFood e na 99Food",
+            "Loja própria no iFood, na 99Food e na Keeta",
         ],
     },
     "shots": [
@@ -170,7 +170,7 @@ SEGMENTS = {
         "title": "Sistema para Rede de Restaurantes e Filiais | Veddi",
         "description": "Sistema para rede de restaurantes: pedidos, cardápio, equipe e relatórios de todas as filiais em um painel. R$79 por filial a mais, sem comissão. Teste grátis.",
         "h1": "Sistema para rede de restaurantes: todas as filiais em uma tela",
-        "lead": "Pedidos do link, do balcão, do totem, do iFood e da 99Food de todas as unidades chegam no mesmo painel. Cada filial tem horário, entrega, caixa e nota fiscal próprios, e cada filial a mais custa R$79 por mês, sem limite.",
+        "lead": "Pedidos do link, do balcão, do totem, do iFood, da 99Food e da Keeta de todas as unidades chegam no mesmo painel. Cada filial tem horário, entrega, caixa e nota fiscal próprios, e cada filial a mais custa R$79 por mês, sem limite.",
         "modules": ["equipe-permissoes", "dashboard-relatorios", "estoque-geral", "nota-fiscal", "marketplaces", "pdv"],
         "faq": [
             ("Quanto custa o Veddi para uma rede?", "O plano custa R$99 por mês com 1 filial e R$79 por mês a cada filial a mais, sem limite de filiais e sem comissão por pedido. Os add-ons, como PDV e Fiscal, são contratados por filial. Com 5 filiais, o plano fica em R$415 por mês."),
@@ -178,7 +178,7 @@ SEGMENTS = {
             ("Cada filial pode vender um cardápio diferente?", "O cardápio é da rede: você cadastra o produto uma vez, com o mesmo preço, e cada filial escolhe o que vende e controla o próprio estoque. Uma filial também pode pausar um produto sem mexer nas outras."),
             ("Cada filial emite nota com o próprio CNPJ?", "Sim. Com o módulo Fiscal, a configuração fiscal é feita por filial, com o CNPJ e o certificado de cada unidade."),
             ("O gerente de uma filial vê os números das outras?", "Não. O gerente de filial e a equipe ficam presos à unidade onde trabalham, nos pedidos, nos relatórios e no caixa. Só o administrador vê a rede inteira."),
-            ("Dá para conectar o iFood de cada filial?", "Sim. Cada filial conecta a própria loja do iFood e da 99Food, e os pedidos caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."),
+            ("Dá para conectar o iFood de cada filial?", "Sim. Cada filial conecta a própria loja do iFood, da 99Food e da Keeta, e os pedidos caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."),
             ("Funciona para franquia?", "O Veddi foi feito para redes do mesmo dono, em que uma empresa administra todas as filiais. Se cada franqueado precisa da própria empresa e do próprio acesso separado da marca, fale com a gente antes de contratar."),
         ],
     },
@@ -190,7 +190,7 @@ SEGMENTS = {
         "title": "Sistema para Pizzaria com Delivery, Cardápio e PDV | Veddi",
         "description": "Sistema para pizzaria: cardápio digital com tamanhos e bordas, delivery com frete automático, PIX confirmado sozinho, PDV e NFC-e. Sem comissão. Teste 7 dias grátis.",
         "h1": "Sistema para pizzaria: delivery próprio, sem comissão",
-        "lead": "Receba pedidos de pizza pelo seu link, com tamanhos, bordas e adicionais, frete calculado sozinho e pagamento PIX confirmado na hora. iFood e 99Food caem no mesmo painel.",
+        "lead": "Receba pedidos de pizza pelo seu link, com tamanhos, bordas e adicionais, frete calculado sozinho e pagamento PIX confirmado na hora. iFood, 99Food e Keeta caem no mesmo painel.",
         "shot": {"file": "entrega-bairros", "kind": "wide",
                  "title": "Frete por bairro, distância ou área no mapa",
                  "text": "Cadastre a taxa de cada bairro, o pedido mínimo e o frete grátis acima de um valor. O cliente vê o frete certo antes de pagar.",
@@ -199,7 +199,7 @@ SEGMENTS = {
             ("Pedido completo, sem ligação", "Tamanho, borda e adicionais entram como opções do produto. O cliente monta a pizza no celular e o pedido chega certo na cozinha."),
             ("Pico de sexta sem caos", "O alarme toca até alguém aceitar, a cozinha vê a fila no celular e as entregas ficam no topo."),
             ("Agendado para mais tarde", "O cliente agenda o pedido mesmo com a loja fechada, e você planeja o forno."),
-            ("Marketplace sem trocar de tablet", "Pedidos do iFood e da 99Food chegam no mesmo painel do seu link."),
+            ("Marketplace sem trocar de tablet", "Pedidos do iFood, da 99Food e da Keeta chegam no mesmo painel do seu link."),
         ],
         "features": [
             "Tamanhos, bordas e adicionais como grupos de opções",
@@ -214,7 +214,7 @@ SEGMENTS = {
         "faq": [
             ("Dá para vender pizza por tamanho e com borda recheada?", "Sim. Cada pizza tem grupos de opções, como tamanho, borda e adicionais, cada um com o seu preço. O total é calculado no sistema."),
             ("O frete é calculado automaticamente?", "Sim. Você escolhe por filial se o frete é fixo, por bairro, por distância ou por uma área desenhada no mapa, com pedido mínimo e frete grátis acima de um valor."),
-            ("Recebo os pedidos do iFood junto?", "Sim. Você conecta a loja de cada filial e os pedidos do iFood e da 99Food caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."),
+            ("Recebo os pedidos do iFood junto?", "Sim. Você conecta a loja de cada filial e os pedidos do iFood, da 99Food e da Keeta caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."),
         ],
     },
 
@@ -347,7 +347,7 @@ SEGMENTS = {
             "Mesas, comandas e garçom no celular",
             "Fila separada para cozinha e bar",
             "PIX e cartão com confirmação automática",
-            "iFood e 99Food no mesmo painel",
+            "iFood, 99Food e Keeta no mesmo painel",
         ],
         "modules": ["cardapio-digital", "pdv", "garcom"],
         "combos": ["delivery", "salao"],
