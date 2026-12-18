@@ -50,6 +50,8 @@ for ua in ChatGPT-User/1.0 ClaudeBot/1.0 PerplexityBot/1.0; do
 done
 hdr / | grep -qi '^link:.*rel="llms.txt"' && ok "Link (RFC 8288) na página inicial" || bad "página inicial sem cabeçalho Link"
 home=$(curl -s "$BASE/")
+expect_code /favicon.ico 200
+expect_code /apple-touch-icon.png 200
 grep -q 'navigator.modelContext' <<<"$home" && grep -q 'veddi_get_plans' <<<"$home" && ok "WebMCP registrado no HTML da página inicial" || bad "WebMCP ausente no HTML"
 grep -q 'toolname="veddi_simular_comissao"' <<<"$home" && ok "WebMCP declarativo (toolname) no simulador" || bad "simulador sem toolname"
 grep -q 'href="/about"' <<<"$home" && grep -q 'href="/contact"' <<<"$home" && grep -q 'href="/terms"' <<<"$home" && ok "links /about, /contact e /terms no rodapé" || bad "rodapé sem links /about, /contact, /terms"

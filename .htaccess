@@ -14,6 +14,12 @@ AddDefaultCharset UTF-8
   RewriteRule ^(scripts|reels|\.claude)(/|$) - [F,L]
   RewriteRule ^(README\.md|nginx\.conf|Arquivo\.zip|.*\.py)$ - [F,L]
 
+  # Ícones na raiz: navegadores (e o renderizador headless dos verificadores de agentes)
+  # pedem /favicon.ico e /apple-touch-icon.png mesmo com <link rel="icon">; um 404 aí
+  # conta como erro de renderização. Os arquivos ficam em assets/images/favicon/.
+  RewriteRule ^favicon\.ico$ assets/images/favicon/favicon.ico [L]
+  RewriteRule ^apple-touch-icon(?:-precomposed)?\.png$ assets/images/favicon/apple-touch-icon.png [L]
+
   # Endereços em inglês (links do rodapé; verificadores de agentes procuram about/contact/terms
   # no caminho). /about, /contact, /terms e /privacy servem a página em português com 200
   # (o canonical dela continua em português); as variantes redirecionam.

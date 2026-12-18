@@ -194,6 +194,12 @@ def check_ai_readiness(errors, warnings, pages, locations):
         if f"(https://veddi.com.br/{required})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
             errors.append(f"index.md: sem link para /{required} (agentes leem a versão Markdown)")
 
+    # Ícones na raiz: o renderizador headless dos verificadores pede /favicon.ico; 404 = erro
+    for rule, target in (("RewriteRule ^favicon\\.ico$", "assets/images/favicon/favicon.ico"),
+                         ("RewriteRule ^apple-touch-icon", "assets/images/favicon/apple-touch-icon.png")):
+        if rule not in htaccess_text or not (ROOT / target).is_file():
+            errors.append(f".htaccess: {rule} não serve {target}")
+
     # WebMCP: detecta registerTool em window.toolManager, document.modelContext e navigator.modelContext
     if 'toolname="veddi_simular_comissao"' not in home or "event.agentInvoked" not in (ROOT / "assets/js/main.js").read_text(encoding="utf-8"):
         errors.append("index.html/main.js: simulador sem WebMCP declarativo (toolname + respondWith)")
