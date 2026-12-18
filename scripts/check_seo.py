@@ -180,9 +180,10 @@ def check_ai_readiness(errors, warnings, pages, locations):
         if required not in home:
             errors.append(f"index.html: sem link para {required}")
 
-    # Verificação do Bing Webmaster Tools (o Google Search Console usa registro TXT no DNS)
-    if 'name="msvalidate.01"' not in home:
-        errors.append("index.html: sem a meta msvalidate.01 (Bing Webmaster Tools perde a verificação)")
+    # Verificação de Bing e Yandex (o Google Search Console usa registro TXT no DNS)
+    for meta, service in (("msvalidate.01", "Bing Webmaster Tools"), ("yandex-verification", "Yandex Webmaster")):
+        if f'name="{meta}"' not in home:
+            errors.append(f"index.html: sem a meta {meta} ({service} perde a verificação)")
 
 
 def main():
