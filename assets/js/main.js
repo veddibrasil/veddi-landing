@@ -275,9 +275,13 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
   const share = form.querySelector('#calc-share');
   const out = (id) => form.querySelector(id);
 
-  const update = () => {
+  const compute = () => {
     const fee = Number(revenue.value) * (Number(rate.value) / 100) * (Number(share.value) / 100);
-    const save = Math.max(fee - PLAN, 0);
+    return { fee, save: Math.max(fee - PLAN, 0) };
+  };
+
+  const update = () => {
+    const { fee, save } = compute();
     out('#calc-revenue-out').textContent = formatBRL(revenue.value);
     out('#calc-rate-out').textContent = rate.value + '%';
     out('#calc-share-out').textContent = share.value + '%';
@@ -288,6 +292,26 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
 
   [revenue, rate, share].forEach((input) => input.addEventListener('input', update));
   update();
+
+  // Envio: não navega. Chamado por um agente (WebMCP declarativo: toolname no <form>),
+  // responde com o resultado da simulação.
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    update();
+    if (event.agentInvoked && typeof event.respondWith === 'function') {
+      const { fee, save } = compute();
+      event.respondWith(Promise.resolve({
+        faturamento_marketplaces: Number(revenue.value),
+        comissao_percentual: Number(rate.value),
+        pedidos_no_link_percentual: Number(share.value),
+        comissao_mensal: Math.round(fee),
+        plano_veddi_mensal: PLAN,
+        economia_mensal: Math.round(save),
+        moeda: 'BRL',
+        observacao: 'Estimativa. Taxas de PIX e cartão existem nos dois canais e não entram na conta.',
+      }));
+    }
+  });
 })();
 
 // ── Monte o seu plano ──

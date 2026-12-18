@@ -927,21 +927,23 @@
       </ul>
     </div>
 
-    <form class="calc__card" id="calc-form" aria-describedby="calc-note" onsubmit="return false">
+    <form class="calc__card" id="calc-form" aria-describedby="calc-note"
+          toolname="veddi_simular_comissao"
+          tooldescription="Simula quanto um restaurante paga de comissão aos marketplaces (iFood, 99Food, Keeta) e quanto economiza levando parte dos pedidos para o link próprio do Veddi (plano de R$ 99/mês). Devolve comissão mensal, custo do Veddi e economia, em reais.">
       <div class="calc__field">
         <label for="calc-revenue">Faturamento mensal em marketplaces</label>
         <output id="calc-revenue-out" for="calc-revenue">R$ 20.000</output>
-        <input type="range" id="calc-revenue" min="2000" max="150000" step="1000" value="20000" />
+        <input type="range" id="calc-revenue" name="revenue" toolparamdescription="Faturamento mensal em marketplaces, em reais (2000 a 150000)." min="2000" max="150000" step="1000" value="20000" />
       </div>
       <div class="calc__field">
         <label for="calc-rate">Comissão + taxas do marketplace</label>
         <output id="calc-rate-out" for="calc-rate">20%</output>
-        <input type="range" id="calc-rate" min="8" max="30" step="1" value="20" />
+        <input type="range" id="calc-rate" name="rate" toolparamdescription="Comissão mais taxas do marketplace, em porcentagem (8 a 30)." min="8" max="30" step="1" value="20" />
       </div>
       <div class="calc__field">
         <label for="calc-share">Pedidos que passariam para o seu link</label>
         <output id="calc-share-out" for="calc-share">30%</output>
-        <input type="range" id="calc-share" min="10" max="100" step="5" value="30" />
+        <input type="range" id="calc-share" name="share" toolparamdescription="Porcentagem dos pedidos que passariam para o link próprio (10 a 100)." min="10" max="100" step="5" value="30" />
       </div>
 
       <div class="calc__result" aria-live="polite">
@@ -1789,7 +1791,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 <script src="assets/js/nav.js" defer></script>
 </body>
 </html>

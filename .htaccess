@@ -28,13 +28,14 @@ AddDefaultCharset UTF-8
   RewriteRule ^(index\.html)?$ - [E=VEDDI_HOME:1]
 
   # Negociação de conteúdo: com "Accept: text/markdown", cada página responde com a
-  # versão Markdown gerada por scripts/build_ai.py. Navegadores pedem text/html e
-  # continuam recebendo a página normal.
-  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  # versão Markdown gerada por scripts/build_ai.py. Só quando text/markdown é o tipo
+  # preferido (o primeiro da lista, sem q menor que 1): "text/html, text/markdown;q=0.5"
+  # recebe HTML. Navegadores pedem text/html e continuam recebendo a página normal.
+  RewriteCond %{HTTP:Accept} ^\s*text/markdown\s*(;\s*charset=[^,;]*)?(;\s*q=1(\.0*)?)?\s*(,|$) [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
   RewriteRule ^((?:[^/]+/)*)$ $1index.md [L,T=text/markdown,E=VEDDI_NEG:1]
 
-  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{HTTP:Accept} ^\s*text/markdown\s*(;\s*charset=[^,;]*)?(;\s*q=1(\.0*)?)?\s*(,|$) [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1.md -f
   RewriteRule ^(.+)\.html$ $1.md [L,T=text/markdown,E=VEDDI_NEG:1]
 </IfModule>

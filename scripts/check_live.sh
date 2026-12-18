@@ -38,9 +38,19 @@ for p in / /index.html /modulos/ /modulos/pdv.html /segmentos/pizzaria.html /ter
   grep -qi '^content-type: text/html' <<<"$html" && ok "$p no navegador -> html" || bad "$p não respondeu html"
   grep -Eqi '^vary:.*\baccept[[:space:]]*(,|$)' <<<"$html" && ok "$p com Vary: Accept" || bad "$p sem Vary: Accept"
 done
+md=$(hdr / -H 'Accept: text/markdown, text/html;q=0.9')
+grep -qi '^content-type: text/markdown' <<<"$md" && ok "Markdown preferido -> markdown" || bad "Accept: text/markdown, text/html;q=0.9 não respondeu markdown"
+html=$(hdr / -H 'Accept: text/html, text/markdown;q=0.5')
+grep -qi '^content-type: text/html' <<<"$html" && ok "HTML preferido -> html" || bad "Accept: text/html, text/markdown;q=0.5 respondeu markdown"
+for ua in GPTBot/1.2 ChatGPT-User/1.0 ClaudeBot/1.0 PerplexityBot/1.0 meta-externalagent/1.1; do
+  c=$(curl -s -o /dev/null -w '%{http_code}' -A "Mozilla/5.0 (compatible; $ua)" "$BASE/")
+  [[ "$c" == 200 ]] && ok "$ua -> 200" || bad "$ua -> $c (bloqueado na Hostinger? robots.txt libera)"
+done
 hdr / | grep -qi '^link:.*rel="llms.txt"' && ok "Link (RFC 8288) na página inicial" || bad "página inicial sem cabeçalho Link"
 home=$(curl -s "$BASE/")
 grep -q 'navigator.modelContext' <<<"$home" && grep -q 'veddi_get_plans' <<<"$home" && ok "WebMCP registrado no HTML da página inicial" || bad "WebMCP ausente no HTML"
+grep -q 'toolname="veddi_simular_comissao"' <<<"$home" && ok "WebMCP declarativo (toolname) no simulador" || bad "simulador sem toolname"
+grep -q 'href="/sobre.html#about"' <<<"$home" && grep -q 'href="/contato.html#contact"' <<<"$home" && grep -q 'href="/termos-de-uso.html#terms"' <<<"$home" && ok "links sobre, contato e termos no rodapé" || bad "rodapé sem links sobre/contato/termos"
 grep -q 'rel="privacy-policy"' <<<"$home" && grep -q 'rel="terms-of-service"' <<<"$home" && ok "rel=privacy-policy e terms-of-service" || bad "sem rel=privacy-policy/terms-of-service"
 grep -q '"telephone": "+55' <<<"$home" && ok "telephone no JSON-LD Organization" || bad "JSON-LD sem telephone"
 

@@ -192,6 +192,8 @@ def check_ai_readiness(errors, warnings, pages, locations):
             errors.append(f"{required}: sem o id {frag[1:]} (destino do link do rodapé)")
 
     # WebMCP: detecta registerTool em window.toolManager, document.modelContext e navigator.modelContext
+    if 'toolname="veddi_simular_comissao"' not in home or "event.agentInvoked" not in (ROOT / "assets/js/main.js").read_text(encoding="utf-8"):
+        errors.append("index.html/main.js: simulador sem WebMCP declarativo (toolname + respondWith)")
     for needle in ("window.toolManager", "document.modelContext", "navigator.modelContext"):
         if needle not in home:
             errors.append(f"index.html: bloco WebMCP não testa {needle}")
