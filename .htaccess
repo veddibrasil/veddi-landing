@@ -37,6 +37,11 @@ AddDefaultCharset UTF-8
   # A mesma URL tem duas representações: o cache precisa separar por Accept.
   Header merge Vary "Accept" env=VEDDI_NEG
   Header merge Vary "Accept" env=REDIRECT_VEDDI_NEG
+  # O LiteSpeed às vezes ignora o T=text/markdown da regra de reescrita e responde o .md
+  # como text/html; o tipo é fixado aqui, para o .md direto e para o negociado.
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=UTF-8"
+  </FilesMatch>
   # RFC 8288 na página inicial: llms.txt, versão Markdown e server card.
   Header set Link '</llms.txt>; rel="llms.txt"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service"; type="application/json"' env=VEDDI_HOME
 </IfModule>
