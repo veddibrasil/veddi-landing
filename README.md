@@ -8,14 +8,15 @@ Site público de marketing do VEDDI — HTML/CSS/JS puro, sem dependências de b
 veddi-landing/
   index.html          ← página principal (resumo dos módulos em cards)
   modulos/            ← hub + 1 página por módulo (GERADAS, não editar à mão)
-  scripts/            ← gerador das páginas de módulos (build_modulos.py)
-  sitemap.xml · robots.txt
+  scripts/            ← geradores (build_modulos.py, build_ai.py), validador e deploy
+  sitemap.xml · robots.txt · .htaccess           ← sitemap gerado; .htaccess vai para a Hostinger
+  llms.txt · llms-full.txt · **/*.md             ← GERADOS por build_ai.py (versões para agentes de IA)
+  .well-known/mcp/server-card.json               ← GERADO por build_ai.py
   termos-de-uso.html · politica-*.html  ← páginas legais
   assets/
     css/style.css     ← estilos
     js/main.js        ← interatividade (navbar mobile, FAQ, fade-in)
     images/           ← logos e imagens (copiar do projeto Laravel)
-  nginx.conf          ← configuração do servidor web
 ```
 
 ## Páginas de módulos
@@ -26,8 +27,28 @@ O conteúdo de todos os módulos fica em `scripts/modules_data.py`. Depois de ed
 python3 scripts/build_modulos.py
 ```
 
-Isso regenera `modulos/*.html`, o `sitemap.xml` e o trecho de cards da landing
-(entre `<!-- MODULES:START -->` e `<!-- MODULES:END -->` no `index.html`).
+Isso regenera `modulos/*.html`, `segmentos/*.html` e o trecho de cards da landing
+(entre `<!-- MODULES:START -->` e `<!-- MODULES:END -->` no `index.html`), e no fim roda
+`scripts/build_ai.py`.
+
+## Preços e camada para agentes de IA
+
+Preços ficam só em `PRICES` e `PLANS` (`scripts/segments_data.py`). O `build_ai.py` usa esses dados
+e o HTML já gerado para produzir:
+
+- `sitemap.xml` com `<lastmod>` = data do último commit de cada página (hoje, se ela tem mudança não commitada);
+- uma versão `.md` de cada página pública, a partir do `<main>` do HTML, e o `<link rel="alternate">` para ela;
+- `llms.txt`, `llms-full.txt` e `.well-known/mcp/server-card.json`;
+- as ofertas do JSON-LD `SoftwareApplication` no `index.html` e os dados da ferramenta WebMCP
+  `veddi_get_plans` em `assets/js/main.js` (entre `PLANS:START` e `PLANS:END`).
+
+Textos de preço escritos à mão (cards de add-on, simulador, FAQ, termos) não são gerados:
+o `check_seo.py` acusa quando o simulador, os cards, o JSON-LD ou os selos dos módulos
+divergem de `PRICES`, e avisa quando os termos de uso não citam um add-on.
+
+O `.htaccess` faz a negociação de conteúdo (`Accept: text/markdown` devolve a versão `.md`
+de qualquer página), põe `Vary: Accept`, o cabeçalho `Link` da página inicial e bloqueia
+arquivos de trabalho (scripts/, reels/, README, zips).
 O rodapé das páginas geradas é copiado do `index.html`: se mudar o rodapé, rode o script de novo
 (e ajuste à mão as páginas legais, que têm cópia própria).
 
@@ -66,57 +87,26 @@ npx serve .
 
 Acesse: http://localhost:3000
 
-## Deploy no VPS
+## Deploy (Hostinger)
 
-### 1. Copiar arquivos
-
-```bash
-# Via SCP
-scp -r . user@SEU_IP:/var/www/veddi-landing
-
-# Ou clonar via git no servidor
-git clone https://github.com/seu-usuario/veddi-landing /var/www/veddi-landing
-```
-
-### 2. Configurar nginx
+O site roda na Hostinger (LiteSpeed, CDN hcdn) em `domains/veddi.com.br/public_html`, com acesso
+SSH por chave (porta 65002; dados em hPanel → Avançado → Acesso SSH).
 
 ```bash
-# Copiar configuração
-sudo cp /var/www/veddi-landing/nginx.conf /etc/nginx/sites-available/veddi-landing
-sudo ln -s /etc/nginx/sites-available/veddi-landing /etc/nginx/sites-enabled/
-
-# Testar e recarregar
-sudo nginx -t
-sudo systemctl reload nginx
+python3 scripts/build_modulos.py   # se mudou conteúdo
+scripts/deploy.sh                  # simulação: lista o que vai mudar
+scripts/deploy.sh --go             # publica (roda o check_seo.py antes)
+scripts/check_live.sh              # confere produção: Markdown, headers, 404, bloqueios
 ```
 
-### 3. SSL com Let's Encrypt
-
-```bash
-sudo apt install certbot python3-certbot-nginx
-sudo certbot --nginx -d veddi.com.br -d www.veddi.com.br
-```
-
-### 4. Permissões
-
-```bash
-sudo chown -R www-data:www-data /var/www/veddi-landing
-sudo chmod -R 755 /var/www/veddi-landing
-```
-
-## Atualizações
-
-```bash
-# No servidor, dentro do diretório do projeto
-git pull origin main
-# Sem necessidade de rebuild — nginx serve os arquivos diretamente
-```
+O deploy sobe só os arquivos do site público. Não edite arquivos direto no gerenciador de
+arquivos da Hostinger: o próximo deploy sobrescreve, e o repositório fica sem a mudança.
 
 ## Personalização
 
 - **URL do app**: Substituir `https://app.veddi.com.br/cadastro` pelo domínio real do app Laravel
 - **Logos**: Adicionar `assets/images/logo_roxa.png` e `assets/images/logo_branca.png`
-- **Preços**: Editar diretamente no `index.html` se os planos mudarem
+- **Preços**: editar `PRICES`/`PLANS` em `scripts/segments_data.py`, rodar o build e ajustar os textos à mão que o `check_seo.py` apontar
 - **Open Graph image**: Adicionar `assets/images/og-image.png` (1200×630px)
 
 ## Google Analytics 4

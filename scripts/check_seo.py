@@ -5,11 +5,16 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://veddi.com.br"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_ai  # noqa: E402
+from modules_data import MODULES  # noqa: E402
+from segments_data import PLANS, PRICES  # noqa: E402
 
 
 def public_pages():
@@ -44,6 +49,128 @@ def local_target(page, value):
         return None
     target = ROOT / clean.lstrip("/") if clean.startswith("/") else page.parent / clean
     return target / "index.html" if clean.endswith("/") else target
+
+
+def check_ai_readiness(errors, warnings, pages, locations):
+    """Camada para agentes de IA (gerada por scripts/build_ai.py) e preços em sincronia."""
+    by_loc = {BASE + u: (path, u) for path, u, _ in build_ai.pages()}
+
+    # robots.txt
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for line in ("User-agent: *", "Allow: /", f"Sitemap: {BASE}/sitemap.xml"):
+        if line not in robots:
+            errors.append(f"robots.txt: faltando a linha {line!r}")
+    if not re.search(r"^Content-Signal: .*search=yes", robots, re.M):
+        errors.append("robots.txt: faltando Content-Signal com search=yes")
+
+    # sitemap.xml: lastmod válido em toda URL
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    for url in sitemap.findall("s:url", ns):
+        loc = url.findtext("s:loc", default="?", namespaces=ns)
+        mod = url.findtext("s:lastmod", default="", namespaces=ns)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", mod) or mod > date.today().isoformat():
+            errors.append(f"sitemap.xml: lastmod ausente ou inválido em {loc} ({mod!r})")
+
+    # Markdown de cada página + <link rel="alternate">
+    for loc in locations:
+        if loc not in by_loc:
+            continue
+        path, url_path = by_loc[loc]
+        md_url = build_ai.md_path(url_path)
+        html = path.read_text(encoding="utf-8")
+        if f'<link rel="alternate" type="text/markdown" href="{md_url}" />' not in html:
+            errors.append(f"{path.relative_to(ROOT)}: sem <link rel=\"alternate\" type=\"text/markdown\">")
+        md = ROOT / md_url.lstrip("/")
+        if not md.exists():
+            errors.append(f"{md_url}: versão Markdown não encontrada (rode scripts/build_modulos.py)")
+            continue
+        text = md.read_text(encoding="utf-8")
+        if not text.startswith("# ") or loc not in text:
+            errors.append(f"{md_url}: deve começar com '# ' e citar a URL canônica")
+        if build_ai.page_markdown(path, url_path) != text:
+            errors.append(f"{md_url}: desatualizado em relação ao HTML (rode scripts/build_ai.py)")
+
+    # llms.txt e llms-full.txt
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if not llms.startswith("# ") or "\n> " not in llms:
+        errors.append("llms.txt: deve começar com '# ' seguido de um resumo em '> '")
+    linked = set(re.findall(r"\]\((https://veddi\.com\.br/[^)]*)\)", llms))
+    for loc in locations:
+        if loc not in linked:
+            errors.append(f"llms.txt: sem link para {loc}")
+    if llms != build_ai.llms_txt():
+        errors.append("llms.txt: desatualizado (rode scripts/build_ai.py)")
+    full = ROOT / "llms-full.txt"
+    if not full.exists() or full.stat().st_size < 1000:
+        errors.append("llms-full.txt: ausente ou vazio")
+
+    # server card
+    try:
+        card = json.loads((ROOT / ".well-known/mcp/server-card.json").read_text(encoding="utf-8"))
+        for key in ("name", "version", "capabilities"):
+            if key not in card:
+                errors.append(f"server-card.json: faltando a chave {key!r}")
+        if {"endpoint", "endpointUrl", "transport"} & set(card):
+            errors.append("server-card.json: não deve declarar endpoint MCP sem backend real")
+        for res in card.get("capabilities", {}).get("resources", []):
+            if not (ROOT / res.replace(BASE + "/", "")).exists():
+                errors.append(f"server-card.json: recurso inexistente {res}")
+    except (OSError, json.JSONDecodeError) as error:
+        errors.append(f"server-card.json: ausente ou inválido ({error})")
+
+    # .htaccess
+    htaccess = (ROOT / ".htaccess").read_text(encoding="utf-8")
+    for needle, why in (
+        ("text/markdown", "negociação de conteúdo para Markdown"),
+        ('Header merge Vary "Accept"', "Vary: Accept"),
+        ('rel="llms.txt"', "cabeçalho Link (RFC 8288) na página inicial"),
+        ("^(scripts|reels", "bloqueio de arquivos que não são do site"),
+    ):
+        if needle not in htaccess:
+            errors.append(f".htaccess: faltando {why}")
+
+    # WebMCP: dados da ferramenta iguais ao catálogo
+    js = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
+    if "navigator.modelContext" not in js or "veddi_get_plans" not in js:
+        errors.append("assets/js/main.js: ferramenta WebMCP veddi_get_plans não encontrada")
+    block = re.search(r"/\* PLANS:START \*/\s*const VEDDI_PLANS = (.*?);\s*/\* PLANS:END \*/", js, re.S)
+    if not block or json.loads(block.group(1)) != build_ai.plans_data():
+        errors.append("assets/js/main.js: VEDDI_PLANS desatualizado (rode scripts/build_ai.py)")
+
+    # Preços: JSON-LD, simulador, cards de add-on e selos dos módulos batem com PRICES
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    ld = next((json.loads(raw) for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)
+               if '"SoftwareApplication"' in raw), {})
+    offers = {o["name"]: int(o["price"]) for o in ld.get("offers", [])}
+    for p in PLANS:
+        if offers.get(p["name"]) != PRICES[p["key"]]:
+            errors.append(f"index.html: JSON-LD sem a oferta {p['name']} a R${PRICES[p['key']]}")
+    for key, price in re.findall(r'name="addon" value="([a-z]+)" data-price="(\d+)"', home):
+        if PRICES.get(key) != int(price):
+            errors.append(f"index.html: simulador com {key}=R${price}; PRICES diz R${PRICES.get(key)}")
+    for slug, price in re.findall(r'<a class="addon-card[^"]*" href="/modulos/([a-z-]+)\.html">.*?<strong>R\$(\d+)</strong>', home, re.S):
+        plan = next((p for p in PLANS if p["module"] == slug), None)
+        if not plan:
+            errors.append(f"index.html: card de add-on /modulos/{slug}.html sem entrada em PLANS")
+        elif PRICES[plan["key"]] != int(price):
+            errors.append(f"index.html: card {plan['name']} com R${price}; PRICES diz R${PRICES[plan['key']]}")
+    for p in PLANS:
+        tag = (MODULES.get(p["module"] or "", {}).get("tag") or {}).get("text", "")
+        if p["module"] and f"R${PRICES[p['key']]}/" not in tag:
+            errors.append(f"modules_data.py: selo de {p['module']} ({tag!r}) não mostra R${PRICES[p['key']]}")
+
+    # Avisos (não bloqueiam): páginas legais que não citam um add-on do catálogo
+    terms = re.search(r"<main.*?</main>", (ROOT / "termos-de-uso.html").read_text(encoding="utf-8"), re.S).group(0)
+    for p in PLANS[1:]:
+        short = p["name"].replace("Módulo ", "")
+        if not re.search(rf"\b{re.escape(short)}\b", terms, re.I):
+            warnings.append(f"termos-de-uso.html não cita o add-on {p['name']} (R${PRICES[p['key']]})")
+
+    # Página inicial com links para quem somos, contato e páginas legais
+    for required in ("#quem-somos", "#contato", "termos-de-uso.html", "politica-privacidade.html"):
+        if required not in home:
+            errors.append(f"index.html: sem link para {required}")
 
 
 def main():
@@ -116,6 +243,11 @@ def main():
         errors.append("sitemap.xml não contém exatamente as URLs canônicas das páginas públicas")
 
     json.loads((ROOT / "assets/images/favicon/site.webmanifest").read_text(encoding="utf-8"))
+
+    warnings = []
+    check_ai_readiness(errors, warnings, pages, locations)
+    for warning in warnings:
+        print(f"aviso: {warning}")
 
     if errors:
         print(f"SEO: {len(errors)} erro(s) em {len(pages)} páginas")

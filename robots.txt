@@ -1,4 +1,9 @@
+# Sinais de uso do conteúdo (https://contentsignals.org/):
+#   search    indexar e mostrar em resultados de busca
+#   ai-input  usar o conteúdo para responder em tempo real (RAG, agentes)
+#   ai-train  treinar ou ajustar modelos de IA
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://veddi.com.br/sitemap.xml

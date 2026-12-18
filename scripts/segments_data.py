@@ -13,9 +13,13 @@ PRICES = {
     "fiscal": 149,
     "garcom": 99,
     "estoque": 49,
+    "financeiro": 49,
     "totem": 199,
     "maquininha": 60,
 }
+
+ACTIVATION_FEE = 99  # taxa única de ativação, cobrada na primeira mensalidade
+TRIAL_DAYS = 7
 
 LABELS = {
     "base": "Plano Veddi (1 filial, pedidos ilimitados)",
@@ -23,9 +27,37 @@ LABELS = {
     "fiscal": "Módulo Fiscal (NFC-e automática)",
     "garcom": "Módulo Garçom",
     "estoque": "Estoque Geral",
+    "financeiro": "Módulo Financeiro",
     "totem": "Totem de autoatendimento",
     "maquininha": "Maquininha integrada (1 aparelho)",
 }
+
+# Catálogo público de planos e add-ons. Fonte única para o JSON-LD de ofertas da home,
+# o llms.txt, o index.md e a ferramenta WebMCP (assets/js/main.js). Os preços vêm de PRICES.
+#   key       chave em PRICES
+#   name      nome da oferta
+#   unit      período de cobrança
+#   module    slug da página do módulo (None = sem página própria)
+#   requires  add-on obrigatório na filial
+#   note      descrição curta (JSON-LD e listas para agentes)
+PLANS = [
+    {"key": "base", "name": "Plano Veddi", "unit": "mês", "module": None, "requires": None,
+     "note": f"1 filial inclusa e R${PRICES['branch']}/mês por filial a mais, sem limite. Pedidos ilimitados, sem comissão por pedido."},
+    {"key": "pdv", "name": "PDV", "unit": "mês por filial", "module": "pdv", "requires": None,
+     "note": "Mesas, comandas, caixa e divisão de pagamento."},
+    {"key": "garcom", "name": "Módulo Garçom", "unit": "mês por filial", "module": "garcom", "requires": "pdv",
+     "note": "O garçom lança os pedidos na mesa pelo celular."},
+    {"key": "fiscal", "name": "Módulo Fiscal", "unit": "mês por filial", "module": "nota-fiscal", "requires": None,
+     "note": "Emissão automática de NFC-e a cada pagamento confirmado."},
+    {"key": "estoque", "name": "Módulo Estoque Geral", "unit": "mês por filial", "module": "estoque-geral", "requires": None,
+     "note": "Insumos, fichas técnicas, entrada por XML NF-e, lista de compras e CMV. Grátis na filial com PDV + Módulo Fiscal."},
+    {"key": "financeiro", "name": "Módulo Financeiro", "unit": "mês por filial", "module": "financeiro", "requires": None,
+     "note": "Contas a pagar e a receber, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos."},
+    {"key": "totem", "name": "Módulo Totem", "unit": "mês por filial", "module": "totem", "requires": None,
+     "note": "Totem de autoatendimento, até 3 aparelhos por filial, com painel de senhas."},
+    {"key": "maquininha", "name": "Maquininha integrada", "unit": "mês por maquininha", "module": "maquininha", "requires": "pdv",
+     "note": "O valor sai do PDV ou do totem direto para a maquininha."},
+]
 
 # Combos de exemplo usados na landing e nas páginas de segmento.
 COMBOS = {

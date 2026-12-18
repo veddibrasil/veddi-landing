@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Gera a camada do site para buscadores e agentes de IA.
+
+Uso (na raiz do projeto; o build_modulos.py já chama este script no fim):
+    python3 scripts/build_ai.py
+
+Saída:
+    sitemap.xml                         URLs canônicas com <lastmod> real (git)
+    <página>.md                         versão Markdown de cada página pública
+    llms.txt                            resumo do site para LLMs (llmstxt.org)
+    llms-full.txt                       todas as páginas em Markdown, num arquivo só
+    .well-known/mcp/server-card.json    descrição dos recursos para agentes
+    index.html                          ofertas do JSON-LD (SoftwareApplication) a partir de PLANS
+    assets/js/main.js                   dados da ferramenta WebMCP (entre PLANS:START/END)
+    + <link rel="alternate" type="text/markdown"> no <head> de cada página
+
+Fontes: scripts/modules_data.py e scripts/segments_data.py (PRICES, PLANS).
+"""
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from modules_data import GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
+from segments_data import ACTIVATION_FEE, PLANS, PRICES, SEGMENTS, TRIAL_DAYS  # noqa: E402
+
+BASE = "https://veddi.com.br"
+EMAIL = "contato@veddi.com.br"
+CNPJ = "66.539.173/0001-90"
+LOGIN = "https://app.veddi.com.br/admin/login"
+CARD_VERSION = "1.1.0"
+LEGAL = [
+    ("termos-de-uso.html", "Termos de Uso"),
+    ("politica-privacidade.html", "Política de Privacidade"),
+    ("politica-cancelamento.html", "Cancelamento e Reembolso"),
+    ("politica-entrega.html", "Política de Entrega"),
+]
+SUMMARY = (
+    "Sistema para restaurantes, lanchonetes e delivery: cardápio digital, pedidos pelo próprio link "
+    "sem comissão, PIX confirmado automaticamente, PDV com mesas e comandas, totem de autoatendimento, "
+    "nota fiscal (NFC-e), estoque e gestão financeira. "
+    f"Plano fixo de R${PRICES['base']}/mês com 1 filial e pedidos ilimitados, "
+    f"R${PRICES['branch']}/mês por filial a mais; {TRIAL_DAYS} dias de teste grátis, sem cartão de crédito. "
+    "Funciona no navegador, sem instalar nada."
+)
+
+
+# ───────────────────────── páginas ─────────────────────────
+def pages():
+    """Páginas públicas na ordem do sitemap: (arquivo, caminho da URL, prioridade)."""
+    items = [(ROOT / "index.html", "/", "1.0"), (ROOT / "modulos" / "index.html", "/modulos/", "0.9")]
+    items += [(ROOT / "modulos" / f"{s}.html", f"/modulos/{s}.html", "0.8") for g in GROUPS for s in g["slugs"]]
+    items += [(ROOT / "segmentos" / f"{s}.html", f"/segmentos/{s}.html", "0.8") for s in SEGMENTS]
+    items += [(ROOT / f, f"/{f}", "0.3") for f, _ in LEGAL]
+    return items
+
+
+def md_path(url_path):
+    """/ -> /index.md · /modulos/ -> /modulos/index.md · /x/y.html -> /x/y.md"""
+    if url_path.endswith("/"):
+        return url_path + "index.md"
+    return url_path[: -len(".html")] + ".md"
+
+
+def lastmod(path):
+    """Data do último commit do arquivo; hoje, se ele tem mudança ainda não commitada."""
+    rel = path.relative_to(ROOT).as_posix()
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if not run("status", "--porcelain", "--", rel):
+        committed = run("log", "-1", "--format=%cs", "--", rel)
+        if committed:
+            return committed
+    return date.today().isoformat()
+
+
+# ───────────────────────── HTML -> Markdown ─────────────────────────
+SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "form", "select", "textarea",
+             "iframe", "canvas", "video", "audio", "img", "picture", "nav", "input", "output"}
+BLOCK_TAGS = {"p", "div", "section", "article", "header", "footer", "aside", "figure", "figcaption",
+              "blockquote", "dl", "dt", "dd", "details", "summary", "main", "address", "caption"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class MarkdownConverter(HTMLParser):
+    """Conversor simples e previsível do <main> das páginas para Markdown.
+
+    Um <a> que envolve blocos (card com título e texto) vira link no primeiro título
+    de dentro dele; o rótulo do card ("Saiba mais", classe *__link) é descartado.
+    """
+
+    OPEN, CLOSE = "\x01", "\x02"   # marcadores de **negrito**, resolvidos no fim
+
+    def __init__(self, page_url):
+        super().__init__(convert_charrefs=True)
+        self.page_url = page_url
+        self.blocks = []
+        self.inline = [[]]      # pilha de buffers inline (a, strong, em)
+        self.links = []         # <a> abertos: {"href", "block", "used"}
+        self.skip_stack = []    # tags que abriram um trecho ignorado
+        self.lists = []         # pilha de ["ul"|"ol", contador]
+        self.heading = None
+        self.table = None
+        self.row = None
+        self.in_main = False
+
+    # helpers
+    def text(self):
+        return re.sub(r"\s+", " ", "".join("".join(b) for b in self.inline)).strip()
+
+    def collapse(self):
+        """Um bloco começou dentro de <a>/<strong>: o link passa a ser de bloco."""
+        if len(self.inline) > 1:
+            self.inline = [[x for b in self.inline for x in b]]
+        for link in self.links:
+            link["block"] = True
+
+    def flush(self, prefix=""):
+        content = self.text()
+        self.inline = [[]]
+        if content:
+            self.blocks.append(prefix + content)
+
+    def block_start(self, prefix=""):
+        self.collapse()
+        self.flush(prefix)
+
+    def skips(self, tag, a):
+        cls = a.get("class") or ""
+        return (
+            tag in SKIP_TAGS
+            or a.get("aria-hidden") == "true"
+            or "hidden" in a
+            or "data-md-skip" in a
+            or "skip-link" in cls
+            or (any(l["block"] for l in self.links) and re.search(r"__link\b", cls))
+        )
+
+    def cont(self):
+        return ("  " * len(self.lists)) if self.lists else ""
+
+    # parser
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+            return
+        if not self.in_main or tag in VOID_TAGS and tag != "br":
+            return
+        if self.skip_stack:
+            self.skip_stack.append(tag)
+            return
+        a = dict(attrs)
+        if self.skips(tag, a):
+            self.skip_stack = [tag]
+            return
+        if re.fullmatch(r"h[1-6]", tag):
+            self.block_start(self.cont())
+            self.heading = int(tag[1])
+        elif tag in ("ul", "ol"):
+            self.block_start(self.cont())
+            self.lists.append([tag, 0])
+        elif tag == "li":
+            self.block_start(self.cont())
+            if self.lists:
+                kind, n = self.lists[-1]
+                self.lists[-1][1] += 1
+                self.inline[0].append(f"\x03{'  ' * (len(self.lists) - 1)}{f'{n + 1}.' if kind == 'ol' else '-'} ")
+        elif tag == "table":
+            self.block_start()
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.inline = [[]]
+        elif tag == "button":
+            self.block_start(self.cont())
+            if "faq__question" in (a.get("class") or ""):
+                self.heading = 3
+        elif tag == "a":
+            self.inline.append([])
+            self.links.append({"href": a.get("href") or "", "block": False, "used": False, "start": len(self.blocks)})
+        elif tag in ("strong", "b", "em", "i"):
+            self.inline.append([])
+        elif tag == "br":
+            self.inline[-1].append(" ")
+        elif tag in BLOCK_TAGS:
+            self.block_start(self.cont())
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.flush()
+            self.in_main = False
+            return
+        if not self.in_main or tag in VOID_TAGS:
+            return
+        if self.skip_stack:
+            self.skip_stack.pop()
+            return
+        if re.fullmatch(r"h[1-6]", tag) or (tag == "button" and self.heading):
+            level = self.heading or 3
+            self.heading = None
+            content = self.text()
+            labels = []
+            for link in self.links:
+                if link["block"] and not link["used"] and content:
+                    content = self.render_link(content, link["href"])
+                    link["used"] = True
+                    # selos do card ("Add-on", "Em breve") vêm antes do título no HTML
+                    labels = self.blocks[link["start"]:]
+                    del self.blocks[link["start"]:]
+                    break
+            self.inline = [[]]
+            if content:
+                self.blocks.append(self.cont() + "#" * level + " " + content)
+            self.blocks += [self.cont() + f"*{x.strip()}*" for x in labels if not x.lstrip().startswith(("#", "\x03"))]
+        elif tag in ("ul", "ol"):
+            self.block_start(self.cont())
+            if self.lists:
+                self.lists.pop()
+        elif tag in ("li", "button") or tag in BLOCK_TAGS:
+            self.block_start(self.cont())
+        elif tag in ("td", "th") and self.row is not None:
+            self.row.append(self.text().replace("|", "\\|"))
+            self.inline = [[]]
+        elif tag == "tr" and self.table is not None and self.row is not None:
+            if any(self.row):
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            if self.table:
+                self.blocks.append(self.render_table(self.table))
+            self.table = None
+        elif tag == "a" and self.links:
+            link = self.links.pop()
+            if link["block"]:
+                if not link["used"]:
+                    content = self.text()
+                    self.inline = [[]]
+                    if content:
+                        self.blocks.append(self.cont() + self.render_link(content, link["href"]))
+                else:
+                    self.flush(self.cont())
+            elif len(self.inline) > 1:
+                content = "".join(self.inline.pop())
+                self.inline[-1].append(self.render_link(content, link["href"]))
+        elif tag in ("strong", "b") and len(self.inline) > 1:
+            content = "".join(self.inline.pop()).strip()
+            self.inline[-1].append(f"{self.OPEN}{content}{self.CLOSE}" if content else "")
+        elif tag in ("em", "i") and len(self.inline) > 1:
+            content = "".join(self.inline.pop()).strip()
+            self.inline[-1].append(f"*{content}*" if content else "")
+
+    def handle_data(self, data):
+        if self.in_main and not self.skip_stack:
+            self.inline[-1].append(data)
+
+    def render_link(self, content, href):
+        content = re.sub(r"\s+", " ", content).strip()
+        if not content:
+            return ""
+        if not href or href == "#" or href.startswith("javascript:"):
+            return content
+        return f"[{content}]({urljoin(self.page_url, href)})"
+
+    @staticmethod
+    def render_table(rows):
+        width = max(len(r) for r in rows)
+        rows = [r + [""] * (width - len(r)) for r in rows]
+        lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
+        lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+        return "\n".join(lines)
+
+
+def tidy(block):
+    o, c = MarkdownConverter.OPEN, MarkdownConverter.CLOSE
+    block = re.sub(rf"(?<=[\w%)]){o}", " " + o, block)
+    block = re.sub(rf"{c}(?=[\w(])", c + " ", block)
+    block = block.replace(o, "**").replace(c, "**")
+    return re.sub(r" ([.,;:!?)])", r"\1", block)
+
+
+def html_to_markdown(html, page_url):
+    parser = MarkdownConverter(page_url)
+    parser.feed(html)
+    parser.close()
+    out = []
+    for block in parser.blocks:
+        block = tidy(block)
+        item = block.lstrip().startswith("\x03")
+        block = block.replace("\x03", "").rstrip()
+        if item:
+            block = block.lstrip()
+            if block.endswith(("- ", "-")) or re.fullmatch(r"\s*(-|\d+\.)", block):
+                continue
+        # itens de lista seguidos ficam juntos; continuação de item vai para a mesma linha
+        prev_item = out and re.match(r"\s*(-|\d+\.) ", out[-1].splitlines()[-1])
+        if item and prev_item:
+            out[-1] += "\n" + block
+        elif prev_item and block.startswith("  ") and not block.lstrip().startswith("#"):
+            out[-1] += " " + block.strip()
+        else:
+            out.append(block if block.startswith("|") else block.strip())
+    return "\n\n".join(out)
+
+
+def page_markdown(path, url_path):
+    html = path.read_text(encoding="utf-8")
+    canonical = BASE + url_path
+    title = unescape(re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip())
+    desc = unescape(re.search(r'<meta name="description" content="(.*?)"', html, re.S).group(1).strip())
+    blocks = html_to_markdown(html, canonical).split("\n\n")
+    h1 = next((i for i, b in enumerate(blocks) if b.startswith("# ")), None)
+    first = blocks.pop(h1) if h1 is not None else f"# {title}"
+    body = "\n\n".join(blocks)
+    quote = "" if desc in body else f"> {desc}\n\n"
+    return (f"{first}\n\n{quote}{body}\n\n---\n\n"
+            f"Fonte: {canonical} · Veddi Tecnologia, CNPJ {CNPJ}\n")
+
+
+# ───────────────────────── arquivos gerados ─────────────────────────
+def sitemap():
+    rows = []
+    for path, url_path, priority in pages():
+        rows.append(f"  <url><loc>{BASE}{url_path}</loc><lastmod>{lastmod(path)}</lastmod><priority>{priority}</priority></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+def brl(value):
+    return f"R${value}"
+
+
+def plan_line(p):
+    price = brl(PRICES[p["key"]])
+    req = f", requer {next(x['name'] for x in PLANS if x['key'] == p['requires'])}" if p["requires"] else ""
+    return f"{p['name']}: {price}/{p['unit']}{req}. {p['note']}"
+
+
+def plans_markdown():
+    lines = [f"- {plan_line(p)}" for p in PLANS]
+    lines.append(f"- Taxa única de ativação de {brl(ACTIVATION_FEE)}, cobrada junto com a primeira mensalidade.")
+    lines.append(f"- Teste grátis de {TRIAL_DAYS} dias, sem cartão de crédito. Sem fidelidade; cancele quando quiser.")
+    lines.append("- Taxas do meio de pagamento (PIX e cartão) são à parte.")
+    return "\n".join(lines)
+
+
+def llms_txt():
+    out = [f"# Veddi\n\n> {SUMMARY}\n"]
+    out.append(
+        "Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` "
+        "(ou use `index.md` nas URLs que terminam em `/`), ou peça a URL normal com `Accept: text/markdown`. "
+        f"O conteúdo completo está em [llms-full.txt]({BASE}/llms-full.txt).\n"
+    )
+    out.append("## Páginas principais\n")
+    out.append(f"- [Início]({BASE}/): apresentação do sistema, comparativo com marketplaces e simulador de comissão")
+    out.append(f"- [Todos os módulos]({BASE}/modulos/): lista completa de funcionalidades da plataforma")
+    out.append(f"- [Teste grátis]({SIGNUP}): cadastro com {TRIAL_DAYS} dias grátis, sem cartão")
+    out.append(f"- [Acesso ao painel]({LOGIN}): login de quem já é cliente\n")
+    for g in GROUPS:
+        out.append(f"## Módulos: {g['title']}\n")
+        for slug in g["slugs"]:
+            m = MODULES[slug]
+            tag = f" ({m['tag']['text']})" if m.get("tag") else ""
+            out.append(f"- [{m['short']}]({BASE}/modulos/{slug}.html): {m['blurb']}{tag}")
+        out.append("")
+    out.append("## Para quem é\n")
+    for slug, sg in SEGMENTS.items():
+        out.append(f"- [{sg['short']}]({BASE}/segmentos/{slug}.html): {sg['card']}")
+    out.append("\n## Planos e preços\n")
+    out.append(plans_markdown() + "\n")
+    out.append("## Contato e legal\n")
+    out.append(f"- E-mail: {EMAIL}")
+    out.append(f"- WhatsApp: {WHATSAPP}")
+    out += [f"- [{name}]({BASE}/{f})" for f, name in LEGAL]
+    out.append("\n## Optional\n")
+    out.append(f"- [Conteúdo completo em Markdown]({BASE}/llms-full.txt): todas as páginas públicas num arquivo só")
+    out.append(f"- [Sitemap]({BASE}/sitemap.xml)")
+    return "\n".join(out) + "\n"
+
+
+def llms_full(markdowns):
+    head = f"# Veddi: conteúdo completo do site\n\n> {SUMMARY}\n\n## Planos e preços\n\n{plans_markdown()}\n"
+    return head + "\n\n" + "\n\n---\n\n".join(markdowns)
+
+
+def server_card():
+    return {
+        "name": "Veddi",
+        "version": CARD_VERSION,
+        "description": "Site público do Veddi, sistema para restaurantes, lanchonetes e delivery. "
+                       "Recursos somente leitura para agentes; não há servidor MCP remoto.",
+        "url": BASE + "/",
+        "capabilities": {
+            "webmcp": {
+                "page": BASE + "/",
+                "tools": ["veddi_get_plans"],
+                "note": "Ferramenta somente leitura registrada no navegador via navigator.modelContext na página inicial.",
+            },
+            "resources": [BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/sitemap.xml"]
+                         + [BASE + md_path(u) for _, u, _ in pages()],
+            "content_negotiation": {
+                "markdown": "Toda página HTML pública responde em Markdown quando pedida com Accept: text/markdown.",
+            },
+        },
+        "limits": {
+            "mcp_endpoint": "Nenhum endpoint MCP remoto. O site é HTML estático; a ferramenta WebMCP existe só no navegador.",
+        },
+    }
+
+
+def offers_ld():
+    offers = []
+    for p in PLANS:
+        prefix = "Plano mensal: " if p["key"] == "base" else f"Add-on ({p['unit']}): "
+        extra = f" {TRIAL_DAYS} dias de teste grátis." if p["key"] == "base" else ""
+        req = f" Requer {next(x['name'] for x in PLANS if x['key'] == p['requires'])}." if p["requires"] else ""
+        offer = {
+            "@type": "Offer",
+            "name": p["name"],
+            "price": str(PRICES[p["key"]]),
+            "priceCurrency": "BRL",
+            "description": prefix + p["note"][0].lower() + p["note"][1:] + req + extra,
+        }
+        if p["module"]:
+            offer["url"] = f"{BASE}/modulos/{p['module']}.html"
+        offers.append(offer)
+    body = json.dumps(offers, ensure_ascii=False, indent=2)
+    return '"offers": ' + body.replace("\n", "\n    ")
+
+
+def plans_data():
+    return {
+        "currency": "BRL",
+        "trial": f"{TRIAL_DAYS} dias grátis, sem cartão de crédito",
+        "activationFee": ACTIVATION_FEE,
+        "branchPrice": PRICES["branch"],
+        "plans": [
+            {
+                "name": p["name"],
+                "price": PRICES[p["key"]],
+                "period": p["unit"],
+                "type": "plano" if p["key"] == "base" else "add-on",
+                **({"requires": next(x["name"] for x in PLANS if x["key"] == p["requires"])} if p["requires"] else {}),
+                "note": p["note"],
+                **({"url": f"{BASE}/modulos/{p['module']}.html"} if p["module"] else {}),
+            }
+            for p in PLANS
+        ],
+        "source": BASE + "/#planos",
+    }
+
+
+def plans_js():
+    return "const VEDDI_PLANS = " + json.dumps(plans_data(), ensure_ascii=False, indent=2).replace("\n", "\n  ") + ";"
+
+
+# ───────────────────────── sincronizações em arquivos existentes ─────────────────────────
+def ensure_alternate(path, url_path):
+    """Garante <link rel="alternate" type="text/markdown"> logo depois do canonical."""
+    html = path.read_text(encoding="utf-8")
+    tag = f'<link rel="alternate" type="text/markdown" href="{md_path(url_path)}" />'
+    html = re.sub(r'\n\s*<link rel="alternate" type="text/markdown"[^>]*>', "", html)
+    new, n = re.subn(r'(\n(\s*)<link rel="canonical"[^>]*>)', lambda m: f"{m.group(1)}\n{m.group(2)}{tag}", html, count=1)
+    if n != 1:
+        sys.exit(f"{path}: <link rel=\"canonical\"> não encontrado")
+    if new != path.read_text(encoding="utf-8"):
+        path.write_text(new, encoding="utf-8")
+
+
+def sync_offers():
+    path = ROOT / "index.html"
+    html = path.read_text(encoding="utf-8")
+    new, n = re.subn(r'"offers": \[.*?\n    \]', lambda _: offers_ld(), html, count=1, flags=re.S)
+    if n != 1:
+        sys.exit('index.html: "offers" do JSON-LD SoftwareApplication não encontrado')
+    if new != html:
+        path.write_text(new, encoding="utf-8")
+
+
+def sync_plans_js():
+    path = ROOT / "assets" / "js" / "main.js"
+    js = path.read_text(encoding="utf-8")
+    new, n = re.subn(r"/\* PLANS:START \*/.*?/\* PLANS:END \*/",
+                     lambda _: "/* PLANS:START */\n  " + plans_js() + "\n  /* PLANS:END */", js, count=1, flags=re.S)
+    if n != 1:
+        sys.exit("assets/js/main.js: marcadores PLANS:START/END não encontrados")
+    if new != js:
+        path.write_text(new, encoding="utf-8")
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8")
+
+
+def main():
+    sync_offers()
+    sync_plans_js()
+    markdowns = []
+    for path, url_path, _ in pages():
+        ensure_alternate(path, url_path)
+        md = page_markdown(path, url_path)
+        write(ROOT / md_path(url_path).lstrip("/"), md)
+        markdowns.append(md)
+    write(ROOT / "llms.txt", llms_txt())
+    write(ROOT / "llms-full.txt", llms_full(markdowns))
+    write(ROOT / ".well-known" / "mcp" / "server-card.json",
+          json.dumps(server_card(), ensure_ascii=False, indent=2) + "\n")
+    # por último: o lastmod depende do estado final dos arquivos
+    write(ROOT / "sitemap.xml", sitemap())
+    print(f"ok: {len(markdowns)} páginas em Markdown + llms.txt + llms-full.txt + server card + sitemap")
+
+
+if __name__ == "__main__":
+    main()

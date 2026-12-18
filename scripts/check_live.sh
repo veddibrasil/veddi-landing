@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Confere em produção a camada para agentes de IA e o bloqueio de arquivos internos.
+#   scripts/check_live.sh [https://veddi.com.br]
+set -uo pipefail
+BASE="${1:-https://veddi.com.br}"
+fail=0
+ok()  { printf '  ok   %s\n' "$1"; }
+bad() { printf '  FALHA %s\n' "$1"; fail=1; }
+hdr() { curl -s -o /dev/null -D - "${@:2}" "$BASE$1" | tr -d '\r'; }
+code() { curl -s -o /dev/null -w '%{http_code}' "${@:2}" "$BASE$1"; }
+expect_code() { local c; c=$(code "$1" "${@:3}"); [[ "$c" == "$2" ]] && ok "$1 -> $c" || bad "$1 -> $c (esperado $2)"; }
+
+echo "Arquivos para agentes"
+for p in /robots.txt /sitemap.xml /llms.txt /llms-full.txt /index.md /modulos/index.md /modulos/pdv.md /.well-known/mcp/server-card.json; do
+  expect_code "$p" 200
+done
+curl -s "$BASE/.well-known/mcp/server-card.json" | python3 -m json.tool >/dev/null && ok "server card é JSON válido" || bad "server card inválido"
+curl -s "$BASE/robots.txt" | grep -q '^Content-Signal:' && ok "robots.txt com Content-Signal" || bad "robots.txt sem Content-Signal (cache da CDN?)"
+[[ $(curl -s "$BASE/sitemap.xml" | grep -c '<lastmod>') -gt 0 ]] && ok "sitemap com lastmod" || bad "sitemap sem lastmod"
+
+echo "Negociação de conteúdo"
+for p in / /index.html /modulos/ /modulos/pdv.html /segmentos/pizzaria.html /termos-de-uso.html; do
+  md=$(hdr "$p" -H 'Accept: text/markdown')
+  html=$(hdr "$p" -H 'Accept: text/html')
+  grep -qi '^content-type: text/markdown' <<<"$md" && ok "$p com Accept: text/markdown -> markdown" || bad "$p não respondeu markdown"
+  grep -qi '^content-type: text/html' <<<"$html" && ok "$p no navegador -> html" || bad "$p não respondeu html"
+  grep -Eqi '^vary:.*\baccept[[:space:]]*(,|$)' <<<"$html" && ok "$p com Vary: Accept" || bad "$p sem Vary: Accept"
+done
+hdr / | grep -qi '^link:.*rel="llms.txt"' && ok "Link (RFC 8288) na página inicial" || bad "página inicial sem cabeçalho Link"
+
+echo "Comportamento normal preservado"
+expect_code / 200
+expect_code /modulos/financeiro.html 200
+expect_code /pagina-que-nao-existe-xyz 404
+expect_code /pagina-que-nao-existe-xyz.html 404 -H 'Accept: text/markdown'
+
+echo "Arquivos internos bloqueados"
+for p in /Arquivo.zip /README.md /nginx.conf /scripts/check_seo.py /reels/package.json; do
+  c=$(code "$p" -I)
+  [[ "$c" == 403 || "$c" == 404 ]] && ok "$p -> $c" || bad "$p -> $c (deveria ser 403/404)"
+done
+
+exit $fail

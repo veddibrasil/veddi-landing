@@ -1,0 +1,39 @@
+# Veddi: regras do site estático na Hostinger (LiteSpeed/Apache).
+# Versionado no repositório e publicado por scripts/deploy.sh.
+
+# Markdown e texto em UTF-8.
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Arquivos de trabalho que não fazem parte do site público.
+  RewriteRule ^(scripts|reels|\.claude)(/|$) - [F,L]
+  RewriteRule ^(README\.md|nginx\.conf|Arquivo\.zip|.*\.py)$ - [F,L]
+
+  # Marca as páginas HTML (para o Vary) e a página inicial (para o Link).
+  RewriteRule ^((?:[^/]+/)*|.+\.html)$ - [E=VEDDI_NEG:1]
+  RewriteRule ^(index\.html)?$ - [E=VEDDI_HOME:1]
+
+  # Negociação de conteúdo: com "Accept: text/markdown", cada página responde com a
+  # versão Markdown gerada por scripts/build_ai.py. Navegadores pedem text/html e
+  # continuam recebendo a página normal.
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^((?:[^/]+/)*)$ $1index.md [L,T=text/markdown,E=VEDDI_NEG:1]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^(.+)\.html$ $1.md [L,T=text/markdown,E=VEDDI_NEG:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # A mesma URL tem duas representações: o cache precisa separar por Accept.
+  Header merge Vary "Accept" env=VEDDI_NEG
+  Header merge Vary "Accept" env=REDIRECT_VEDDI_NEG
+  # RFC 8288 na página inicial: llms.txt, versão Markdown e server card.
+  Header set Link '</llms.txt>; rel="llms.txt"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service"; type="application/json"' env=VEDDI_HOME
+</IfModule>

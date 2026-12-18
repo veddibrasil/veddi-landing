@@ -8,8 +8,8 @@ Uso (na raiz do projeto):
 Saída:
     modulos/index.html          hub com todos os módulos
     modulos/<slug>.html         uma página por módulo
-    sitemap.xml                 sitemap do site
     index.html                  só o trecho entre <!-- MODULES:START --> e <!-- MODULES:END -->
+    + tudo que scripts/build_ai.py gera (sitemap, Markdown, llms.txt...), chamado no fim
 
 O conteúdo vive em scripts/modules_data.py (fonte única).
 """
@@ -353,7 +353,7 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=4"></script>
+<script src="/assets/js/main.js?v=5"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
@@ -1050,14 +1050,6 @@ def sync_faq_ld(index):
     return new
 
 
-def sitemap():
-    urls = [("/", "1.0"), ("/modulos/", "0.9")] + [(url(s), "0.8") for g in GROUPS for s in g["slugs"]]
-    urls += [(seg_url(s), "0.8") for s in SEGMENTS]
-    urls += [(f"/{p}", "0.3") for p in ("termos-de-uso.html", "politica-privacidade.html", "politica-cancelamento.html", "politica-entrega.html")]
-    items = "\n".join(f"  <url><loc>{BASE}{p}</loc><priority>{pr}</priority></url>" for p, pr in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n'
-
-
 def main():
     (ROOT / "modulos").mkdir(exist_ok=True)
     for slug in MODULES:
@@ -1074,7 +1066,6 @@ def main():
     for old in (ROOT / "segmentos").glob("*.html"):
         if old.stem not in SEGMENTS:
             old.unlink()
-    (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     sync_headers()
 
     index_path = ROOT / "index.html"
@@ -1091,7 +1082,10 @@ def main():
         sys.exit("Marcadores NETWORK:START/END não encontrados em index.html")
     new = sync_faq_ld(new)
     index_path.write_text(new, encoding="utf-8")
-    print(f"ok: {len(MODULES)} módulos + {len(SEGMENTS)} segmentos + hub + sitemap + landing")
+    print(f"ok: {len(MODULES)} módulos + {len(SEGMENTS)} segmentos + hub + landing")
+    # sitemap, Markdown, llms.txt e demais arquivos para agentes
+    import build_ai
+    build_ai.main()
 
 
 if __name__ == "__main__":

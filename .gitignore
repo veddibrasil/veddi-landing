@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# pacotes e arquivos grandes que não vão para o site nem para o git
+*.zip

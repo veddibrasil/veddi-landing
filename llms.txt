@@ -1,0 +1,79 @@
+# Veddi
+
+> Sistema para restaurantes, lanchonetes e delivery: cardápio digital, pedidos pelo próprio link sem comissão, PIX confirmado automaticamente, PDV com mesas e comandas, totem de autoatendimento, nota fiscal (NFC-e), estoque e gestão financeira. Plano fixo de R$99/mês com 1 filial e pedidos ilimitados, R$79/mês por filial a mais; 7 dias de teste grátis, sem cartão de crédito. Funciona no navegador, sem instalar nada.
+
+Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou use `index.md` nas URLs que terminam em `/`), ou peça a URL normal com `Accept: text/markdown`. O conteúdo completo está em [llms-full.txt](https://veddi.com.br/llms-full.txt).
+
+## Páginas principais
+
+- [Início](https://veddi.com.br/): apresentação do sistema, comparativo com marketplaces e simulador de comissão
+- [Todos os módulos](https://veddi.com.br/modulos/): lista completa de funcionalidades da plataforma
+- [Teste grátis](https://app.veddi.com.br/cadastro): cadastro com 7 dias grátis, sem cartão
+- [Acesso ao painel](https://app.veddi.com.br/admin/login): login de quem já é cliente
+
+## Módulos: Vendas online
+
+- [Cardápio digital](https://veddi.com.br/modulos/cardapio-digital.html): Categorias, fotos e preços, com disponibilidade controlada pelo painel.
+- [Pedidos pelo seu link](https://veddi.com.br/modulos/link-de-pedidos.html): Um link próprio para o cliente pedir e pagar, sem baixar aplicativo.
+- [Delivery, retirada e salão](https://veddi.com.br/modulos/delivery-retirada.html): Escolha as modalidades; o frete é calculado automaticamente.
+- [Pagamentos PIX e cartão](https://veddi.com.br/modulos/pagamentos.html): O pedido é confirmado sozinho. Ou receba na entrega, se preferir.
+- [Agendamento e pausas](https://veddi.com.br/modulos/agendamento-pausas.html): Pedidos agendados, feriados e pausa de produto em um toque.
+- [Aceite com alarme](https://veddi.com.br/modulos/aceite-de-pedidos.html): Alarme até aceitar, com prazo e estorno automático se passar do tempo.
+
+## Módulos: Operação e atendimento
+
+- [PDV, mesas e caixa](https://veddi.com.br/modulos/pdv.html): Atendimento no salão e no balcão, com caixa e divisão de conta. (Add-on · R$99/mês por filial)
+- [Garçom no celular](https://veddi.com.br/modulos/garcom.html): O garçom lança o pedido na mesa e ele vai direto para a cozinha e o bar. (Add-on · R$99/mês por filial)
+- [Maquininha integrada](https://veddi.com.br/modulos/maquininha.html): O valor sai do sistema direto para a maquininha, sem digitar. (Add-on · R$60/mês por maquininha)
+- [Totem de autoatendimento](https://veddi.com.br/modulos/totem.html): O cliente pede e paga sozinho e retira por senha. (Add-on · R$199/mês por filial)
+- [Filas de cozinha, bar e entrega](https://veddi.com.br/modulos/filas-cozinha-bar-entrega.html): Cada estação vê só o que é dela, em uma fila feita para o celular. (Incluído no PDV)
+- [Equipe e permissões](https://veddi.com.br/modulos/equipe-permissoes.html): Usuários por função, papéis personalizados e permissão por pessoa.
+- [iFood, 99Food e Keeta](https://veddi.com.br/modulos/marketplaces.html): Pedidos dos marketplaces no mesmo painel do seu link.
+- [Pedidos pelo WhatsApp](https://veddi.com.br/modulos/whatsapp.html): O cliente pede conversando no WhatsApp e o sistema entende o pedido. (Em desenvolvimento)
+
+## Módulos: Gestão e financeiro
+
+- [Dashboard e estoque](https://veddi.com.br/modulos/dashboard-relatorios.html): Pedidos do dia, faturamento e estoque em tempo real.
+- [Módulo Financeiro](https://veddi.com.br/modulos/financeiro.html): Contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE. (Add-on · R$49/mês por filial)
+- [Estoque Geral](https://veddi.com.br/modulos/estoque-geral.html): Controle ingredientes, embalagens, compras por XML, contagem e custo real. (Add-on · R$49/mês por filial · Grátis com PDV + Fiscal)
+- [Itens vendidos](https://veddi.com.br/modulos/itens-vendidos.html): O que mais vende, com comparação e sugestões para vender mais.
+- [Carteira financeira](https://veddi.com.br/modulos/carteira.html): Extrato de cada venda, com taxas e valor líquido em tempo real.
+- [Nota fiscal (NFC-e)](https://veddi.com.br/modulos/nota-fiscal.html): Configure uma vez; a NFC-e sai sozinha a cada pagamento confirmado. (Add-on · R$149/mês por filial)
+
+## Para quem é
+
+- [Rede de restaurantes](https://veddi.com.br/segmentos/rede-de-restaurantes.html): Várias filiais em um painel só: pedidos, cardápio, equipe e relatórios da rede, com R$79 por filial a mais.
+- [Pizzaria](https://veddi.com.br/segmentos/pizzaria.html): Tamanhos, bordas e adicionais, frete por bairro e pedidos agendados para a noite toda.
+- [Hamburgueria](https://veddi.com.br/segmentos/hamburgueria.html): Ponto da carne, adicionais e totem para o cliente pedir sozinho no balcão.
+- [Restaurante e marmitaria](https://veddi.com.br/segmentos/restaurante.html): Salão com mesas e garçom, marmitas no delivery, nota fiscal e custo real dos insumos.
+- [Comida caseira e saudável](https://veddi.com.br/segmentos/comida-caseira.html): Venda pelo link no WhatsApp e no Instagram, com encomendas agendadas e PIX automático.
+- [Sushi e japonês](https://veddi.com.br/segmentos/japones.html): Cardápio com fotos, observações por peça, delivery próprio e salão com comandas.
+- [Açaí, sucos e lanchonete](https://veddi.com.br/segmentos/acai-lanchonete.html): Tamanhos e complementos, venda rápida no balcão com leitor e senha de retirada.
+
+## Planos e preços
+
+- Plano Veddi: R$99/mês. 1 filial inclusa e R$79/mês por filial a mais, sem limite. Pedidos ilimitados, sem comissão por pedido.
+- PDV: R$99/mês por filial. Mesas, comandas, caixa e divisão de pagamento.
+- Módulo Garçom: R$99/mês por filial, requer PDV. O garçom lança os pedidos na mesa pelo celular.
+- Módulo Fiscal: R$149/mês por filial. Emissão automática de NFC-e a cada pagamento confirmado.
+- Módulo Estoque Geral: R$49/mês por filial. Insumos, fichas técnicas, entrada por XML NF-e, lista de compras e CMV. Grátis na filial com PDV + Módulo Fiscal.
+- Módulo Financeiro: R$49/mês por filial. Contas a pagar e a receber, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos.
+- Módulo Totem: R$199/mês por filial. Totem de autoatendimento, até 3 aparelhos por filial, com painel de senhas.
+- Maquininha integrada: R$60/mês por maquininha, requer PDV. O valor sai do PDV ou do totem direto para a maquininha.
+- Taxa única de ativação de R$99, cobrada junto com a primeira mensalidade.
+- Teste grátis de 7 dias, sem cartão de crédito. Sem fidelidade; cancele quando quiser.
+- Taxas do meio de pagamento (PIX e cartão) são à parte.
+
+## Contato e legal
+
+- E-mail: contato@veddi.com.br
+- WhatsApp: https://wa.me/5544991886565
+- [Termos de Uso](https://veddi.com.br/termos-de-uso.html)
+- [Política de Privacidade](https://veddi.com.br/politica-privacidade.html)
+- [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html)
+- [Política de Entrega](https://veddi.com.br/politica-entrega.html)
+
+## Optional
+
+- [Conteúdo completo em Markdown](https://veddi.com.br/llms-full.txt): todas as páginas públicas num arquivo só
+- [Sitemap](https://veddi.com.br/sitemap.xml)
