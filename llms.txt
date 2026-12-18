@@ -64,10 +64,13 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 - Teste grátis de 7 dias, sem cartão de crédito. Sem fidelidade; cancele quando quiser.
 - Taxas do meio de pagamento (PIX e cartão) são à parte.
 
-## Contato e legal
+## Empresa, contato e legal
 
+- VEDDI TECH LTDA, CNPJ 66.539.173/0001-90, Maringá/PR
 - E-mail: contato@veddi.com.br
-- WhatsApp: https://wa.me/5544991886565
+- Telefone e WhatsApp: (44) 99188-6565 (https://wa.me/5544991886565)
+- [Quem somos](https://veddi.com.br/sobre.html)
+- [Contato](https://veddi.com.br/contato.html)
 - [Termos de Uso](https://veddi.com.br/termos-de-uso.html)
 - [Política de Privacidade](https://veddi.com.br/politica-privacidade.html)
 - [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html)

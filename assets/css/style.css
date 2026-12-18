@@ -2053,3 +2053,27 @@ a.audience__card { color: inherit; }
   .rede-table .comparison__table tbody td { padding: 12px 8px; }
   .rede-table .comparison__table th:first-child, .rede-table .comparison__table td:first-child { padding-left: 14px; }
 }
+
+/* ── Dados da empresa (Quem somos e Contato) ── */
+.company-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #ede9fe;
+  border-radius: 16px;
+}
+.company-card__data { display: grid; gap: 14px; margin: 0; }
+.company-card__data div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; }
+.company-card__data dt { font-weight: 700; color: #1f2937; }
+.company-card__data dd { margin: 0; color: #4b5563; }
+.company-card a { color: var(--purple); }
+.company-card__title { font-weight: 700; color: #1f2937; margin-bottom: 10px; }
+.company-card__legal ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .company-card { grid-template-columns: 1fr; padding: 24px; }
+  .company-card__data div { grid-template-columns: 1fr; gap: 2px; }
+}

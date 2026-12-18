@@ -17,6 +17,18 @@ de uma loja de exemplo ("Sabor da Casa").
 WHATSAPP = "https://wa.me/5544991886565"
 SIGNUP = "https://app.veddi.com.br/cadastro"
 
+# Dados cadastrais (Receita Federal) usados no rodapé, em Quem somos, Contato e no JSON-LD.
+COMPANY = {
+    "legal_name": "VEDDI TECH LTDA",
+    "cnpj": "66.539.173/0001-90",
+    "city": "Maringá",
+    "region": "PR",
+    "email": "contato@veddi.com.br",
+    "phone": "+55-44-99188-6565",
+    "phone_display": "(44) 99188-6565",
+    "phone_href": "tel:+5544991886565",
+}
+
 # Grupos exibidos na landing e no hub. `cols` = colunas no desktop.
 GROUPS = [
     {

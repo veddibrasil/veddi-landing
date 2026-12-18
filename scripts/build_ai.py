@@ -13,8 +13,9 @@ Saída:
     .well-known/mcp/server-card.json    server card do servidor MCP (mcp/index.php)
     mcp/data.json                       dados do servidor MCP
     index.html                          ofertas do JSON-LD (SoftwareApplication) a partir de PLANS
-    assets/js/main.js                   dados da ferramenta WebMCP (entre PLANS:START/END)
-    + <link rel="alternate" type="text/markdown"> no <head> de cada página
+    + no <head> de cada página: <link rel="alternate" type="text/markdown">, rel="privacy-policy",
+      rel="terms-of-service" e o registro WebMCP (entre WEBMCP:START/END), com as mesmas
+      ferramentas do servidor MCP, lendo /mcp/data.json
 
 Fontes: scripts/modules_data.py e scripts/segments_data.py (PRICES, PLANS).
 """
@@ -30,13 +31,17 @@ from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from modules_data import GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
+from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
 from segments_data import ACTIVATION_FEE, PLANS, PRICES, SEGMENTS, TRIAL_DAYS  # noqa: E402
 
 BASE = "https://veddi.com.br"
-EMAIL = "contato@veddi.com.br"
-CNPJ = "66.539.173/0001-90"
+EMAIL = COMPANY["email"]
+CNPJ = COMPANY["cnpj"]
 LOGIN = "https://app.veddi.com.br/admin/login"
+INSTITUTIONAL = [
+    ("sobre.html", "Quem somos"),
+    ("contato.html", "Contato"),
+]
 LEGAL = [
     ("termos-de-uso.html", "Termos de Uso"),
     ("politica-privacidade.html", "Política de Privacidade"),
@@ -59,6 +64,7 @@ def pages():
     items = [(ROOT / "index.html", "/", "1.0"), (ROOT / "modulos" / "index.html", "/modulos/", "0.9")]
     items += [(ROOT / "modulos" / f"{s}.html", f"/modulos/{s}.html", "0.8") for g in GROUPS for s in g["slugs"]]
     items += [(ROOT / "segmentos" / f"{s}.html", f"/segmentos/{s}.html", "0.8") for s in SEGMENTS]
+    items += [(ROOT / f, f"/{f}", "0.5") for f, _ in INSTITUTIONAL]
     items += [(ROOT / f, f"/{f}", "0.3") for f, _ in LEGAL]
     return items
 
@@ -375,9 +381,11 @@ def llms_txt():
         out.append(f"- [{sg['short']}]({BASE}/segmentos/{slug}.html): {sg['card']}")
     out.append("\n## Planos e preços\n")
     out.append(plans_markdown() + "\n")
-    out.append("## Contato e legal\n")
+    out.append("## Empresa, contato e legal\n")
+    out.append(f"- {COMPANY['legal_name']}, CNPJ {CNPJ}, {COMPANY['city']}/{COMPANY['region']}")
     out.append(f"- E-mail: {EMAIL}")
-    out.append(f"- WhatsApp: {WHATSAPP}")
+    out.append(f"- Telefone e WhatsApp: {COMPANY['phone_display']} ({WHATSAPP})")
+    out += [f"- [{name}]({BASE}/{f})" for f, name in INSTITUTIONAL]
     out += [f"- [{name}]({BASE}/{f})" for f, name in LEGAL]
     out.append("\n## Optional\n")
     out.append(f"- [Conteúdo completo em Markdown]({BASE}/llms-full.txt): todas as páginas públicas num arquivo só")
@@ -413,7 +421,7 @@ def server_card():
         "authentication": {"required": False},
         "tools": [t["name"] for t in MCP_TOOLS],
         "resources": [BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/sitemap.xml"],
-        "webmcp": {"page": BASE + "/", "tools": ["veddi_get_plans"]},
+        "webmcp": {"pages": "todas as páginas de " + BASE, "tools": [WEBMCP_PREFIX + t["name"] for t in MCP_TOOLS]},
     }
 
 
@@ -429,6 +437,69 @@ MCP_TOOLS = [
     {"name": "get_segment", "title": "Detalhar um tipo de negócio",
      "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes."},
 ]
+
+
+WEBMCP_PREFIX = "veddi_"
+
+
+def tool_schema(name):
+    """inputSchema JSON de cada ferramenta (igual no WebMCP; o mcp/index.php monta o mesmo)."""
+    def obj(props, required=()):
+        schema = {"type": "object", "properties": props, "additionalProperties": False}
+        if required:
+            schema["required"] = list(required)
+        return schema
+    if name == "list_modules":
+        return obj({"group": {"type": "string", "description": "Filtra por grupo de módulos.",
+                              "enum": [g["title"] for g in GROUPS]}})
+    if name == "get_module":
+        return obj({"slug": {"type": "string", "description": "Identificador do módulo (veja veddi_list_modules).",
+                             "enum": [s for g in GROUPS for s in g["slugs"]]}}, ["slug"])
+    if name == "get_segment":
+        return obj({"slug": {"type": "string", "description": "Identificador do tipo de negócio (veja veddi_list_segments).",
+                             "enum": list(SEGMENTS)}}, ["slug"])
+    return obj({})
+
+
+WEBMCP_JS = """(() => {
+    const TOOLS = %s;
+    let data;
+    const load = () => data || (data = fetch('/mcp/data.json').then((r) => r.json()));
+    const out = (value, isError) => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value, ...(isError ? { isError: true } : {}) });
+    const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
+    const find = (list, slug, what) => { const item = list.find((x) => x.slug === slug); return item ? out(item) : out({ error: what + ' não encontrado: ' + slug }, true); };
+    const RUN = {
+      get_plans: async () => out((await load()).plans),
+      list_modules: async ({ group } = {}) => out({ modules: (await load()).modules.filter((m) => !group || m.group === group).map((m) => pick(m, ['slug', 'name', 'group', 'summary', 'tag', 'status', 'url'])) }),
+      get_module: async ({ slug } = {}) => find((await load()).modules, slug, 'Módulo'),
+      list_segments: async () => out({ segments: (await load()).segments.map((s) => pick(s, ['slug', 'name', 'summary', 'url'])) }),
+      get_segment: async ({ slug } = {}) => find((await load()).segments, slug, 'Tipo de negócio'),
+    };
+    let done = false;
+    const register = () => {
+      const mc = navigator.modelContext;
+      if (done || !mc || typeof mc.registerTool !== 'function') return done;
+      done = true;
+      TOOLS.forEach(({ key, ...tool }) => { try { mc.registerTool({ ...tool, execute: RUN[key] }); } catch (_) {} });
+      return true;
+    };
+    if (!register()) window.addEventListener('load', register, { once: true });
+  })();"""
+
+
+def webmcp_block():
+    """Registro WebMCP (navigator.modelContext) inline no <head>: ferramentas somente leitura."""
+    tools = [{
+        "key": t["name"],
+        "name": WEBMCP_PREFIX + t["name"],
+        "description": t["description"] + " Somente leitura; dados públicos do site.",
+        "inputSchema": tool_schema(t["name"]),
+        "annotations": {"readOnlyHint": True},
+    } for t in MCP_TOOLS]
+    tools_js = json.dumps(tools, ensure_ascii=False).replace("</", "<\\/")
+    return ("  <!-- WEBMCP:START (gerado por scripts/build_ai.py — não editar à mão) -->\n"
+            "  <script>\n  /* WebMCP: ferramentas para agentes de IA no navegador; mesmos dados do servidor MCP em /mcp. */\n  "
+            + WEBMCP_JS % tools_js + "\n  </script>\n  <!-- WEBMCP:END -->")
 
 
 def mcp_data():
@@ -527,21 +598,28 @@ def plans_data():
     }
 
 
-def plans_js():
-    return "const VEDDI_PLANS = " + json.dumps(plans_data(), ensure_ascii=False, indent=2).replace("\n", "\n  ") + ";"
-
-
 # ───────────────────────── sincronizações em arquivos existentes ─────────────────────────
-def ensure_alternate(path, url_path):
-    """Garante <link rel="alternate" type="text/markdown"> logo depois do canonical."""
-    html = path.read_text(encoding="utf-8")
-    tag = f'<link rel="alternate" type="text/markdown" href="{md_path(url_path)}" />'
-    html = re.sub(r'\n\s*<link rel="alternate" type="text/markdown"[^>]*>', "", html)
-    new, n = re.subn(r'(\n(\s*)<link rel="canonical"[^>]*>)', lambda m: f"{m.group(1)}\n{m.group(2)}{tag}", html, count=1)
+HEAD_LINKS = [
+    '<link rel="privacy-policy" href="/politica-privacidade.html" />',
+    '<link rel="terms-of-service" href="/termos-de-uso.html" />',
+]
+
+
+def ensure_head(path, url_path):
+    """No <head>: versão Markdown, páginas legais (RFC 6903) logo após o canonical e o WebMCP antes de </head>."""
+    original = path.read_text(encoding="utf-8")
+    html = re.sub(r'\n\s*<link rel="(?:alternate" type="text/markdown|privacy-policy|terms-of-service)"[^>]*>', "", original)
+    tags = [f'<link rel="alternate" type="text/markdown" href="{md_path(url_path)}" />'] + HEAD_LINKS
+    html, n = re.subn(r'(\n(\s*)<link rel="canonical"[^>]*>)',
+                      lambda m: m.group(1) + "".join(f"\n{m.group(2)}{t}" for t in tags), html, count=1)
     if n != 1:
         sys.exit(f"{path}: <link rel=\"canonical\"> não encontrado")
-    if new != path.read_text(encoding="utf-8"):
-        path.write_text(new, encoding="utf-8")
+    html = re.sub(r'\n\s*<!-- WEBMCP:START.*?<!-- WEBMCP:END -->', "", html, flags=re.S)
+    html, n = re.subn(r'\n</head>', lambda _: "\n" + webmcp_block() + "\n</head>", html, count=1)
+    if n != 1:
+        sys.exit(f"{path}: </head> não encontrado")
+    if html != original:
+        path.write_text(html, encoding="utf-8")
 
 
 def sync_offers():
@@ -554,17 +632,6 @@ def sync_offers():
         path.write_text(new, encoding="utf-8")
 
 
-def sync_plans_js():
-    path = ROOT / "assets" / "js" / "main.js"
-    js = path.read_text(encoding="utf-8")
-    new, n = re.subn(r"/\* PLANS:START \*/.*?/\* PLANS:END \*/",
-                     lambda _: "/* PLANS:START */\n  " + plans_js() + "\n  /* PLANS:END */", js, count=1, flags=re.S)
-    if n != 1:
-        sys.exit("assets/js/main.js: marcadores PLANS:START/END não encontrados")
-    if new != js:
-        path.write_text(new, encoding="utf-8")
-
-
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != content:
@@ -573,10 +640,9 @@ def write(path, content):
 
 def main():
     sync_offers()
-    sync_plans_js()
     markdowns = []
     for path, url_path, _ in pages():
-        ensure_alternate(path, url_path)
+        ensure_head(path, url_path)
         md = page_markdown(path, url_path)
         write(ROOT / md_path(url_path).lstrip("/"), md)
         markdowns.append(md)

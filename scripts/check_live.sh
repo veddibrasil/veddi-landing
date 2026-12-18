@@ -39,10 +39,17 @@ for p in / /index.html /modulos/ /modulos/pdv.html /segmentos/pizzaria.html /ter
   grep -Eqi '^vary:.*\baccept[[:space:]]*(,|$)' <<<"$html" && ok "$p com Vary: Accept" || bad "$p sem Vary: Accept"
 done
 hdr / | grep -qi '^link:.*rel="llms.txt"' && ok "Link (RFC 8288) na página inicial" || bad "página inicial sem cabeçalho Link"
+home=$(curl -s "$BASE/")
+grep -q 'navigator.modelContext' <<<"$home" && grep -q 'veddi_get_plans' <<<"$home" && ok "WebMCP registrado no HTML da página inicial" || bad "WebMCP ausente no HTML"
+grep -q 'rel="privacy-policy"' <<<"$home" && grep -q 'rel="terms-of-service"' <<<"$home" && ok "rel=privacy-policy e terms-of-service" || bad "sem rel=privacy-policy/terms-of-service"
+grep -q '"telephone": "+55' <<<"$home" && ok "telephone no JSON-LD Organization" || bad "JSON-LD sem telephone"
 
 echo "Comportamento normal preservado"
 expect_code / 200
 expect_code /modulos/financeiro.html 200
+expect_code /sobre.html 200
+expect_code /contato.html 200
+expect_code /mcp/data.json 200
 expect_code /pagina-que-nao-existe-xyz 404
 expect_code /pagina-que-nao-existe-xyz.html 404 -H 'Accept: text/markdown'
 

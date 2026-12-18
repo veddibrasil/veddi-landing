@@ -34,9 +34,13 @@
     "https://veddi.com.br/sitemap.xml"
   ],
   "webmcp": {
-    "page": "https://veddi.com.br/",
+    "pages": "todas as páginas de https://veddi.com.br",
     "tools": [
-      "veddi_get_plans"
+      "veddi_get_plans",
+      "veddi_list_modules",
+      "veddi_get_module",
+      "veddi_list_segments",
+      "veddi_get_segment"
     ]
   }
 }

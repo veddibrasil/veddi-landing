@@ -24,6 +24,8 @@ def public_pages():
         *sorted((ROOT / "segmentos").glob("*.html")),
         *sorted(ROOT.glob("politica-*.html")),
         ROOT / "termos-de-uso.html",
+        ROOT / "sobre.html",
+        ROOT / "contato.html",
     ]
 
 
@@ -81,6 +83,11 @@ def check_ai_readiness(errors, warnings, pages, locations):
         html = path.read_text(encoding="utf-8")
         if f'<link rel="alternate" type="text/markdown" href="{md_url}" />' not in html:
             errors.append(f"{path.relative_to(ROOT)}: sem <link rel=\"alternate\" type=\"text/markdown\">")
+        for tag in build_ai.HEAD_LINKS:
+            if tag not in html:
+                errors.append(f"{path.relative_to(ROOT)}: sem {tag}")
+        if build_ai.webmcp_block() not in html:
+            errors.append(f"{path.relative_to(ROOT)}: registro WebMCP ausente ou desatualizado (rode scripts/build_modulos.py)")
         md = ROOT / md_url.lstrip("/")
         if not md.exists():
             errors.append(f"{md_url}: versão Markdown não encontrada (rode scripts/build_modulos.py)")
@@ -138,13 +145,13 @@ def check_ai_readiness(errors, warnings, pages, locations):
         if needle not in htaccess:
             errors.append(f".htaccess: faltando {why}")
 
-    # WebMCP: dados da ferramenta iguais ao catálogo
-    js = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
-    if "navigator.modelContext" not in js or "veddi_get_plans" not in js:
-        errors.append("assets/js/main.js: ferramenta WebMCP veddi_get_plans não encontrada")
-    block = re.search(r"/\* PLANS:START \*/\s*const VEDDI_PLANS = (.*?);\s*/\* PLANS:END \*/", js, re.S)
-    if not block or json.loads(block.group(1)) != build_ai.plans_data():
-        errors.append("assets/js/main.js: VEDDI_PLANS desatualizado (rode scripts/build_ai.py)")
+    # WebMCP: registrado só pelo bloco inline do <head> (evita registro duplicado)
+    if "modelContext" in (ROOT / "assets/js/main.js").read_text(encoding="utf-8"):
+        errors.append("assets/js/main.js: WebMCP deve ficar só no bloco WEBMCP do <head>")
+    data_names = {t["name"] for t in json.loads((ROOT / "mcp/data.json").read_text(encoding="utf-8"))["tools"]}
+    for t in build_ai.MCP_TOOLS:
+        if t["name"] not in data_names:
+            errors.append(f"mcp/data.json: ferramenta {t['name']} ausente")
 
     # Preços: JSON-LD, simulador, cards de add-on e selos dos módulos batem com PRICES
     home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -176,7 +183,7 @@ def check_ai_readiness(errors, warnings, pages, locations):
             warnings.append(f"termos-de-uso.html não cita o add-on {p['name']} (R${PRICES[p['key']]})")
 
     # Página inicial com links para quem somos, contato e páginas legais
-    for required in ("#quem-somos", "#contato", "termos-de-uso.html", "politica-privacidade.html"):
+    for required in ('href="sobre.html"', 'href="contato.html"', 'href="termos-de-uso.html"', 'href="politica-privacidade.html"'):
         if required not in home:
             errors.append(f"index.html: sem link para {required}")
 

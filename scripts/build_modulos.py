@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from modules_data import GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
+from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
 from segments_data import COMBOS, LABELS, NETWORK, NETWORK_SLUG, PRICES, SEGMENTS, combo_total  # noqa: E402
 
 ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
@@ -207,7 +207,7 @@ def footer_html():
     # imagens e âncoras relativas -> absolutas (páginas ficam em /modulos/)
     foot = foot.replace('src="assets/', 'src="/assets/')
     foot = re.sub(r'href="#', 'href="/#', foot)
-    foot = re.sub(r'href="((?:termos|politica)[^"]*\.html)"', r'href="/\1"', foot)
+    foot = re.sub(r'href="((?:termos|politica|sobre|contato)[^"]*\.html)"', r'href="/\1"', foot)
     return foot
 
 
@@ -252,7 +252,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=4" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=5" />
 </head>'''
 
 
@@ -265,8 +265,18 @@ def page_ld(title, description, path, items, page_type="WebPage", item_list=None
             "@type": "Organization",
             "@id": BASE + "/#organization",
             "name": "Veddi",
+            "legalName": COMPANY["legal_name"],
+            "taxID": COMPANY["cnpj"],
             "url": BASE + "/",
             "logo": {"@type": "ImageObject", "url": LOGO},
+            "email": COMPANY["email"],
+            "telephone": COMPANY["phone"],
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": COMPANY["city"],
+                "addressRegion": COMPANY["region"],
+                "addressCountry": "BR",
+            },
         },
         {
             "@type": "WebSite",
@@ -353,7 +363,7 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=5"></script>
+<script src="/assets/js/main.js?v=6"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
@@ -595,6 +605,96 @@ def hub_page():
         + "\n</main>\n\n"
         + footer_html()
         + TAIL.format(wa=whatsapp_svg())
+    )
+
+
+# ───────────────────────── institucionais ─────────────────────────
+def index_section(section_id):
+    """Copia uma seção da landing (Quem somos, Fale conosco) para a página própria."""
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(rf'<section class="[^"]*" id="{section_id}".*?</section>', index, re.S)
+    if not m:
+        sys.exit(f"index.html: seção #{section_id} não encontrada")
+    return m.group(0)
+
+
+def company_section():
+    c = COMPANY
+    legal = "".join(f'<li><a href="/{f}">{e(t)}</a></li>' for f, t in (
+        ("termos-de-uso.html", "Termos de Uso"),
+        ("politica-privacidade.html", "Política de Privacidade"),
+        ("politica-cancelamento.html", "Cancelamento e Reembolso"),
+        ("politica-entrega.html", "Política de Entrega"),
+    ))
+    return f'''<section class="mod-section mod-section--alt" aria-labelledby="empresa-title">
+  <div class="container">
+    <div class="mod-section__head">
+      <span class="section-label">Empresa</span>
+      <h2 class="section-title" id="empresa-title">Dados da empresa</h2>
+    </div>
+    <div class="company-card">
+      <dl class="company-card__data">
+        <div><dt>Razão social</dt><dd>{e(c["legal_name"])}</dd></div>
+        <div><dt>CNPJ</dt><dd>{e(c["cnpj"])}</dd></div>
+        <div><dt>Sede</dt><dd>{e(c["city"])}/{e(c["region"])}, Brasil</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:{ea(c["email"])}">{e(c["email"])}</a></dd></div>
+        <div><dt>Telefone e WhatsApp</dt><dd><a href="{ea(c["phone_href"])}">{e(c["phone_display"])}</a></dd></div>
+      </dl>
+      <div class="company-card__legal">
+        <p class="company-card__title">Documentos</p>
+        <ul>{legal}</ul>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+def institutional_page(path, crumb, title, description, h1, lead, section_id, page_type):
+    crumbs = [("Início", "/"), (crumb, path)]
+    hero = f'''<section class="mod-hero mod-hero--hub">
+  <div class="container">
+    {breadcrumb_html(crumbs)}
+    <div class="mod-hero__text mod-hero__text--center">
+      <h1 class="mod-hero__title">{e(h1)}</h1>
+      <p class="mod-hero__lead">{e(lead)}</p>
+      <div class="mod-hero__ctas">
+        <a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>
+        <a href="{WHATSAPP}" target="_blank" rel="noopener" class="btn btn-outline-white">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>'''
+    return (
+        head_html(title, description, path, page_ld(title, description, path, crumbs, page_type=page_type))
+        + "\n<body>\n\n"
+        + SKIP + header_html()
+        + '\n\n<main id="conteudo">\n'
+        + hero + "\n\n" + index_section(section_id) + "\n\n" + company_section()
+        + "\n</main>\n\n"
+        + footer_html()
+        + TAIL.format(wa=whatsapp_svg())
+    )
+
+
+def about_page():
+    return institutional_page(
+        "/sobre.html", "Quem somos",
+        "Quem somos | Veddi, sistema para restaurantes",
+        f"Conheça o Veddi, plataforma brasileira de gestão e vendas para restaurantes e delivery, da {COMPANY['legal_name']} (CNPJ {COMPANY['cnpj']}), de {COMPANY['city']}/{COMPANY['region']}.",
+        "Quem somos",
+        "O Veddi é uma plataforma brasileira de gestão e vendas para negócios de alimentação, feita para você vender pelo seu próprio canal, sem comissão.",
+        "quem-somos", "AboutPage",
+    )
+
+
+def contact_page():
+    return institutional_page(
+        "/contato.html", "Contato",
+        "Contato | Veddi, sistema para restaurantes",
+        f"Fale com o Veddi pelo WhatsApp {COMPANY['phone_display']} ou pelo e-mail {COMPANY['email']}. Tire dúvidas sobre o sistema, planos e módulos.",
+        "Fale com a gente",
+        "Dúvidas sobre o sistema, planos ou módulos? Nossa equipe responde pelo WhatsApp e pelo e-mail.",
+        "contato", "ContactPage",
     )
 
 
@@ -1067,6 +1167,8 @@ def main():
         if old.stem not in SEGMENTS:
             old.unlink()
     sync_headers()
+    (ROOT / "sobre.html").write_text(about_page(), encoding="utf-8")
+    (ROOT / "contato.html").write_text(contact_page(), encoding="utf-8")
 
     index_path = ROOT / "index.html"
     index = index_path.read_text(encoding="utf-8")

@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#7A00A3" />
   <link rel="canonical" href="https://veddi.com.br/modulos/itens-vendidos.html" />
   <link rel="alternate" type="text/markdown" href="/modulos/itens-vendidos.md" />
+  <link rel="privacy-policy" href="/politica-privacidade.html" />
+  <link rel="terms-of-service" href="/termos-de-uso.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://veddi.com.br/modulos/itens-vendidos.html" />
@@ -37,10 +39,20 @@
         "@type": "Organization",
         "@id": "https://veddi.com.br/#organization",
         "name": "Veddi",
+        "legalName": "VEDDI TECH LTDA",
+        "taxID": "66.539.173/0001-90",
         "url": "https://veddi.com.br/",
         "logo": {
           "@type": "ImageObject",
           "url": "https://veddi.com.br/assets/images/veddi_logo_2.png"
+        },
+        "email": "contato@veddi.com.br",
+        "telephone": "+55-44-99188-6565",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Maringá",
+          "addressRegion": "PR",
+          "addressCountry": "BR"
         }
       },
       {
@@ -116,7 +128,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=4" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=5" />
+  <!-- WEBMCP:START (gerado por scripts/build_ai.py — não editar à mão) -->
+  <script>
+  /* WebMCP: ferramentas para agentes de IA no navegador; mesmos dados do servidor MCP em /mcp. */
+  (() => {
+    const TOOLS = [{"key": "get_plans", "name": "veddi_get_plans", "description": "Planos, add-ons e preços públicos do Veddi (R$/mês), com teste grátis e taxa de ativação. Somente leitura; dados públicos do site.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}, "annotations": {"readOnlyHint": true}}, {"key": "list_modules", "name": "veddi_list_modules", "description": "Lista os módulos do Veddi (funcionalidades), com resumo, grupo, selo (add-on, incluído, em desenvolvimento) e link. Somente leitura; dados públicos do site.", "inputSchema": {"type": "object", "properties": {"group": {"type": "string", "description": "Filtra por grupo de módulos.", "enum": ["Vendas online", "Operação e atendimento", "Gestão e financeiro"]}}, "additionalProperties": false}, "annotations": {"readOnlyHint": true}}, {"key": "get_module", "name": "veddi_get_module", "description": "Detalhes de um módulo: como funciona, recursos, observações, preço quando é add-on e link da página. Somente leitura; dados públicos do site.", "inputSchema": {"type": "object", "properties": {"slug": {"type": "string", "description": "Identificador do módulo (veja veddi_list_modules).", "enum": ["cardapio-digital", "link-de-pedidos", "delivery-retirada", "pagamentos", "agendamento-pausas", "aceite-de-pedidos", "pdv", "garcom", "maquininha", "totem", "filas-cozinha-bar-entrega", "equipe-permissoes", "marketplaces", "whatsapp", "dashboard-relatorios", "financeiro", "estoque-geral", "itens-vendidos", "carteira", "nota-fiscal"]}}, "additionalProperties": false, "required": ["slug"]}, "annotations": {"readOnlyHint": true}}, {"key": "list_segments", "name": "veddi_list_segments", "description": "Tipos de negócio atendidos (pizzaria, hamburgueria, rede de restaurantes...) com resumo e link. Somente leitura; dados públicos do site.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}, "annotations": {"readOnlyHint": true}}, {"key": "get_segment", "name": "veddi_get_segment", "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes. Somente leitura; dados públicos do site.", "inputSchema": {"type": "object", "properties": {"slug": {"type": "string", "description": "Identificador do tipo de negócio (veja veddi_list_segments).", "enum": ["rede-de-restaurantes", "pizzaria", "hamburgueria", "restaurante", "comida-caseira", "japones", "acai-lanchonete"]}}, "additionalProperties": false, "required": ["slug"]}, "annotations": {"readOnlyHint": true}}];
+    let data;
+    const load = () => data || (data = fetch('/mcp/data.json').then((r) => r.json()));
+    const out = (value, isError) => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value, ...(isError ? { isError: true } : {}) });
+    const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
+    const find = (list, slug, what) => { const item = list.find((x) => x.slug === slug); return item ? out(item) : out({ error: what + ' não encontrado: ' + slug }, true); };
+    const RUN = {
+      get_plans: async () => out((await load()).plans),
+      list_modules: async ({ group } = {}) => out({ modules: (await load()).modules.filter((m) => !group || m.group === group).map((m) => pick(m, ['slug', 'name', 'group', 'summary', 'tag', 'status', 'url'])) }),
+      get_module: async ({ slug } = {}) => find((await load()).modules, slug, 'Módulo'),
+      list_segments: async () => out({ segments: (await load()).segments.map((s) => pick(s, ['slug', 'name', 'summary', 'url'])) }),
+      get_segment: async ({ slug } = {}) => find((await load()).segments, slug, 'Tipo de negócio'),
+    };
+    let done = false;
+    const register = () => {
+      const mc = navigator.modelContext;
+      if (done || !mc || typeof mc.registerTool !== 'function') return done;
+      done = true;
+      TOOLS.forEach(({ key, ...tool }) => { try { mc.registerTool({ ...tool, execute: RUN[key] }); } catch (_) {} });
+      return true;
+    };
+    if (!register()) window.addEventListener('load', register, { once: true });
+  })();
+  </script>
+  <!-- WEBMCP:END -->
 </head>
 <body>
 
@@ -423,8 +464,8 @@
       <div class="footer__col">
         <h4 class="footer__col-title">Empresa</h4>
         <nav aria-label="Links da empresa">
-          <a href="/#quem-somos">Quem Somos</a>
-          <a href="/#contato">Fale Conosco</a>
+          <a href="/sobre.html">Quem Somos</a>
+          <a href="/contato.html">Fale Conosco</a>
         </nav>
       </div>
 
@@ -459,7 +500,7 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=5"></script>
+<script src="/assets/js/main.js?v=6"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
