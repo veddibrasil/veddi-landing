@@ -10,7 +10,7 @@ Ao criar uma conta ou utilizar a plataforma Veddi, você concorda integralmente 
 
 ## 1. Sobre a Veddi
 
-A **Veddi Tecnologia** disponibiliza uma plataforma de software (SaaS) para gestão e vendas de negócios de alimentação, incluindo cardápio digital, recebimento de pedidos online e presenciais (PDV), pagamentos via PIX e cartão de crédito, controle de estoque, carteira financeira, integração com marketplaces (iFood, 99Food e Keeta), avisos de pedido por WhatsApp e emissão de notas fiscais.
+A **VEDDI TECH LTDA** disponibiliza uma plataforma de software (SaaS) para gestão e vendas de negócios de alimentação, incluindo cardápio digital, recebimento de pedidos online e presenciais (PDV), pagamentos via PIX e cartão de crédito, controle de estoque, carteira financeira, integração com marketplaces (iFood, 99Food e Keeta), avisos de pedido por WhatsApp e emissão de notas fiscais.
 
 Estes Termos regulam o acesso e uso da plataforma acessível em **app.veddi.com.br** e de todos os serviços associados.
 
@@ -103,7 +103,7 @@ A Veddi envia e-mails de serviço aos usuários (cobrança, segurança, avisos d
 
 ## 12. Propriedade intelectual
 
-Todo o código, design, marca, interface e conteúdo produzido pela Veddi são de propriedade exclusiva da Veddi Tecnologia e protegidos pela legislação brasileira de propriedade intelectual. O uso da plataforma não transfere nenhum direito de propriedade ao usuário.
+Todo o código, design, marca, interface e conteúdo produzido pela Veddi são de propriedade exclusiva da VEDDI TECH LTDA e protegidos pela legislação brasileira de propriedade intelectual. O uso da plataforma não transfere nenhum direito de propriedade ao usuário.
 
 ## 13. Disponibilidade e manutenção
 
@@ -146,4 +146,4 @@ Estes Termos são regidos pelas leis brasileiras. Para dirimir quaisquer conflit
 
 ---
 
-Fonte: https://veddi.com.br/termos-de-uso.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/termos-de-uso.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

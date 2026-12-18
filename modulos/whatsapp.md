@@ -67,4 +67,4 @@ Fale com a gente e entre na lista. Enquanto isso, você já pode testar o Veddi 
 
 ---
 
-Fonte: https://veddi.com.br/modulos/whatsapp.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/modulos/whatsapp.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

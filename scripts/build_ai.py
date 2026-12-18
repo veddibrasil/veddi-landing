@@ -321,7 +321,7 @@ def page_markdown(path, url_path):
     body = "\n\n".join(blocks)
     quote = "" if desc in body else f"> {desc}\n\n"
     return (f"{first}\n\n{quote}{body}\n\n---\n\n"
-            f"Fonte: {canonical} · Veddi Tecnologia, CNPJ {CNPJ}\n")
+            f"Fonte: {canonical} · VEDDI TECH LTDA, CNPJ {CNPJ}\n")
 
 
 # ───────────────────────── arquivos gerados ─────────────────────────

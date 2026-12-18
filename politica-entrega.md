@@ -50,4 +50,4 @@ Em caso de dúvidas sobre a ativação ou acesso ao serviço, entre em contato:
 
 ---
 
-Fonte: https://veddi.com.br/politica-entrega.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/politica-entrega.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

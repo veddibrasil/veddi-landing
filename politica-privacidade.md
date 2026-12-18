@@ -6,11 +6,11 @@
 
 Última atualização: dezembro de 2026
 
-Esta política descreve como a Veddi Tecnologia coleta, usa, armazena e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+Esta política descreve como a VEDDI TECH LTDA coleta, usa, armazena e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
 
 ## 1. Controlador dos dados
 
-**Veddi Tecnologia** CNPJ: 66.539.173/0001-90 E-mail para privacidade: [contato@veddi.com.br](mailto:contato@veddi.com.br)
+**VEDDI TECH LTDA** CNPJ: 66.539.173/0001-90 E-mail para privacidade: [contato@veddi.com.br](mailto:contato@veddi.com.br)
 
 ## 2. Dados que coletamos
 
@@ -143,4 +143,4 @@ Você também pode apresentar reclamação à Autoridade Nacional de Proteção 
 
 ---
 
-Fonte: https://veddi.com.br/politica-privacidade.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/politica-privacidade.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

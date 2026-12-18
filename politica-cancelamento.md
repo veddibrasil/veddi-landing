@@ -83,4 +83,4 @@ Resposta em até **2 dias úteis**. Reembolsos aprovados processados em até **5
 
 ---
 
-Fonte: https://veddi.com.br/politica-cancelamento.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/politica-cancelamento.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

@@ -253,4 +253,4 @@ Teste 7 dias grátis com quantas filiais quiser. Com 5 filiais, o plano fica em 
 
 ---
 
-Fonte: https://veddi.com.br/segmentos/rede-de-restaurantes.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/segmentos/rede-de-restaurantes.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

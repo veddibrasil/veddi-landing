@@ -83,4 +83,4 @@ Configure sua loja em minutos. Sem contrato, sem complicação.
 
 ---
 
-Fonte: https://veddi.com.br/modulos/filas-cozinha-bar-entrega.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/modulos/filas-cozinha-bar-entrega.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

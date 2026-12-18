@@ -80,4 +80,4 @@ Configure sua loja em minutos. Sem contrato, sem complicação.
 
 ---
 
-Fonte: https://veddi.com.br/modulos/pagamentos.html · Veddi Tecnologia, CNPJ 66.539.173/0001-90
+Fonte: https://veddi.com.br/modulos/pagamentos.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90
