@@ -10,7 +10,8 @@ Saída:
     <página>.md                         versão Markdown de cada página pública
     llms.txt                            resumo do site para LLMs (llmstxt.org)
     llms-full.txt                       todas as páginas em Markdown, num arquivo só
-    .well-known/mcp/server-card.json    descrição dos recursos para agentes
+    .well-known/mcp/server-card.json    server card do servidor MCP (mcp/index.php)
+    mcp/data.json                       dados do servidor MCP
     index.html                          ofertas do JSON-LD (SoftwareApplication) a partir de PLANS
     assets/js/main.js                   dados da ferramenta WebMCP (entre PLANS:START/END)
     + <link rel="alternate" type="text/markdown"> no <head> de cada página
@@ -36,7 +37,6 @@ BASE = "https://veddi.com.br"
 EMAIL = "contato@veddi.com.br"
 CNPJ = "66.539.173/0001-90"
 LOGIN = "https://app.veddi.com.br/admin/login"
-CARD_VERSION = "1.1.0"
 LEGAL = [
     ("termos-de-uso.html", "Termos de Uso"),
     ("politica-privacidade.html", "Política de Privacidade"),
@@ -382,6 +382,9 @@ def llms_txt():
     out.append("\n## Optional\n")
     out.append(f"- [Conteúdo completo em Markdown]({BASE}/llms-full.txt): todas as páginas públicas num arquivo só")
     out.append(f"- [Sitemap]({BASE}/sitemap.xml)")
+    out.append(f"- [Servidor MCP]({MCP_ENDPOINT}): público e somente leitura (Streamable HTTP, sem autenticação), "
+               f"com as ferramentas {', '.join(t['name'] for t in MCP_TOOLS)}; "
+               f"descrição em [server-card.json]({BASE}/.well-known/mcp/server-card.json)")
     return "\n".join(out) + "\n"
 
 
@@ -390,28 +393,95 @@ def llms_full(markdowns):
     return head + "\n\n" + "\n\n---\n\n".join(markdowns)
 
 
+MCP_ENDPOINT = BASE + "/mcp"
+MCP_VERSION = "1.0.0"
+MCP_PROTOCOL = "2025-06-18"
+
+
 def server_card():
+    """Server card (/.well-known/mcp/server-card.json) do servidor MCP em mcp/index.php."""
     return {
-        "name": "Veddi",
-        "version": CARD_VERSION,
-        "description": "Site público do Veddi, sistema para restaurantes, lanchonetes e delivery. "
-                       "Recursos somente leitura para agentes; não há servidor MCP remoto.",
-        "url": BASE + "/",
-        "capabilities": {
-            "webmcp": {
-                "page": BASE + "/",
-                "tools": ["veddi_get_plans"],
-                "note": "Ferramenta somente leitura registrada no navegador via navigator.modelContext na página inicial.",
-            },
-            "resources": [BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/sitemap.xml"]
-                         + [BASE + md_path(u) for _, u, _ in pages()],
-            "content_negotiation": {
-                "markdown": "Toda página HTML pública responde em Markdown quando pedida com Accept: text/markdown.",
-            },
-        },
-        "limits": {
-            "mcp_endpoint": "Nenhum endpoint MCP remoto. O site é HTML estático; a ferramenta WebMCP existe só no navegador.",
-        },
+        "version": "1.0",
+        "protocolVersion": MCP_PROTOCOL,
+        "serverInfo": {"name": "veddi", "title": "Veddi", "version": MCP_VERSION},
+        "description": "Servidor MCP público e somente leitura do Veddi, sistema para restaurantes, lanchonetes "
+                       "e delivery: planos e preços, módulos e tipos de negócio atendidos.",
+        "iconUrl": BASE + "/assets/images/favicon/favicon-96x96.png",
+        "documentationUrl": BASE + "/llms.txt",
+        "transport": {"type": "streamable-http", "endpoint": MCP_ENDPOINT},
+        "capabilities": {"tools": {"listChanged": False}},
+        "authentication": {"required": False},
+        "tools": [t["name"] for t in MCP_TOOLS],
+        "resources": [BASE + "/llms.txt", BASE + "/llms-full.txt", BASE + "/sitemap.xml"],
+        "webmcp": {"page": BASE + "/", "tools": ["veddi_get_plans"]},
+    }
+
+
+MCP_TOOLS = [
+    {"name": "get_plans", "title": "Planos e preços",
+     "description": "Planos, add-ons e preços públicos do Veddi (R$/mês), com teste grátis e taxa de ativação."},
+    {"name": "list_modules", "title": "Listar módulos",
+     "description": "Lista os módulos do Veddi (funcionalidades), com resumo, grupo, selo (add-on, incluído, em desenvolvimento) e link."},
+    {"name": "get_module", "title": "Detalhar um módulo",
+     "description": "Detalhes de um módulo: como funciona, recursos, observações, preço quando é add-on e link da página."},
+    {"name": "list_segments", "title": "Listar tipos de negócio",
+     "description": "Tipos de negócio atendidos (pizzaria, hamburgueria, rede de restaurantes...) com resumo e link."},
+    {"name": "get_segment", "title": "Detalhar um tipo de negócio",
+     "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes."},
+]
+
+
+def mcp_data():
+    """Dados servidos por mcp/index.php (somente o que já é público no site)."""
+    plan_of = {p["module"]: p for p in PLANS if p["module"]}
+    group_of = {s: g for g in GROUPS for s in g["slugs"]}
+    modules = []
+    for g in GROUPS:
+        for slug in g["slugs"]:
+            m = MODULES[slug]
+            plan = plan_of.get(slug)
+            modules.append({
+                "slug": slug,
+                "name": m["short"],
+                "title": m["title"],
+                "group": group_of[slug]["title"],
+                "summary": m["blurb"],
+                "tag": (m.get("tag") or {}).get("text"),
+                "status": "em desenvolvimento" if (m.get("tag") or {}).get("kind") == "soon" else "disponível",
+                "lead": m["lead"],
+                "steps": [{"title": t, "text": x} for t, x in m.get("steps", [])],
+                "features": m.get("features", []),
+                "note": (m.get("note") or {}).get("text"),
+                "price": ({"value": PRICES[plan["key"]], "currency": "BRL", "period": plan["unit"]} if plan else None),
+                "url": f"{BASE}/modulos/{slug}.html",
+                "markdown": f"{BASE}/modulos/{slug}.md",
+            })
+    segments = []
+    for slug, sg in SEGMENTS.items():
+        segments.append({
+            "slug": slug,
+            "name": sg["short"],
+            "summary": sg["card"],
+            "lead": sg["lead"],
+            "modules": sg.get("modules", []),
+            "faq": [{"question": q, "answer": a} for q, a in sg.get("faq", [])],
+            "url": f"{BASE}/segmentos/{slug}.html",
+            "markdown": f"{BASE}/segmentos/{slug}.md",
+        })
+    return {
+        "server": {"name": "veddi", "title": "Veddi", "version": MCP_VERSION},
+        "instructions": (
+            "Dados públicos do Veddi, sistema para restaurantes, lanchonetes e delivery, em português. "
+            "Use get_plans para preços, list_modules/get_module para funcionalidades e "
+            "list_segments/get_segment para tipos de negócio. Teste grátis: " + SIGNUP + ". "
+            "Contato: " + EMAIL + " ou " + WHATSAPP + "."
+        ),
+        "tools": MCP_TOOLS,
+        "plans": plans_data(),
+        "groups": [g["title"] for g in GROUPS],
+        "modules": modules,
+        "segments": segments,
+        "contact": {"email": EMAIL, "whatsapp": WHATSAPP, "signup": SIGNUP, "site": BASE + "/"},
     }
 
 
@@ -514,6 +584,7 @@ def main():
     write(ROOT / "llms-full.txt", llms_full(markdowns))
     write(ROOT / ".well-known" / "mcp" / "server-card.json",
           json.dumps(server_card(), ensure_ascii=False, indent=2) + "\n")
+    write(ROOT / "mcp" / "data.json", json.dumps(mcp_data(), ensure_ascii=False, indent=1) + "\n")
     # por último: o lastmod depende do estado final dos arquivos
     write(ROOT / "sitemap.xml", sitemap())
     print(f"ok: {len(markdowns)} páginas em Markdown + llms.txt + llms-full.txt + server card + sitemap")

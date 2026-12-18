@@ -35,6 +35,8 @@ echo "== raiz"
   --include='/*.html' --include='/*.md' \
   --include='/llms.txt' --include='/llms-full.txt' --include='/robots.txt' --include='/sitemap.xml' \
   --include='/.htaccess' --include='/.well-known/***' --include='/assets/***' \
+  --include='/mcp/' --include='/mcp/index.php' --include='/mcp/data.json' \
+  --include='/????????????????????????????????.txt' \
   --exclude='*' \
   ./ "$REMOTE:$DEST/"
 

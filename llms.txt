@@ -77,3 +77,4 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 
 - [Conteúdo completo em Markdown](https://veddi.com.br/llms-full.txt): todas as páginas públicas num arquivo só
 - [Sitemap](https://veddi.com.br/sitemap.xml)
+- [Servidor MCP](https://veddi.com.br/mcp): público e somente leitura (Streamable HTTP, sem autenticação), com as ferramentas get_plans, list_modules, get_module, list_segments, get_segment; descrição em [server-card.json](https://veddi.com.br/.well-known/mcp/server-card.json)

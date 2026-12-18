@@ -1,59 +1,42 @@
 {
-  "name": "Veddi",
-  "version": "1.1.0",
-  "description": "Site público do Veddi, sistema para restaurantes, lanchonetes e delivery. Recursos somente leitura para agentes; não há servidor MCP remoto.",
-  "url": "https://veddi.com.br/",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "veddi",
+    "title": "Veddi",
+    "version": "1.0.0"
+  },
+  "description": "Servidor MCP público e somente leitura do Veddi, sistema para restaurantes, lanchonetes e delivery: planos e preços, módulos e tipos de negócio atendidos.",
+  "iconUrl": "https://veddi.com.br/assets/images/favicon/favicon-96x96.png",
+  "documentationUrl": "https://veddi.com.br/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://veddi.com.br/mcp"
+  },
   "capabilities": {
-    "webmcp": {
-      "page": "https://veddi.com.br/",
-      "tools": [
-        "veddi_get_plans"
-      ],
-      "note": "Ferramenta somente leitura registrada no navegador via navigator.modelContext na página inicial."
-    },
-    "resources": [
-      "https://veddi.com.br/llms.txt",
-      "https://veddi.com.br/llms-full.txt",
-      "https://veddi.com.br/sitemap.xml",
-      "https://veddi.com.br/index.md",
-      "https://veddi.com.br/modulos/index.md",
-      "https://veddi.com.br/modulos/cardapio-digital.md",
-      "https://veddi.com.br/modulos/link-de-pedidos.md",
-      "https://veddi.com.br/modulos/delivery-retirada.md",
-      "https://veddi.com.br/modulos/pagamentos.md",
-      "https://veddi.com.br/modulos/agendamento-pausas.md",
-      "https://veddi.com.br/modulos/aceite-de-pedidos.md",
-      "https://veddi.com.br/modulos/pdv.md",
-      "https://veddi.com.br/modulos/garcom.md",
-      "https://veddi.com.br/modulos/maquininha.md",
-      "https://veddi.com.br/modulos/totem.md",
-      "https://veddi.com.br/modulos/filas-cozinha-bar-entrega.md",
-      "https://veddi.com.br/modulos/equipe-permissoes.md",
-      "https://veddi.com.br/modulos/marketplaces.md",
-      "https://veddi.com.br/modulos/whatsapp.md",
-      "https://veddi.com.br/modulos/dashboard-relatorios.md",
-      "https://veddi.com.br/modulos/financeiro.md",
-      "https://veddi.com.br/modulos/estoque-geral.md",
-      "https://veddi.com.br/modulos/itens-vendidos.md",
-      "https://veddi.com.br/modulos/carteira.md",
-      "https://veddi.com.br/modulos/nota-fiscal.md",
-      "https://veddi.com.br/segmentos/rede-de-restaurantes.md",
-      "https://veddi.com.br/segmentos/pizzaria.md",
-      "https://veddi.com.br/segmentos/hamburgueria.md",
-      "https://veddi.com.br/segmentos/restaurante.md",
-      "https://veddi.com.br/segmentos/comida-caseira.md",
-      "https://veddi.com.br/segmentos/japones.md",
-      "https://veddi.com.br/segmentos/acai-lanchonete.md",
-      "https://veddi.com.br/termos-de-uso.md",
-      "https://veddi.com.br/politica-privacidade.md",
-      "https://veddi.com.br/politica-cancelamento.md",
-      "https://veddi.com.br/politica-entrega.md"
-    ],
-    "content_negotiation": {
-      "markdown": "Toda página HTML pública responde em Markdown quando pedida com Accept: text/markdown."
+    "tools": {
+      "listChanged": false
     }
   },
-  "limits": {
-    "mcp_endpoint": "Nenhum endpoint MCP remoto. O site é HTML estático; a ferramenta WebMCP existe só no navegador."
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    "get_plans",
+    "list_modules",
+    "get_module",
+    "list_segments",
+    "get_segment"
+  ],
+  "resources": [
+    "https://veddi.com.br/llms.txt",
+    "https://veddi.com.br/llms-full.txt",
+    "https://veddi.com.br/sitemap.xml"
+  ],
+  "webmcp": {
+    "page": "https://veddi.com.br/",
+    "tools": [
+      "veddi_get_plans"
+    ]
   }
 }

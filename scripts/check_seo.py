@@ -105,19 +105,26 @@ def check_ai_readiness(errors, warnings, pages, locations):
     if not full.exists() or full.stat().st_size < 1000:
         errors.append("llms-full.txt: ausente ou vazio")
 
-    # server card
+    # server card + servidor MCP (mcp/index.php lê mcp/data.json)
     try:
         card = json.loads((ROOT / ".well-known/mcp/server-card.json").read_text(encoding="utf-8"))
-        for key in ("name", "version", "capabilities"):
-            if key not in card:
-                errors.append(f"server-card.json: faltando a chave {key!r}")
-        if {"endpoint", "endpointUrl", "transport"} & set(card):
-            errors.append("server-card.json: não deve declarar endpoint MCP sem backend real")
-        for res in card.get("capabilities", {}).get("resources", []):
+        info = card.get("serverInfo", {})
+        if not (info.get("name") and info.get("version") and "capabilities" in card):
+            errors.append("server-card.json: faltando serverInfo.name/version ou capabilities")
+        if card.get("transport", {}).get("endpoint") != BASE + "/mcp":
+            errors.append(f"server-card.json: transport.endpoint deve ser {BASE}/mcp")
+        for res in card.get("resources", []):
             if not (ROOT / res.replace(BASE + "/", "")).exists():
                 errors.append(f"server-card.json: recurso inexistente {res}")
+        if not (ROOT / "mcp/index.php").exists():
+            errors.append("mcp/index.php ausente: o server card aponta para um endpoint sem backend")
+        data = json.loads((ROOT / "mcp/data.json").read_text(encoding="utf-8"))
+        if data != json.loads(json.dumps(build_ai.mcp_data(), ensure_ascii=False)):
+            errors.append("mcp/data.json desatualizado: rode python3 scripts/build_modulos.py")
+        if card.get("tools") != [t["name"] for t in data.get("tools", [])]:
+            errors.append("server-card.json: lista de tools difere de mcp/data.json")
     except (OSError, json.JSONDecodeError) as error:
-        errors.append(f"server-card.json: ausente ou inválido ({error})")
+        errors.append(f"server card ou mcp/data.json: ausente ou inválido ({error})")
 
     # .htaccess
     htaccess = (ROOT / ".htaccess").read_text(encoding="utf-8")
@@ -126,6 +133,7 @@ def check_ai_readiness(errors, warnings, pages, locations):
         ('Header merge Vary "Accept"', "Vary: Accept"),
         ('rel="llms.txt"', "cabeçalho Link (RFC 8288) na página inicial"),
         ("^(scripts|reels", "bloqueio de arquivos que não são do site"),
+        ("^mcp/?$ mcp/index.php", "rota /mcp para o servidor MCP"),
     ):
         if needle not in htaccess:
             errors.append(f".htaccess: faltando {why}")

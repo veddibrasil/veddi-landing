@@ -3,7 +3,7 @@
 #   ai-input  usar o conteúdo para responder em tempo real (RAG, agentes)
 #   ai-train  treinar ou ajustar modelos de IA
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://veddi.com.br/sitemap.xml

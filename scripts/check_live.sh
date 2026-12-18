@@ -18,6 +18,18 @@ curl -s "$BASE/.well-known/mcp/server-card.json" | python3 -m json.tool >/dev/nu
 curl -s "$BASE/robots.txt" | grep -q '^Content-Signal:' && ok "robots.txt com Content-Signal" || bad "robots.txt sem Content-Signal (cache da CDN?)"
 [[ $(curl -s "$BASE/sitemap.xml" | grep -c '<lastmod>') -gt 0 ]] && ok "sitemap com lastmod" || bad "sitemap sem lastmod"
 
+echo "Servidor MCP (/mcp)"
+mcp() { curl -s -X POST -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d "$1" "$BASE/mcp"; }
+mcp '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check_live","version":"1"}}}' \
+  | grep -q '"serverInfo"' && ok "initialize" || bad "initialize falhou"
+mcp '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | grep -q '"get_plans"' && ok "tools/list" || bad "tools/list falhou"
+mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_plans","arguments":{}}}' \
+  | grep -q '"structuredContent"' && ok "tools/call get_plans" || bad "tools/call get_plans falhou"
+c=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' "$BASE/mcp")
+[[ "$c" == 202 ]] && ok "notificação -> 202" || bad "notificação -> $c (esperado 202)"
+expect_code /mcp 405
+
 echo "Negociação de conteúdo"
 for p in / /index.html /modulos/ /modulos/pdv.html /segmentos/pizzaria.html /termos-de-uso.html; do
   md=$(hdr "$p" -H 'Accept: text/markdown')

@@ -1,0 +1,1137 @@
+{
+ "server": {
+  "name": "veddi",
+  "title": "Veddi",
+  "version": "1.0.0"
+ },
+ "instructions": "Dados públicos do Veddi, sistema para restaurantes, lanchonetes e delivery, em português. Use get_plans para preços, list_modules/get_module para funcionalidades e list_segments/get_segment para tipos de negócio. Teste grátis: https://app.veddi.com.br/cadastro. Contato: contato@veddi.com.br ou https://wa.me/5544991886565.",
+ "tools": [
+  {
+   "name": "get_plans",
+   "title": "Planos e preços",
+   "description": "Planos, add-ons e preços públicos do Veddi (R$/mês), com teste grátis e taxa de ativação."
+  },
+  {
+   "name": "list_modules",
+   "title": "Listar módulos",
+   "description": "Lista os módulos do Veddi (funcionalidades), com resumo, grupo, selo (add-on, incluído, em desenvolvimento) e link."
+  },
+  {
+   "name": "get_module",
+   "title": "Detalhar um módulo",
+   "description": "Detalhes de um módulo: como funciona, recursos, observações, preço quando é add-on e link da página."
+  },
+  {
+   "name": "list_segments",
+   "title": "Listar tipos de negócio",
+   "description": "Tipos de negócio atendidos (pizzaria, hamburgueria, rede de restaurantes...) com resumo e link."
+  },
+  {
+   "name": "get_segment",
+   "title": "Detalhar um tipo de negócio",
+   "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes."
+  }
+ ],
+ "plans": {
+  "currency": "BRL",
+  "trial": "7 dias grátis, sem cartão de crédito",
+  "activationFee": 99,
+  "branchPrice": 79,
+  "plans": [
+   {
+    "name": "Plano Veddi",
+    "price": 99,
+    "period": "mês",
+    "type": "plano",
+    "note": "1 filial inclusa e R$79/mês por filial a mais, sem limite. Pedidos ilimitados, sem comissão por pedido."
+   },
+   {
+    "name": "PDV",
+    "price": 99,
+    "period": "mês por filial",
+    "type": "add-on",
+    "note": "Mesas, comandas, caixa e divisão de pagamento.",
+    "url": "https://veddi.com.br/modulos/pdv.html"
+   },
+   {
+    "name": "Módulo Garçom",
+    "price": 99,
+    "period": "mês por filial",
+    "type": "add-on",
+    "requires": "PDV",
+    "note": "O garçom lança os pedidos na mesa pelo celular.",
+    "url": "https://veddi.com.br/modulos/garcom.html"
+   },
+   {
+    "name": "Módulo Fiscal",
+    "price": 149,
+    "period": "mês por filial",
+    "type": "add-on",
+    "note": "Emissão automática de NFC-e a cada pagamento confirmado.",
+    "url": "https://veddi.com.br/modulos/nota-fiscal.html"
+   },
+   {
+    "name": "Módulo Estoque Geral",
+    "price": 49,
+    "period": "mês por filial",
+    "type": "add-on",
+    "note": "Insumos, fichas técnicas, entrada por XML NF-e, lista de compras e CMV. Grátis na filial com PDV + Módulo Fiscal.",
+    "url": "https://veddi.com.br/modulos/estoque-geral.html"
+   },
+   {
+    "name": "Módulo Financeiro",
+    "price": 49,
+    "period": "mês por filial",
+    "type": "add-on",
+    "note": "Contas a pagar e a receber, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos.",
+    "url": "https://veddi.com.br/modulos/financeiro.html"
+   },
+   {
+    "name": "Módulo Totem",
+    "price": 199,
+    "period": "mês por filial",
+    "type": "add-on",
+    "note": "Totem de autoatendimento, até 3 aparelhos por filial, com painel de senhas.",
+    "url": "https://veddi.com.br/modulos/totem.html"
+   },
+   {
+    "name": "Maquininha integrada",
+    "price": 60,
+    "period": "mês por maquininha",
+    "type": "add-on",
+    "requires": "PDV",
+    "note": "O valor sai do PDV ou do totem direto para a maquininha.",
+    "url": "https://veddi.com.br/modulos/maquininha.html"
+   }
+  ],
+  "source": "https://veddi.com.br/#planos"
+ },
+ "groups": [
+  "Vendas online",
+  "Operação e atendimento",
+  "Gestão e financeiro"
+ ],
+ "modules": [
+  {
+   "slug": "cardapio-digital",
+   "name": "Cardápio digital",
+   "title": "Cardápio digital por categorias e produtos",
+   "group": "Vendas online",
+   "summary": "Categorias, fotos e preços, com disponibilidade controlada pelo painel.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Monte seu menu online com categorias, fotos, descrições e preços, e controle o que está disponível a cada momento, sem precisar de aplicativo.",
+   "steps": [
+    {
+     "title": "Crie categorias e produtos",
+     "text": "Organize o menu em categorias e cadastre cada produto com foto, descrição e preço. Complementos (tamanho, ponto da carne, extras) entram como grupos de adicionais."
+    },
+    {
+     "title": "Controle o que está à venda",
+     "text": "Ligue e desligue um produto sem apagar. Você também escolhe em quais filiais ele aparece e pode copiar o cardápio inteiro de uma filial para outra."
+    },
+    {
+     "title": "O cliente pede pelo celular",
+     "text": "O cardápio aparece no seu link exclusivo e o cliente monta o pedido sem baixar nada."
+    }
+   ],
+   "features": [
+    "Categorias e produtos com fotos, descrições e preços",
+    "Grupos de adicionais: tamanho, ponto da carne, extras e mais",
+    "Disponibilidade de cada item controlada pelo painel, sem apagar o produto",
+    "Escolha de quais filiais mostram cada produto",
+    "Cópia do cardápio inteiro de uma filial para outra",
+    "Pausa de um produto na hora, quando ele acaba",
+    "Sem aplicativo: o cliente pede direto pelo navegador"
+   ],
+   "note": null,
+   "price": null,
+   "url": "https://veddi.com.br/modulos/cardapio-digital.html",
+   "markdown": "https://veddi.com.br/modulos/cardapio-digital.md"
+  },
+  {
+   "slug": "link-de-pedidos",
+   "name": "Pedidos pelo seu link",
+   "title": "Pedidos pelo seu link exclusivo",
+   "group": "Vendas online",
+   "summary": "Um link próprio para o cliente pedir e pagar, sem baixar aplicativo.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Cada empresa recebe um link próprio. Seus clientes montam o pedido, escolhem a modalidade e pagam, tudo sem baixar nenhum aplicativo.",
+   "steps": [
+    {
+     "title": "Pegue seu link",
+     "text": "Ao criar a conta, sua empresa já tem um link exclusivo de pedidos. Em Configurações você ajusta nome, logo, cores e os destaques da tela inicial."
+    },
+    {
+     "title": "Compartilhe com seus clientes",
+     "text": "Envie o link e divulgue onde seus clientes estão. O pedido é feito como numa conversa, sem baixar app nem criar conta: basta o telefone."
+    },
+    {
+     "title": "O cliente monta o pedido",
+     "text": "Ele escolhe a unidade, monta o pedido com adicionais, usa cupom, escolhe entrega ou retirada, pode agendar e paga."
+    },
+    {
+     "title": "Receba no painel",
+     "text": "O pedido chega ao painel, toca o alarme e segue o fluxo de aceite, preparo e entrega. O cliente acompanha cada etapa em tempo real."
+    }
+   ],
+   "features": [
+    "Link exclusivo por empresa, com a sua marca, cores e logo",
+    "Cliente escolhe a modalidade e paga no próprio link",
+    "Cupons de desconto por percentual, valor fixo, frete grátis ou produto de brinde, com validade, limite de usos e valor mínimo",
+    "Meta Pixel, Google Analytics e Google Ads instaláveis na sua página de pedidos",
+    "Você escolhe quem paga a taxa do PIX e do cartão: a loja ou o cliente",
+    "Os dados dos seus clientes são seus"
+   ],
+   "note": "Meta Pixel, Google Analytics e Google Ads são de responsabilidade da empresa, que deve informar seus clientes e tratar os dados conforme a LGPD.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/link-de-pedidos.html",
+   "markdown": "https://veddi.com.br/modulos/link-de-pedidos.md"
+  },
+  {
+   "slug": "delivery-retirada",
+   "name": "Delivery, retirada e salão",
+   "title": "Delivery, retirada ou consumo no local",
+   "group": "Vendas online",
+   "summary": "Escolha as modalidades; o frete é calculado automaticamente.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Configure as modalidades que seu negócio oferece. No delivery, o frete é calculado automaticamente por bairro ou distância no momento do pedido.",
+   "steps": [
+    {
+     "title": "Escolha as modalidades",
+     "text": "Por filial, defina se você oferece delivery, retirada no local, consumo no estabelecimento ou todas."
+    },
+    {
+     "title": "Defina a área e o frete",
+     "text": "O frete pode ser fixo, por bairro, por distância (km) ou por uma área desenhada no mapa, com pedido mínimo e frete grátis acima de um valor."
+    },
+    {
+     "title": "O cliente escolhe ao pedir",
+     "text": "Ele seleciona a modalidade no pedido e o frete já é calculado automaticamente."
+    }
+   ],
+   "features": [
+    "Delivery com frete automático por bairro ou distância",
+    "Frete fixo ou por área desenhada no mapa",
+    "Pedido mínimo e frete grátis acima de um valor",
+    "Retirada no local",
+    "Consumo no estabelecimento",
+    "Modalidades configuráveis por filial e alteráveis a qualquer momento"
+   ],
+   "note": "A entrega física dos pedidos é responsabilidade do estabelecimento. O Veddi fornece a tecnologia para gerenciar pedidos e pagamentos.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/delivery-retirada.html",
+   "markdown": "https://veddi.com.br/modulos/delivery-retirada.md"
+  },
+  {
+   "slug": "pagamentos",
+   "name": "Pagamentos PIX e cartão",
+   "title": "Pagamentos PIX e cartão com confirmação automática",
+   "group": "Vendas online",
+   "summary": "O pedido é confirmado sozinho. Ou receba na entrega, se preferir.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "O cliente paga via PIX ou cartão de crédito e o pedido é confirmado automaticamente, sem você conferir comprovante.",
+   "steps": [
+    {
+     "title": "O cliente escolhe como pagar",
+     "text": "Pagamento online (PIX ou cartão) ou, se a loja permitir, ao receber na entrega ou na retirada."
+    },
+    {
+     "title": "O parceiro confirma o pagamento",
+     "text": "Assim que o cliente paga, o parceiro de pagamento avisa o Veddi automaticamente."
+    },
+    {
+     "title": "O pedido aparece como pago",
+     "text": "Em segundos o pedido fica como “pago” no painel. O código PIX expira em 30 minutos."
+    },
+    {
+     "title": "As taxas já vêm descontadas",
+     "text": "As taxas são calculadas e descontadas sozinhas, e o valor líquido da venda é lançado na carteira."
+    }
+   ],
+   "features": [
+    "PIX e cartão de crédito com confirmação automática",
+    "Pagar ao receber: dinheiro, maquininha ou PIX, escolhido por filial",
+    "Formas de pagamento diferentes para o chat e para o PDV",
+    "Valor líquido de cada venda lançado na carteira, já com as taxas",
+    "Estorno solicitado automaticamente quando um pedido pago é cancelado"
+   ],
+   "note": "Pagamentos feitos direto à loja (dinheiro, maquininha, PIX ao receber) não passam pela carteira do Veddi. Os pagamentos online são processados por parceiros financeiros autorizados: o Veddi é uma plataforma de tecnologia, não um intermediador de pagamento regulado pelo Banco Central.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/pagamentos.html",
+   "markdown": "https://veddi.com.br/modulos/pagamentos.md"
+  },
+  {
+   "slug": "agendamento-pausas",
+   "name": "Agendamento e pausas",
+   "title": "Agendamento, pausas e feriados",
+   "group": "Vendas online",
+   "summary": "Pedidos agendados, feriados e pausa de produto em um toque.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Aceite pedidos agendados, mesmo com a loja fechada. Cadastre pausas e feriados por filial e pause um produto na hora, quando ele acabar.",
+   "steps": [
+    {
+     "title": "Cadastre pausas e feriados",
+     "text": "Registre, por filial, os períodos em que a loja não funciona normalmente. Feriados podem se repetir todo ano."
+    },
+    {
+     "title": "O cliente agenda o pedido",
+     "text": "Mesmo com a loja fechada, o cliente pode deixar o pedido agendado para um horário disponível."
+    },
+    {
+     "title": "Pause um produto na hora",
+     "text": "Quando algo acaba, o caixa, a cozinha ou o bar pausam o produto direto do painel. Quando voltar, é só reativar."
+    }
+   ],
+   "features": [
+    "Pedidos agendados com a loja fechada",
+    "Horários de funcionamento, pausas e feriados por filial",
+    "Pausas que se repetem todo ano, como Natal e Ano Novo",
+    "Pausa de produto feita pela cozinha, pelo bar ou pelo caixa",
+    "A pausa vale no chat de pedidos e no PDV"
+   ],
+   "note": null,
+   "price": null,
+   "url": "https://veddi.com.br/modulos/agendamento-pausas.html",
+   "markdown": "https://veddi.com.br/modulos/agendamento-pausas.md"
+  },
+  {
+   "slug": "aceite-de-pedidos",
+   "name": "Aceite com alarme",
+   "title": "Aceite de pedidos com alarme",
+   "group": "Vendas online",
+   "summary": "Alarme até aceitar, com prazo e estorno automático se passar do tempo.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Todo pedido novo toca um alarme no painel até alguém aceitar, para nenhum pedido ficar esquecido.",
+   "steps": [
+    {
+     "title": "O pedido chega",
+     "text": "Um pedido novo toca o alarme no painel. Balcão, cozinha e bar também podem aceitar."
+    },
+    {
+     "title": "A equipe aceita",
+     "text": "Alguém da equipe aceita e o pedido segue para o preparo."
+    },
+    {
+     "title": "Se passar do prazo",
+     "text": "Se você definiu um prazo de aceite e o pedido do chat não foi aceito a tempo, ele é cancelado, o cliente é avisado e o pagamento online é estornado."
+    }
+   ],
+   "features": [
+    "Alarme no painel até o pedido ser aceito",
+    "Aceite pelo balcão, pela cozinha ou pelo bar",
+    "Prazo de aceite definido por você",
+    "Cancelamento automático, aviso ao cliente e estorno do pagamento online",
+    "Pedidos feitos no PDV não disparam o alarme"
+   ],
+   "note": "Para ouvir o alarme, ative o som no painel: enquanto estiver desligado, aparece o aviso “Som dos pedidos desligado” no topo, e basta tocar nele.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/aceite-de-pedidos.html",
+   "markdown": "https://veddi.com.br/modulos/aceite-de-pedidos.md"
+  },
+  {
+   "slug": "pdv",
+   "name": "PDV, mesas e caixa",
+   "title": "PDV com mesas, comandas e caixa",
+   "group": "Operação e atendimento",
+   "summary": "Atendimento no salão e no balcão, com caixa e divisão de conta.",
+   "tag": "Add-on · R$99/mês por filial",
+   "status": "disponível",
+   "lead": "Atenda no salão e no balcão com mesas e comandas, controle o caixa e divida a conta, tudo no mesmo sistema que recebe os pedidos online.",
+   "steps": [
+    {
+     "title": "Ative o PDV",
+     "text": "É um add-on contratado por filial. Ao ativar no meio do ciclo, o valor proporcional é mostrado antes da confirmação."
+    },
+    {
+     "title": "Abra o caixa e atenda",
+     "text": "Informe o troco inicial e abra o caixa. Venda no balcão ou em mesas e comandas, com busca de produto e leitor de código de barras."
+    },
+    {
+     "title": "Feche a conta",
+     "text": "Aceite dinheiro (com troco calculado), maquininha e PIX, divida a conta em várias formas de pagamento, cobre couvert e taxa de serviço e imprima o recibo."
+    },
+    {
+     "title": "Feche o caixa",
+     "text": "Registre suprimento e sangria durante o turno e feche o caixa com relatório, inclusive às cegas, com conferência pelo administrador."
+    }
+   ],
+   "features": [
+    "Mesas e comandas, cadastradas por filial",
+    "Venda no balcão com busca e leitor de código de barras",
+    "Abertura e fechamento de caixa com relatório, inclusive às cegas",
+    "Suprimento e sangria durante o turno",
+    "Dinheiro com troco calculado, maquininha e PIX",
+    "Divisão da conta em várias formas de pagamento",
+    "Couvert e taxa de serviço, fixos ou em percentual",
+    "Registro de consumo de funcionário",
+    "Impressão de comandas e recibos direto na sua impressora local, com vias separadas para cozinha e bar",
+    "Filas de cozinha, bar e entrega",
+    "No combo com o Módulo Fiscal, libera o Estoque Geral gratuitamente"
+   ],
+   "note": null,
+   "price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/pdv.html",
+   "markdown": "https://veddi.com.br/modulos/pdv.md"
+  },
+  {
+   "slug": "garcom",
+   "name": "Garçom no celular",
+   "title": "Módulo Garçom: comandas pelo celular",
+   "group": "Operação e atendimento",
+   "summary": "O garçom lança o pedido na mesa e ele vai direto para a cozinha e o bar.",
+   "tag": "Add-on · R$99/mês por filial",
+   "status": "disponível",
+   "lead": "O garçom abre a comanda e lança os itens pelo celular, na mesa. O pedido segue direto para a fila da cozinha e do bar, e o caixa fecha a conta.",
+   "steps": [
+    {
+     "title": "Ative o Garçom na filial",
+     "text": "É um add-on de R$99/mês por filial e funciona junto com o PDV."
+    },
+    {
+     "title": "Cadastre os garçons",
+     "text": "Cada garçom recebe o próprio login com o papel de garçom. Dá para criar um garçom rápido direto pela tela de comandas."
+    },
+    {
+     "title": "Lance o pedido na mesa",
+     "text": "Pelo celular, o garçom abre a comanda, escolhe os itens e envia. Cozinha e bar recebem na hora."
+    },
+    {
+     "title": "O caixa fecha a conta",
+     "text": "O garçom não mexe no caixa: o fechamento, a divisão da conta e o pagamento ficam com quem opera o PDV."
+    }
+   ],
+   "features": [
+    "Mesas e comandas no celular do garçom",
+    "Itens com adicionais e observações, iguais aos do cardápio",
+    "Pedido enviado direto para as filas de cozinha e bar",
+    "Login próprio para cada garçom, com papel de garçom",
+    "Sem acesso ao caixa nem ao fechamento da conta",
+    "Funciona no navegador do celular, sem instalar aplicativo"
+   ],
+   "note": "O Garçom depende do PDV na mesma filial: cancelar o PDV cancela também o Garçom. Os dois são cobrados na mesma fatura do plano.",
+   "price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/garcom.html",
+   "markdown": "https://veddi.com.br/modulos/garcom.md"
+  },
+  {
+   "slug": "maquininha",
+   "name": "Maquininha integrada",
+   "title": "Maquininha integrada ao PDV e ao totem",
+   "group": "Operação e atendimento",
+   "summary": "O valor sai do sistema direto para a maquininha, sem digitar.",
+   "tag": "Add-on · R$60/mês por maquininha",
+   "status": "disponível",
+   "lead": "O PDV e o totem enviam o valor da venda para a maquininha e recebem a confirmação do pagamento, sem digitar nada e sem erro de valor.",
+   "steps": [
+    {
+     "title": "Vincule a maquininha à filial",
+     "text": "Cadastre a maquininha Smart POS na filial pelo painel. Cada maquininha custa R$60/mês."
+    },
+    {
+     "title": "Cobre pelo sistema",
+     "text": "No PDV ou no totem, escolha cartão: o valor vai sozinho para a maquininha."
+    },
+    {
+     "title": "O cliente paga na máquina",
+     "text": "Aproximação, chip ou senha, como sempre. O sistema recebe a confirmação na hora."
+    },
+    {
+     "title": "Confira depois",
+     "text": "A tela de conciliação mostra as cobranças feitas na maquininha, para fechar o caixa sem surpresa."
+    }
+   ],
+   "features": [
+    "Valor enviado pelo sistema, sem digitação",
+    "Confirmação do pagamento direto na venda",
+    "Cartão no PDV, nas comandas e no totem",
+    "Pix na maquininha do totem",
+    "Várias maquininhas por filial",
+    "Conciliação das cobranças feitas na maquininha"
+   ],
+   "note": "O módulo PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte e o dinheiro cai direto na sua conta da credenciadora.",
+   "price": {
+    "value": 60,
+    "currency": "BRL",
+    "period": "mês por maquininha"
+   },
+   "url": "https://veddi.com.br/modulos/maquininha.html",
+   "markdown": "https://veddi.com.br/modulos/maquininha.md"
+  },
+  {
+   "slug": "totem",
+   "name": "Totem de autoatendimento",
+   "title": "Totem de autoatendimento para pedir e pagar",
+   "group": "Operação e atendimento",
+   "summary": "O cliente pede e paga sozinho e retira por senha.",
+   "tag": "Add-on · R$199/mês por filial",
+   "status": "disponível",
+   "lead": "O cliente pede e paga sozinho no totem e retira o pedido por senha, com o mesmo cardápio e o mesmo painel da sua loja.",
+   "steps": [
+    {
+     "title": "Ative o módulo na filial",
+     "text": "É um add-on de R$199/mês por filial, com até 3 totens em cada uma."
+    },
+    {
+     "title": "Instale e pareie o aparelho",
+     "text": "Abra o endereço do totem no navegador do aparelho, instale o app e informe o código gerado no painel."
+    },
+    {
+     "title": "O cliente pede e paga",
+     "text": "No cartão ou Pix, ou no caixa. O pedido só vai para a cozinha depois de pago."
+    },
+    {
+     "title": "Chame pela senha",
+     "text": "A TV do salão mostra o que está em preparo e o que está pronto."
+    }
+   ],
+   "features": [
+    "Pedido e pagamento sem atendente",
+    "Cartão e Pix na maquininha do totem, ou pagamento no caixa",
+    "Senha de retirada por filial e por dia",
+    "Painel de senhas na TV, só com o número",
+    "Mesmo cardápio, preços e estoque da loja",
+    "Cupons de desconto também no totem",
+    "NFC-e para quem tem o Módulo Fiscal"
+   ],
+   "note": "Um aparelho com tela de toque (tablet, totem Android ou computador). Cartão no totem usa a maquininha integrada, de R$60/mês, que exige o módulo PDV na filial.",
+   "price": {
+    "value": 199,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/totem.html",
+   "markdown": "https://veddi.com.br/modulos/totem.md"
+  },
+  {
+   "slug": "filas-cozinha-bar-entrega",
+   "name": "Filas de cozinha, bar e entrega",
+   "title": "Fila de cozinha, bar e entrega",
+   "group": "Operação e atendimento",
+   "summary": "Cada estação vê só o que é dela, em uma fila feita para o celular.",
+   "tag": "Incluído no PDV",
+   "status": "disponível",
+   "lead": "Cada estação vê só o que é dela, em uma fila feita para o celular, com avisos em tempo real.",
+   "steps": [
+    {
+     "title": "O pedido vai para a fila certa",
+     "text": "Cozinha, bar e entrega enxergam apenas o que é responsabilidade de cada um. Cada categoria do cardápio é ligada a uma estação."
+    },
+    {
+     "title": "A equipe acompanha pelo celular",
+     "text": "A fila é feita para o celular, com avisos em tempo real a cada novo pedido."
+    },
+    {
+     "title": "A cozinha libera para a entrega",
+     "text": "Quando o pedido está pronto, a cozinha solta para o entregador. As entregas ficam no topo da fila."
+    }
+   ],
+   "features": [
+    "Filas separadas de cozinha, bar e entrega",
+    "Cada pessoa vê só o que é da sua estação",
+    "Interface pensada para o celular",
+    "Avisos em tempo real",
+    "Entregas no topo da fila",
+    "Papéis de cozinha, bar e entrega para cada pessoa da equipe"
+   ],
+   "note": "As filas de cozinha, bar e entrega fazem parte do módulo PDV (R$99/mês por filial).",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/filas-cozinha-bar-entrega.html",
+   "markdown": "https://veddi.com.br/modulos/filas-cozinha-bar-entrega.md"
+  },
+  {
+   "slug": "equipe-permissoes",
+   "name": "Equipe e permissões",
+   "title": "Equipe, papéis e permissões",
+   "group": "Operação e atendimento",
+   "summary": "Usuários por função, papéis personalizados e permissão por pessoa.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Crie usuários para cada função da operação ou monte papéis personalizados, com as permissões que fizerem sentido para o seu negócio.",
+   "steps": [
+    {
+     "title": "Crie os usuários",
+     "text": "Cada pessoa da equipe recebe o próprio login."
+    },
+    {
+     "title": "Escolha o tipo",
+     "text": "Administrador, gerente de filial, caixa, cozinha, bar, entrega, garçom, ou um tipo personalizado com as permissões que você quiser."
+    },
+    {
+     "title": "Ajuste por pessoa, se precisar",
+     "text": "Além do tipo, dá para liberar ou bloquear uma permissão individual para cada usuário."
+    }
+   ],
+   "features": [
+    "Tipos prontos: administrador, gerente de filial, caixa, cozinha, bar, entrega e garçom",
+    "Tipos personalizados com permissões sob medida",
+    "Permissão individual por pessoa",
+    "Controle de papéis por filial, em um painel unificado",
+    "Registro das ações feitas no painel, para auditoria e suporte"
+   ],
+   "note": "O administrador responde pelas permissões que concede e deve remover o acesso de quem deixa a equipe.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/equipe-permissoes.html",
+   "markdown": "https://veddi.com.br/modulos/equipe-permissoes.md"
+  },
+  {
+   "slug": "marketplaces",
+   "name": "iFood, 99Food e Keeta",
+   "title": "Integração com iFood, 99Food e Keeta",
+   "group": "Operação e atendimento",
+   "summary": "Pedidos dos marketplaces no mesmo painel do seu link.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Receba os pedidos do iFood, da 99Food e da Keeta no mesmo painel do seu link e do PDV, sem ficar trocando de tablet.",
+   "steps": [
+    {
+     "title": "Conecte a loja de cada filial",
+     "text": "Você autoriza a conexão, filial a filial, e pode desconectar a qualquer momento. A conexão depende da aprovação de cada marketplace."
+    },
+    {
+     "title": "Receba tudo no mesmo painel",
+     "text": "Os pedidos do iFood, da 99Food e da Keeta caem junto com os do seu link e do PDV. Aceite e etapas do pedido são feitos direto pelo Veddi."
+    },
+    {
+     "title": "Cardápio e pausas sincronizados",
+     "text": "Cardápio, horários e pausas ficam alinhados entre o Veddi e os marketplaces: a pausa de um produto ou da loja vale nos dois lados."
+    }
+   ],
+   "features": [
+    "Pedidos do iFood, da 99Food e da Keeta no painel do Veddi",
+    "Aceite, status, cardápio e pausas sincronizados",
+    "Você escolhe em quais marketplaces cada produto aparece",
+    "Conexão por filial, que você controla",
+    "Incluída no plano, sem add-on"
+   ],
+   "note": "Os pedidos de cada marketplace seguem as regras de aceite, cancelamento, pagamento e repasse da própria plataforma.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/marketplaces.html",
+   "markdown": "https://veddi.com.br/modulos/marketplaces.md"
+  },
+  {
+   "slug": "whatsapp",
+   "name": "Pedidos pelo WhatsApp",
+   "title": "Pedidos pelo WhatsApp, por conversa",
+   "group": "Operação e atendimento",
+   "summary": "O cliente pede conversando no WhatsApp e o sistema entende o pedido.",
+   "tag": "Em desenvolvimento",
+   "status": "em desenvolvimento",
+   "lead": "Em desenvolvimento: o cliente faz o pedido conversando no WhatsApp e o sistema entende, monta o pedido e manda direto para o seu painel.",
+   "steps": [
+    {
+     "title": "O cliente chama no WhatsApp",
+     "text": "Ele escreve do jeito dele, como faria com um atendente: “quero duas pizzas grandes, uma calabresa e uma marguerita”."
+    },
+    {
+     "title": "O sistema entende e monta o pedido",
+     "text": "O atendimento consulta o seu cardápio, os preços, os adicionais, a taxa de entrega e os cupons, e tira as dúvidas do cliente."
+    },
+    {
+     "title": "O cliente confirma o resumo",
+     "text": "Antes de fechar, o cliente recebe o resumo com itens, valores e forma de pagamento para confirmar."
+    },
+    {
+     "title": "O pedido cai no seu painel",
+     "text": "O pedido entra no Veddi como os do seu link, com aceite, alarme, impressão e acompanhamento de cada etapa."
+    }
+   ],
+   "features": [
+    "Pedido feito por conversa no WhatsApp, sem o cliente sair do app",
+    "Entende o pedido escrito do jeito do cliente e pergunta o que faltar",
+    "Preços, adicionais, taxa de entrega e cupons sempre do seu cardápio no Veddi",
+    "Resumo do pedido confirmado pelo cliente antes de fechar",
+    "Pagamento na entrega ou PIX online",
+    "Pedidos no mesmo painel do link, do PDV e dos marketplaces"
+   ],
+   "note": "A integração ainda está em desenvolvimento e os recursos podem mudar até o lançamento. Fale com a gente para entrar na lista e ser avisado quando estiver disponível.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/whatsapp.html",
+   "markdown": "https://veddi.com.br/modulos/whatsapp.md"
+  },
+  {
+   "slug": "dashboard-relatorios",
+   "name": "Dashboard e estoque",
+   "title": "Dashboard, relatórios e controle de estoque",
+   "group": "Gestão e financeiro",
+   "summary": "Pedidos do dia, faturamento e estoque em tempo real.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Um painel em tempo real com pedidos do dia, faturamento e estoque, e relatórios de vendas por período para decidir com dados.",
+   "steps": [
+    {
+     "title": "Acompanhe o dia",
+     "text": "Veja os pedidos, o faturamento e os pedidos pendentes do dia no painel, em tempo real."
+    },
+    {
+     "title": "Controle o estoque",
+     "text": "O estoque tem baixa automática a cada venda e avisa quando está baixo. Se a loja cancela um pedido, os itens voltam ao estoque automaticamente."
+    },
+    {
+     "title": "Consulte o histórico",
+     "text": "Cada ajuste de estoque fica registrado com o motivo, para você saber o que aconteceu."
+    },
+    {
+     "title": "Analise por período",
+     "text": "Consulte relatórios de vendas por período para entender o que está funcionando."
+    }
+   ],
+   "features": [
+    "Painel em tempo real com pedidos do dia e faturamento",
+    "Comparativo de filiais: faturamento, pedidos, ticket médio, cancelados e variação de cada unidade",
+    "Controle de estoque por produto e por filial, com baixa automática",
+    "Aviso de estoque baixo e histórico de cada ajuste, com o motivo",
+    "Relatórios de pedidos por período, filial, forma de pagamento e tipo",
+    "Ticket médio e exportação em CSV e PDF",
+    "Relatório de caixa no fechamento, quando você usa o PDV"
+   ],
+   "note": null,
+   "price": null,
+   "url": "https://veddi.com.br/modulos/dashboard-relatorios.html",
+   "markdown": "https://veddi.com.br/modulos/dashboard-relatorios.md"
+  },
+  {
+   "slug": "financeiro",
+   "name": "Módulo Financeiro",
+   "title": "Módulo Financeiro: contas, fluxo de caixa, DRE e impostos",
+   "group": "Gestão e financeiro",
+   "summary": "Contas a pagar e a receber, conciliação bancária, fluxo de caixa e DRE.",
+   "tag": "Add-on · R$49/mês por filial",
+   "status": "disponível",
+   "lead": "Organize o dinheiro do restaurante: contas a pagar e a receber, recebíveis das vendas, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos.",
+   "steps": [
+    {
+     "title": "Cadastre suas contas",
+     "text": "Banco, caixa de cada filial, conta do parceiro de pagamento, marketplaces, maquininhas e cartão da empresa, com saldo inicial. O plano de contas para restaurante já vem pronto."
+    },
+    {
+     "title": "As vendas viram recebíveis sozinhas",
+     "text": "Pagamentos online, maquininha, marketplaces e o caixa do PDV viram recebíveis previstos, com taxa e data de cada meio. Compras do estoque viram contas a pagar."
+    },
+    {
+     "title": "Concilie com o extrato do banco",
+     "text": "Importe o extrato em OFX ou CSV. O sistema casa os lançamentos sozinho, sugere o resto e aprende com as suas regras."
+    },
+    {
+     "title": "Feche o mês com o contador",
+     "text": "Veja fluxo de caixa e DRE, confira a estimativa de impostos e envie ao contador o pacote do mês."
+    }
+   ],
+   "features": [
+    "Contas a pagar e a receber, com parcelas, anexos e recorrência (aluguel, salários, energia)",
+    "Compras do Estoque Geral viram contas a pagar, com as parcelas da nota",
+    "Recebíveis automáticos de PIX, cartão online, maquininha, marketplaces e dinheiro do caixa",
+    "Repasses dos marketplaces conferidos com as vendas",
+    "Conciliação bancária por OFX ou CSV, com casamento automático e regras",
+    "Fluxo de caixa realizado e previsto, por dia, semana ou mês",
+    "DRE por competência ou caixa, por filial ou consolidado",
+    "Painel com saldos, vencimentos, CMV e margem",
+    "Estimativa de impostos (Simples Nacional e MEI) com provisão do DAS",
+    "Pacote mensal para o contador e acesso de contador só para leitura"
+   ],
+   "note": "Os impostos calculados pelo módulo são uma estimativa para planejamento e provisão. Quem apura e declara é o seu contador. O Veddi não presta consultoria contábil ou tributária.",
+   "price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/financeiro.html",
+   "markdown": "https://veddi.com.br/modulos/financeiro.md"
+  },
+  {
+   "slug": "estoque-geral",
+   "name": "Estoque Geral",
+   "title": "Estoque Geral: insumos, fichas técnicas, NF-e e CMV",
+   "group": "Gestão e financeiro",
+   "summary": "Controle ingredientes, embalagens, compras por XML, contagem e custo real.",
+   "tag": "Add-on · R$49/mês por filial · Grátis com PDV + Fiscal",
+   "status": "disponível",
+   "lead": "Controle insumos e embalagens com fichas técnicas, importação de XML NF-e, contagem pelo celular, lista de compras e CMV real × teórico.",
+   "steps": [
+    {
+     "title": "Cadastre insumos ou use uma lista pronta",
+     "text": "Comece em minutos com kits prontos por segmento (hamburgueria, pizzaria, embalagens, limpeza) ou importe sua planilha CSV."
+    },
+    {
+     "title": "Monte as fichas técnicas",
+     "text": "Vincule cada produto e adicional aos insumos consumidos, separando regras de viagem e salão e embalagens por pedido."
+    },
+    {
+     "title": "Lance entradas por XML ou leitor",
+     "text": "Importe XML de NF-e (ou receba automaticamente pela Focus NFe) e confira com leitor USB, Bluetooth ou câmera do celular."
+    },
+    {
+     "title": "Acompanhe compras, perdas e CMV",
+     "text": "Gere a lista de compras por fornecedor no WhatsApp, faça contagens cegas e compare CMV real × teórico e margem por produto."
+    }
+   ],
+   "features": [
+    "Cadastro de insumos (ingredientes, embalagens, descartáveis e limpeza) por filial",
+    "Fichas técnicas por produto, adicional e contexto (viagem ou salão), com cópia em lote",
+    "Baixa automática de insumos a cada pedido no chat, PDV, totem e marketplaces",
+    "Auto-pausa opcional de produtos quando um insumo crítico zera",
+    "Importação de XML NF-e, conferência por código de barras e atualização do custo médio",
+    "Contagem física (inclusive cega), registro de perdas e transferência entre filiais",
+    "Lista de compras automática por fornecedor com envio por WhatsApp",
+    "Relatório de consumo, perdas, margem por produto e CMV real × teórico (com exportação CSV)",
+    "R$49/mês por filial, ou grátis na filial com PDV + Módulo Fiscal"
+   ],
+   "note": "Filiais com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.",
+   "price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/estoque-geral.html",
+   "markdown": "https://veddi.com.br/modulos/estoque-geral.md"
+  },
+  {
+   "slug": "itens-vendidos",
+   "name": "Itens vendidos",
+   "title": "Itens vendidos e sugestões de venda",
+   "group": "Gestão e financeiro",
+   "summary": "O que mais vende, com comparação e sugestões para vender mais.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Veja o que mais vende por período, filial e canal, compare com o período anterior e receba sugestões para vender mais.",
+   "steps": [
+    {
+     "title": "Escolha o recorte",
+     "text": "Filtre por período, filial, categoria e canal de venda."
+    },
+    {
+     "title": "Compare com o período anterior",
+     "text": "Veja o que cresceu e o que caiu em relação ao período anterior."
+    },
+    {
+     "title": "Aja nas sugestões",
+     "text": "Use as sugestões de venda, como combos e o melhor momento para divulgar, e acompanhe os avisos de vendas no sino do painel."
+    },
+    {
+     "title": "Exporte quando precisar",
+     "text": "Leve os números para uma planilha com a exportação em CSV."
+    }
+   ],
+   "features": [
+    "Itens mais vendidos por período, filial e canal",
+    "Comparação com o período anterior",
+    "Vendas por dia, por hora e por canal",
+    "Sugestões para vender mais, com atalhos para criar cupom ou combo",
+    "Avisos de vendas no sino do painel",
+    "Exportação em CSV"
+   ],
+   "note": null,
+   "price": null,
+   "url": "https://veddi.com.br/modulos/itens-vendidos.html",
+   "markdown": "https://veddi.com.br/modulos/itens-vendidos.md"
+  },
+  {
+   "slug": "carteira",
+   "name": "Carteira financeira",
+   "title": "Carteira e gestão financeira",
+   "group": "Gestão e financeiro",
+   "summary": "Extrato de cada venda, com taxas e valor líquido em tempo real.",
+   "tag": null,
+   "status": "disponível",
+   "lead": "Acompanhe o extrato de cada venda, com as taxas e o valor líquido que você recebe, em tempo real.",
+   "steps": [
+    {
+     "title": "A venda online é paga",
+     "text": "Cada pagamento online confirmado gera um lançamento na carteira da empresa."
+    },
+    {
+     "title": "Veja as taxas e o valor líquido",
+     "text": "O extrato mostra o valor líquido da venda, já descontadas as taxas do parceiro de pagamento e da plataforma."
+    },
+    {
+     "title": "Saldo e saque no parceiro",
+     "text": "Saldo e saque são consultados direto no portal do parceiro de pagamento, seguindo as regras e os prazos dele. O PIX fica disponível em D+1 e o cartão em D+2."
+    }
+   ],
+   "features": [
+    "Extrato de cada venda em tempo real",
+    "Taxas e valor líquido visíveis, sem surpresa",
+    "Em caso de estorno, as taxas correspondentes são revertidas na carteira",
+    "Acesso rápido ao saldo e ao saque no portal do parceiro"
+   ],
+   "note": "Pagamentos feitos direto à loja (dinheiro, maquininha, PIX ao receber) não passam pela carteira e ficam sob responsabilidade da empresa.",
+   "price": null,
+   "url": "https://veddi.com.br/modulos/carteira.html",
+   "markdown": "https://veddi.com.br/modulos/carteira.md"
+  },
+  {
+   "slug": "nota-fiscal",
+   "name": "Nota fiscal (NFC-e)",
+   "title": "Emissão de nota fiscal (NFC-e) automática",
+   "group": "Gestão e financeiro",
+   "summary": "Configure uma vez; a NFC-e sai sozinha a cada pagamento confirmado.",
+   "tag": "Add-on · R$149/mês por filial",
+   "status": "disponível",
+   "lead": "Configure seus dados fiscais uma vez. A partir daí, a NFC-e é emitida automaticamente assim que o pagamento do pedido é confirmado.",
+   "steps": [
+    {
+     "title": "Ative o Módulo Fiscal",
+     "text": "É um add-on contratado por filial, cobrado na mesma fatura do plano."
+    },
+    {
+     "title": "Configure uma única vez",
+     "text": "Informe Inscrição Estadual, regime tributário e certificado digital."
+    },
+    {
+     "title": "A nota é emitida sozinha",
+     "text": "Com o pagamento confirmado, a NFC-e é emitida automaticamente por filial, sem intervenção manual. Também é possível emitir direto no PDV ou em lote pelo Controle de notas."
+    },
+    {
+     "title": "Cancelamento junto com o pedido",
+     "text": "Se o pedido for cancelado dentro do prazo fiscal, a nota é cancelada junto."
+    }
+   ],
+   "features": [
+    "Emissão automática de NFC-e por filial",
+    "Emissão direto no PDV ou em lote pelo Controle de notas",
+    "Busca de notas e cancelamento dentro do prazo fiscal",
+    "Lote mensal para o escritório de contabilidade",
+    "CPF ou CNPJ na nota, quando o cliente pede",
+    "Emissão feita por meio do provedor fiscal Focus NFe",
+    "No combo com o PDV, libera o Estoque Geral gratuitamente"
+   ],
+   "note": "A empresa é responsável pela correção dos seus dados fiscais: regime tributário, inscrição estadual, certificado digital, credenciamento na Secretaria da Fazenda, tributação e cadastro fiscal dos produtos. Notas rejeitadas ou pendentes devem ser corrigidas pela empresa, e a emissão automática pode ser pausada após rejeições seguidas. O Veddi não presta consultoria contábil ou tributária.",
+   "price": {
+    "value": 149,
+    "currency": "BRL",
+    "period": "mês por filial"
+   },
+   "url": "https://veddi.com.br/modulos/nota-fiscal.html",
+   "markdown": "https://veddi.com.br/modulos/nota-fiscal.md"
+  }
+ ],
+ "segments": [
+  {
+   "slug": "rede-de-restaurantes",
+   "name": "Rede de restaurantes",
+   "summary": "Várias filiais em um painel só: pedidos, cardápio, equipe e relatórios da rede, com R$79 por filial a mais.",
+   "lead": "Pedidos do link, do balcão, do totem, do iFood, da 99Food e da Keeta de todas as unidades chegam no mesmo painel. Cada filial tem horário, entrega, caixa e nota fiscal próprios, e cada filial a mais custa R$79 por mês, sem limite.",
+   "modules": [
+    "equipe-permissoes",
+    "dashboard-relatorios",
+    "estoque-geral",
+    "nota-fiscal",
+    "marketplaces",
+    "pdv"
+   ],
+   "faq": [
+    {
+     "question": "Quanto custa o Veddi para uma rede?",
+     "answer": "O plano custa R$99 por mês com 1 filial e R$79 por mês a cada filial a mais, sem limite de filiais e sem comissão por pedido. Os add-ons, como PDV e Fiscal, são contratados por filial. Com 5 filiais, o plano fica em R$415 por mês."
+    },
+    {
+     "question": "Consigo ver todas as filiais juntas?",
+     "answer": "Sim. O painel de pedidos mostra todas as filiais, e o dashboard tem o comparativo de filiais, com faturamento, pedidos, ticket médio e cancelados de cada unidade em hoje, 7 ou 30 dias, contra o período anterior. Os relatórios também filtram por filial."
+    },
+    {
+     "question": "Cada filial pode vender um cardápio diferente?",
+     "answer": "O cardápio é da rede: você cadastra o produto uma vez, com o mesmo preço, e cada filial escolhe o que vende e controla o próprio estoque. Uma filial também pode pausar um produto sem mexer nas outras."
+    },
+    {
+     "question": "Cada filial emite nota com o próprio CNPJ?",
+     "answer": "Sim. Com o módulo Fiscal, a configuração fiscal é feita por filial, com o CNPJ e o certificado de cada unidade."
+    },
+    {
+     "question": "O gerente de uma filial vê os números das outras?",
+     "answer": "Não. O gerente de filial e a equipe ficam presos à unidade onde trabalham, nos pedidos, nos relatórios e no caixa. Só o administrador vê a rede inteira."
+    },
+    {
+     "question": "Dá para conectar o iFood de cada filial?",
+     "answer": "Sim. Cada filial conecta a própria loja do iFood, da 99Food e da Keeta, e os pedidos caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."
+    },
+    {
+     "question": "Funciona para franquia?",
+     "answer": "O Veddi foi feito para redes do mesmo dono, em que uma empresa administra todas as filiais. Se cada franqueado precisa da própria empresa e do próprio acesso separado da marca, fale com a gente antes de contratar."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/rede-de-restaurantes.html",
+   "markdown": "https://veddi.com.br/segmentos/rede-de-restaurantes.md"
+  },
+  {
+   "slug": "pizzaria",
+   "name": "Pizzaria",
+   "summary": "Tamanhos, bordas e adicionais, frete por bairro e pedidos agendados para a noite toda.",
+   "lead": "Receba pedidos de pizza pelo seu link, com tamanhos, bordas e adicionais, frete calculado sozinho e pagamento PIX confirmado na hora. iFood, 99Food e Keeta caem no mesmo painel.",
+   "modules": [
+    "delivery-retirada",
+    "aceite-de-pedidos",
+    "filas-cozinha-bar-entrega"
+   ],
+   "faq": [
+    {
+     "question": "Dá para vender pizza por tamanho e com borda recheada?",
+     "answer": "Sim. Cada pizza tem grupos de opções, como tamanho, borda e adicionais, cada um com o seu preço. O total é calculado no sistema."
+    },
+    {
+     "question": "O frete é calculado automaticamente?",
+     "answer": "Sim. Você escolhe por filial se o frete é fixo, por bairro, por distância ou por uma área desenhada no mapa, com pedido mínimo e frete grátis acima de um valor."
+    },
+    {
+     "question": "Recebo os pedidos do iFood junto?",
+     "answer": "Sim. Você conecta a loja de cada filial e os pedidos do iFood, da 99Food e da Keeta caem no mesmo painel, sem add-on. A conexão depende da aprovação de cada plataforma."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/pizzaria.html",
+   "markdown": "https://veddi.com.br/segmentos/pizzaria.md"
+  },
+  {
+   "slug": "hamburgueria",
+   "name": "Hamburgueria",
+   "summary": "Ponto da carne, adicionais e totem para o cliente pedir sozinho no balcão.",
+   "lead": "Ponto da carne, adicionais e observações entram no pedido sem erro. Venda pelo seu link, no balcão e no totem de autoatendimento, com a cozinha vendo tudo na mesma fila.",
+   "modules": [
+    "totem",
+    "maquininha",
+    "itens-vendidos"
+   ],
+   "faq": [
+    {
+     "question": "O totem funciona em qualquer tablet?",
+     "answer": "O totem roda no navegador de um aparelho com tela de toque, como tablet, totem Android ou computador. Para cartão no totem é preciso a maquininha integrada, que exige o PDV na filial."
+    },
+    {
+     "question": "O pedido do totem vai direto para a cozinha?",
+     "answer": "Vai depois de pago. No cartão ou Pix, o preparo começa quando o pagamento é confirmado; quem escolhe pagar no caixa informa a senha ao atendente."
+    },
+    {
+     "question": "Consigo ver quais burgers vendem mais?",
+     "answer": "Sim. O relatório de itens vendidos mostra o ranking por período, filial e canal, com comparação e mapa de calor por dia e hora."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/hamburgueria.html",
+   "markdown": "https://veddi.com.br/segmentos/hamburgueria.md"
+  },
+  {
+   "slug": "restaurante",
+   "name": "Restaurante e marmitaria",
+   "summary": "Salão com mesas e garçom, marmitas no delivery, nota fiscal e custo real dos insumos.",
+   "lead": "Mesas e comandas no salão, garçom lançando pelo celular, marmitas no delivery e nota fiscal emitida sozinha. Tudo no mesmo sistema e no mesmo caixa.",
+   "modules": [
+    "pdv",
+    "garcom",
+    "nota-fiscal"
+   ],
+   "faq": [
+    {
+     "question": "O garçom pode fechar a conta?",
+     "answer": "Não. O garçom abre comandas e lança itens; o fechamento, a divisão da conta e o pagamento ficam com quem opera o caixa no PDV."
+    },
+    {
+     "question": "A nota fiscal sai sozinha?",
+     "answer": "Com o Módulo Fiscal, a NFC-e é emitida automaticamente quando o pagamento é confirmado. Você também pode emitir direto no PDV ou em lote. Os dados fiscais são de responsabilidade da empresa."
+    },
+    {
+     "question": "O Estoque Geral é cobrado à parte?",
+     "answer": "Custa R$49 por mês por filial, mas sai grátis na filial que tem PDV e Módulo Fiscal."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/restaurante.html",
+   "markdown": "https://veddi.com.br/segmentos/restaurante.md"
+  },
+  {
+   "slug": "comida-caseira",
+   "name": "Comida caseira e saudável",
+   "summary": "Venda pelo link no WhatsApp e no Instagram, com encomendas agendadas e PIX automático.",
+   "lead": "Troque o pedido anotado no WhatsApp por um link com seu cardápio. O cliente escolhe, agenda a entrega e paga por PIX, e o pedido chega organizado no seu painel.",
+   "modules": [
+    "link-de-pedidos",
+    "agendamento-pausas",
+    "pagamentos"
+   ],
+   "faq": [
+    {
+     "question": "Preciso de CNPJ para começar?",
+     "answer": "Não. O cadastro aceita CPF ou CNPJ. Para receber pagamentos online, o parceiro de pagamento pode pedir dados e documentos do negócio; fale com a gente se tiver dúvida sobre o seu caso."
+    },
+    {
+     "question": "O cliente precisa baixar aplicativo?",
+     "answer": "Não. O pedido é feito pelo navegador, a partir do seu link, e o cliente só informa o telefone."
+    },
+    {
+     "question": "Posso receber só encomendas agendadas?",
+     "answer": "Sim. Com a loja fechada, o cliente agenda o pedido para um horário disponível, e você define os horários e pausas de cada filial."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/comida-caseira.html",
+   "markdown": "https://veddi.com.br/segmentos/comida-caseira.md"
+  },
+  {
+   "slug": "japones",
+   "name": "Sushi e japonês",
+   "summary": "Cardápio com fotos, observações por peça, delivery próprio e salão com comandas.",
+   "lead": "Cardápio com fotos que dão vontade, observações em cada item e pagamento confirmado na hora. No salão, mesas e comandas com o garçom lançando pelo celular.",
+   "modules": [
+    "cardapio-digital",
+    "pdv",
+    "garcom"
+   ],
+   "faq": [
+    {
+     "question": "Dá para separar o que vai para a cozinha e para o bar?",
+     "answer": "Sim. Cada categoria do cardápio é ligada a uma estação, e cozinha e bar veem só os itens delas, com impressão separada quando você usa o PDV."
+    },
+    {
+     "question": "Funciona para salão e delivery ao mesmo tempo?",
+     "answer": "Sim. Os pedidos do link, do PDV e dos marketplaces chegam no mesmo painel e nas mesmas filas."
+    },
+    {
+     "question": "Tem taxa por pedido?",
+     "answer": "Não. O plano é mensal, com pedidos ilimitados. As taxas do meio de pagamento (PIX e cartão) são à parte."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/japones.html",
+   "markdown": "https://veddi.com.br/segmentos/japones.md"
+  },
+  {
+   "slug": "acai-lanchonete",
+   "name": "Açaí, sucos e lanchonete",
+   "summary": "Tamanhos e complementos, venda rápida no balcão com leitor e senha de retirada.",
+   "lead": "Copo de 300, 500 ou 700 com os complementos que o cliente quiser, cobrado certo. Venda rápida no balcão, totem com senha e delivery próprio no mesmo sistema.",
+   "modules": [
+    "pdv",
+    "totem",
+    "maquininha"
+   ],
+   "faq": [
+    {
+     "question": "Consigo cobrar cada complemento separado?",
+     "answer": "Sim. Cada grupo de opções tem preço por item, com limite de quantidade, e o total é calculado pelo sistema."
+    },
+    {
+     "question": "Preciso de maquininha nova?",
+     "answer": "Para a maquininha integrada, sim: uma Smart POS compatível com o aplicativo ConnectTEF, por R$60/mês. Sem ela, o PDV registra o pagamento feito em qualquer maquininha."
+    },
+    {
+     "question": "Posso usar só o balcão, sem delivery?",
+     "answer": "Pode. Você escolhe por filial as modalidades: delivery, retirada, consumo no local ou todas."
+    }
+   ],
+   "url": "https://veddi.com.br/segmentos/acai-lanchonete.html",
+   "markdown": "https://veddi.com.br/segmentos/acai-lanchonete.md"
+  }
+ ],
+ "contact": {
+  "email": "contato@veddi.com.br",
+  "whatsapp": "https://wa.me/5544991886565",
+  "signup": "https://app.veddi.com.br/cadastro",
+  "site": "https://veddi.com.br/"
+ }
+}
