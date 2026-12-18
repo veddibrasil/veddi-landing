@@ -649,13 +649,13 @@ def company_section():
 </section>'''
 
 
-def institutional_page(path, crumb, title, description, h1, lead, section_id, page_type, h1_id):
+def institutional_page(path, crumb, title, description, h1, lead, section_id, page_type):
     crumbs = [("Início", "/"), (crumb, path)]
     hero = f'''<section class="mod-hero mod-hero--hub">
   <div class="container">
     {breadcrumb_html(crumbs)}
     <div class="mod-hero__text mod-hero__text--center">
-      <h1 class="mod-hero__title" id="{h1_id}">{e(h1)}</h1>
+      <h1 class="mod-hero__title">{e(h1)}</h1>
       <p class="mod-hero__lead">{e(lead)}</p>
       <div class="mod-hero__ctas">
         <a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>
@@ -683,7 +683,7 @@ def about_page():
         f"Conheça o Veddi, plataforma brasileira de gestão e vendas para restaurantes e delivery, da {COMPANY['legal_name']} (CNPJ {COMPANY['cnpj']}), de {COMPANY['city']}/{COMPANY['region']}.",
         "Quem somos",
         "O Veddi é uma plataforma brasileira de gestão e vendas para negócios de alimentação, feita para você vender pelo seu próprio canal, sem comissão.",
-        "quem-somos", "AboutPage", "about",
+        "quem-somos", "AboutPage",
     )
 
 
@@ -694,7 +694,7 @@ def contact_page():
         f"Fale com o Veddi pelo WhatsApp {COMPANY['phone_display']} ou pelo e-mail {COMPANY['email']}. Tire dúvidas sobre o sistema, planos e módulos.",
         "Fale com a gente",
         "Dúvidas sobre o sistema, planos ou módulos? Nossa equipe responde pelo WhatsApp e pelo e-mail.",
-        "contato", "ContactPage", "contact",
+        "contato", "ContactPage",
     )
 
 

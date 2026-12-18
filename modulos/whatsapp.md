@@ -67,8 +67,8 @@ Fale com a gente e entre na lista. Enquanto isso, você já pode testar o Veddi 
 
 ---
 
-Empresa: [Quem somos](https://veddi.com.br/sobre.html#about) · [Contato](https://veddi.com.br/contato.html#contact)
+Empresa: [Quem somos](https://veddi.com.br/sobre.html) · [Contato](https://veddi.com.br/contato.html)
 
-Legal: [Termos de Uso](https://veddi.com.br/termos-de-uso.html#terms) · [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#privacy) · [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html) · [Política de Entrega](https://veddi.com.br/politica-entrega.html)
+Legal: [Termos de Uso](https://veddi.com.br/termos-de-uso.html) · [Política de Privacidade](https://veddi.com.br/politica-privacidade.html) · [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html) · [Política de Entrega](https://veddi.com.br/politica-entrega.html)
 
 Fonte: https://veddi.com.br/modulos/whatsapp.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90

@@ -14,11 +14,17 @@ AddDefaultCharset UTF-8
   RewriteRule ^(scripts|reels|\.claude)(/|$) - [F,L]
   RewriteRule ^(README\.md|nginx\.conf|Arquivo\.zip|.*\.py)$ - [F,L]
 
-  # Endereços em inglês que agentes testam: redirecionam para as páginas em português.
-  RewriteRule ^(?:about|about-us)/?$ /sobre.html [R=301,L]
-  RewriteRule ^(?:contact|contact-us)/?$ /contato.html [R=301,L]
-  RewriteRule ^(?:terms|terms-of-service|tos)/?$ /termos-de-uso.html [R=301,L]
-  RewriteRule ^(?:privacy|privacy-policy)/?$ /politica-privacidade.html [R=301,L]
+  # Endereços em inglês (links do rodapé; verificadores de agentes procuram about/contact/terms
+  # no caminho). /about, /contact, /terms e /privacy servem a página em português com 200
+  # (o canonical dela continua em português); as variantes redirecionam.
+  RewriteRule ^about$ sobre.html [L]
+  RewriteRule ^contact$ contato.html [L]
+  RewriteRule ^terms$ termos-de-uso.html [L]
+  RewriteRule ^privacy$ politica-privacidade.html [L]
+  RewriteRule ^(?:about/|about-us/?)$ /sobre.html [R=301,L]
+  RewriteRule ^(?:contact/|contact-us/?)$ /contato.html [R=301,L]
+  RewriteRule ^(?:terms/|terms-of-service/?|tos/?)$ /termos-de-uso.html [R=301,L]
+  RewriteRule ^(?:privacy/|privacy-policy/?)$ /politica-privacidade.html [R=301,L]
 
   # Servidor MCP (Streamable HTTP) em /mcp, sem redirecionar para /mcp/ (POST não segue 301).
   RewriteRule ^mcp/?$ mcp/index.php [L]

@@ -49,6 +49,8 @@ def local_target(page, value):
     clean = value.split("#", 1)[0].split("?", 1)[0]
     if not clean:
         return None
+    # /about, /contact... são servidos pelo .htaccess a partir da página em português
+    clean = {alias: "/" + page_file for page_file, alias in build_ai.ALIASES.items()}.get(clean, clean)
     target = ROOT / clean.lstrip("/") if clean.startswith("/") else page.parent / clean
     return target / "index.html" if clean.endswith("/") else target
 
@@ -183,13 +185,14 @@ def check_ai_readiness(errors, warnings, pages, locations):
             warnings.append(f"termos-de-uso.html não cita o add-on {p['name']} (R${PRICES[p['key']]})")
 
     # Página inicial com links para quem somos, contato e páginas legais
-    for required, frag in build_ai.FRAGMENT.items():
-        if f'href="/{required}{frag}"' not in home:
-            errors.append(f"index.html: sem link para /{required}{frag}")
-        if f"(https://veddi.com.br/{required}{frag})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
-            errors.append(f"index.md: sem link para /{required}{frag} (agentes leem a versão Markdown)")
-        if f'id="{frag[1:]}"' not in (ROOT / required).read_text(encoding="utf-8"):
-            errors.append(f"{required}: sem o id {frag[1:]} (destino do link do rodapé)")
+    htaccess_text = (ROOT / ".htaccess").read_text(encoding="utf-8")
+    for required, alias in build_ai.ALIASES.items():
+        if f'href="{alias}"' not in home:
+            errors.append(f"index.html: rodapé sem link para {alias}")
+        if f"RewriteRule ^{alias[1:]}$ {required} [L]" not in htaccess_text:
+            errors.append(f".htaccess: {alias} não serve {required}")
+        if f"(https://veddi.com.br/{required})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
+            errors.append(f"index.md: sem link para /{required} (agentes leem a versão Markdown)")
 
     # WebMCP: detecta registerTool em window.toolManager, document.modelContext e navigator.modelContext
     if 'toolname="veddi_simular_comissao"' not in home or "event.agentInvoked" not in (ROOT / "assets/js/main.js").read_text(encoding="utf-8"):
