@@ -4,7 +4,7 @@ Gestão e financeiro
 
 Veja o que mais vende por período, filial e canal, compare com o período anterior e receba sugestões para vender mais.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

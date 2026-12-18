@@ -20,6 +20,7 @@ from segments_data import PLANS, PRICES  # noqa: E402
 def public_pages():
     return [
         ROOT / "index.html",
+        ROOT / "precos.html",
         *sorted((ROOT / "modulos").glob("*.html")),
         *sorted((ROOT / "segmentos").glob("*.html")),
         *sorted(ROOT.glob("politica-*.html")),

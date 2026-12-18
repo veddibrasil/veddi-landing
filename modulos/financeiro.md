@@ -4,7 +4,7 @@ Gestão e financeiro Add-on · R$49/mês por filial
 
 Organize o dinheiro do restaurante: contas a pagar e a receber, recebíveis das vendas, conciliação bancária, fluxo de caixa, DRE e estimativa de impostos.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Módulo Financeiro
 

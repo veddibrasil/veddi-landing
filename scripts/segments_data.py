@@ -20,6 +20,9 @@ PRICES = {
 
 ACTIVATION_FEE = 99  # taxa única de ativação, cobrada na primeira mensalidade
 TRIAL_DAYS = 7
+# Data em que a tabela de preços foi conferida com o sistema (aparece em /precos.html).
+# Atualize ao mudar PRICES, ACTIVATION_FEE ou TRIAL_DAYS.
+PRICES_UPDATED = "2026-12-18"
 
 LABELS = {
     "base": "Plano Veddi (1 filial, pedidos ilimitados)",

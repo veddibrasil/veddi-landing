@@ -4,7 +4,7 @@ Gestão e financeiro Add-on · R$149/mês por filial
 
 Configure seus dados fiscais uma vez. A partir daí, a NFC-e é emitida automaticamente assim que o pagamento do pedido é confirmado.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

@@ -29,7 +29,7 @@ O conteúdo de todos os módulos fica em `scripts/modules_data.py`. Depois de ed
 python3 scripts/build_modulos.py
 ```
 
-Isso regenera `modulos/*.html`, `segmentos/*.html` e o trecho de cards da landing
+Isso regenera `modulos/*.html`, `segmentos/*.html`, `precos.html` e o trecho de cards da landing
 (entre `<!-- MODULES:START -->` e `<!-- MODULES:END -->` no `index.html`), e no fim roda
 `scripts/build_ai.py`.
 
@@ -44,8 +44,13 @@ e o HTML já gerado para produzir:
 - `mcp/data.json`, lido pelo servidor MCP `mcp/index.php` (Streamable HTTP sem sessão em
   `https://veddi.com.br/mcp`, ferramentas `get_plans`, `list_modules`, `get_module`,
   `list_segments`, `get_segment`);
-- as ofertas do JSON-LD `SoftwareApplication` no `index.html` e os dados da ferramenta WebMCP
+- as ofertas do JSON-LD `SoftwareApplication` no `index.html` e em `precos.html` (com `UnitPriceSpecification`:
+  período de cobrança, taxa de ativação e teste grátis) e os dados da ferramenta WebMCP
   `veddi_get_plans` em `assets/js/main.js` (entre `PLANS:START` e `PLANS:END`).
+
+A página `/precos.html` (tabela, exemplos, redes, FAQ de cobrança) sai de `PRICES`/`PLANS`; a seção de planos
+com o simulador e o simulador de comissão são copiados da home. Ao mudar preço, atualize `PRICES_UPDATED`.
+O `.htaccess` redireciona `/pricing`, `/precos`, `/planos` e `/prices` para ela.
 
 Textos de preço escritos à mão (cards de add-on, simulador, FAQ, termos) não são gerados:
 o `check_seo.py` acusa quando o simulador, os cards, o JSON-LD ou os selos dos módulos

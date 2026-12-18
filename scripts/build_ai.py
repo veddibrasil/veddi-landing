@@ -35,6 +35,7 @@ from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E40
 from segments_data import ACTIVATION_FEE, PLANS, PRICES, SEGMENTS, TRIAL_DAYS  # noqa: E402
 
 BASE = "https://veddi.com.br"
+PRICING_URL = BASE + "/precos.html"
 EMAIL = COMPANY["email"]
 CNPJ = COMPANY["cnpj"]
 LOGIN = "https://app.veddi.com.br/admin/login"
@@ -70,7 +71,8 @@ SUMMARY = (
 # ───────────────────────── páginas ─────────────────────────
 def pages():
     """Páginas públicas na ordem do sitemap: (arquivo, caminho da URL, prioridade)."""
-    items = [(ROOT / "index.html", "/", "1.0"), (ROOT / "modulos" / "index.html", "/modulos/", "0.9")]
+    items = [(ROOT / "index.html", "/", "1.0"), (ROOT / "precos.html", "/precos.html", "0.9"),
+             (ROOT / "modulos" / "index.html", "/modulos/", "0.9")]
     items += [(ROOT / "modulos" / f"{s}.html", f"/modulos/{s}.html", "0.8") for g in GROUPS for s in g["slugs"]]
     items += [(ROOT / "segmentos" / f"{s}.html", f"/segmentos/{s}.html", "0.8") for s in SEGMENTS]
     items += [(ROOT / f, f"/{f}", "0.5") for f, _ in INSTITUTIONAL]
@@ -378,6 +380,7 @@ def llms_txt():
     )
     out.append("## Páginas principais\n")
     out.append(f"- [Início]({BASE}/): apresentação do sistema, comparativo com marketplaces e simulador de comissão")
+    out.append(f"- [Preços]({PRICING_URL}): tabela completa de planos e add-ons, exemplos por operação e por número de filiais, o que está incluído e o que é cobrado à parte")
     out.append(f"- [Todos os módulos]({BASE}/modulos/): lista completa de funcionalidades da plataforma")
     out.append(f"- [Teste grátis]({SIGNUP}): cadastro com {TRIAL_DAYS} dias grátis, sem cartão")
     out.append(f"- [Acesso ao painel]({LOGIN}): login de quem já é cliente\n")
@@ -392,7 +395,8 @@ def llms_txt():
     for slug, sg in SEGMENTS.items():
         out.append(f"- [{sg['short']}]({BASE}/segmentos/{slug}.html): {sg['card']}")
     out.append("\n## Planos e preços\n")
-    out.append(plans_markdown() + "\n")
+    out.append(plans_markdown())
+    out.append(f"- Tabela completa, exemplos e perguntas sobre cobrança: [Preços]({PRICING_URL})\n")
     out.append("## Empresa, contato e legal\n")
     out.append(f"- {COMPANY['legal_name']}, CNPJ {CNPJ}, {COMPANY['city']}/{COMPANY['region']}")
     out.append(f"- E-mail: {EMAIL}")
@@ -583,7 +587,21 @@ def mcp_data():
     }
 
 
-def offers_ld():
+def price_spec(price, unit=None, component="Subscription"):
+    """UnitPriceSpecification: mensalidade (unit = "mês", "mês por filial"...) ou taxa única (unit=None)."""
+    spec = {
+        "@type": "UnitPriceSpecification",
+        "price": price,
+        "priceCurrency": "BRL",
+        "priceComponentType": "https://schema.org/" + component,
+    }
+    if unit:
+        spec.update({"billingDuration": "P1M", "unitCode": "MON", "unitText": unit})
+    return spec
+
+
+def offers_list():
+    """Ofertas do JSON-LD SoftwareApplication (home e /precos.html), com período de cobrança."""
     offers = []
     for p in PLANS:
         prefix = "Plano mensal: " if p["key"] == "base" else f"Add-on ({p['unit']}): "
@@ -595,11 +613,40 @@ def offers_ld():
             "price": str(PRICES[p["key"]]),
             "priceCurrency": "BRL",
             "description": prefix + p["note"][0].lower() + p["note"][1:] + req + extra,
+            "url": f"{BASE}/modulos/{p['module']}.html" if p["module"] else PRICING_URL,
         }
-        if p["module"]:
-            offer["url"] = f"{BASE}/modulos/{p['module']}.html"
+        if p["key"] == "base":
+            offer["priceSpecification"] = [
+                price_spec(PRICES["base"], p["unit"]),
+                price_spec(ACTIVATION_FEE, component="ActivationFee"),
+            ]
+        else:
+            offer["priceSpecification"] = price_spec(PRICES[p["key"]], p["unit"])
         offers.append(offer)
-    body = json.dumps(offers, ensure_ascii=False, indent=2)
+        if p["key"] == "base":
+            offers.append({
+                "@type": "Offer",
+                "name": "Filial adicional",
+                "price": str(PRICES["branch"]),
+                "priceCurrency": "BRL",
+                "description": "Cada filial a mais no Plano Veddi, sem limite de filiais.",
+                "url": BASE + "/segmentos/rede-de-restaurantes.html",
+                "priceSpecification": price_spec(PRICES["branch"], "mês por filial"),
+            })
+    offers.append({
+        "@type": "Offer",
+        "name": "Teste grátis",
+        "price": "0",
+        "priceCurrency": "BRL",
+        "description": f"{TRIAL_DAYS} dias grátis do Plano Veddi, com 1 filial e pedidos ilimitados, sem cartão de crédito.",
+        "url": SIGNUP,
+        "eligibleDuration": {"@type": "QuantitativeValue", "value": TRIAL_DAYS, "unitCode": "DAY"},
+    })
+    return offers
+
+
+def offers_ld():
+    body = json.dumps(offers_list(), ensure_ascii=False, indent=2)
     return '"offers": ' + body.replace("\n", "\n    ")
 
 
@@ -621,7 +668,7 @@ def plans_data():
             }
             for p in PLANS
         ],
-        "source": BASE + "/#planos",
+        "source": PRICING_URL,
     }
 
 

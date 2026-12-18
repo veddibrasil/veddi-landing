@@ -4,7 +4,7 @@ Vendas online
 
 Monte seu menu online com categorias, fotos, descrições e preços, e controle o que está disponível a cada momento, sem precisar de aplicativo.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

@@ -4,7 +4,7 @@ Gestão e financeiro
 
 Acompanhe o extrato de cada venda, com as taxas e o valor líquido que você recebe, em tempo real.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

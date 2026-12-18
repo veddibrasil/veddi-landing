@@ -7,6 +7,7 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 ## Páginas principais
 
 - [Início](https://veddi.com.br/): apresentação do sistema, comparativo com marketplaces e simulador de comissão
+- [Preços](https://veddi.com.br/precos.html): tabela completa de planos e add-ons, exemplos por operação e por número de filiais, o que está incluído e o que é cobrado à parte
 - [Todos os módulos](https://veddi.com.br/modulos/): lista completa de funcionalidades da plataforma
 - [Teste grátis](https://app.veddi.com.br/cadastro): cadastro com 7 dias grátis, sem cartão
 - [Acesso ao painel](https://app.veddi.com.br/admin/login): login de quem já é cliente
@@ -63,6 +64,7 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 - Taxa única de ativação de R$99, cobrada junto com a primeira mensalidade.
 - Teste grátis de 7 dias, sem cartão de crédito. Sem fidelidade; cancele quando quiser.
 - Taxas do meio de pagamento (PIX e cartão) são à parte.
+- Tabela completa, exemplos e perguntas sobre cobrança: [Preços](https://veddi.com.br/precos.html)
 
 ## Empresa, contato e legal
 

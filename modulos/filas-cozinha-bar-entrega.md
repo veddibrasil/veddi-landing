@@ -4,7 +4,7 @@ Operação e atendimento Incluído no PDV
 
 Cada estação vê só o que é dela, em uma fila feita para o celular, com avisos em tempo real.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

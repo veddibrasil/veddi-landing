@@ -4,7 +4,7 @@ Operação e atendimento Add-on · R$60/mês por maquininha
 
 O PDV e o totem enviam o valor da venda para a maquininha e recebem a confirmação do pagamento, sem digitar nada e sem erro de valor.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Maquininha integrada
 

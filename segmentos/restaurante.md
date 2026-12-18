@@ -75,7 +75,7 @@ R$446/mês
 - Módulo Fiscal (NFC-e automática) **R$149**
 - Estoque Geral **Grátis**
 
-7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/#planos)
+7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Módulos
 

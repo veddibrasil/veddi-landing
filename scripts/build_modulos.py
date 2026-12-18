@@ -9,6 +9,7 @@ Saída:
     modulos/index.html          hub com todos os módulos
     modulos/<slug>.html         uma página por módulo
     index.html                  só o trecho entre <!-- MODULES:START --> e <!-- MODULES:END -->
+    precos.html                 tabela de preços (seção de planos e simulador copiados da home)
     + tudo que scripts/build_ai.py gera (sitemap, Markdown, llms.txt...), chamado no fim
 
 O conteúdo vive em scripts/modules_data.py (fonte única).
@@ -22,7 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
-from segments_data import COMBOS, LABELS, NETWORK, NETWORK_SLUG, PRICES, SEGMENTS, combo_total  # noqa: E402
+from segments_data import (ACTIVATION_FEE, COMBOS, LABELS, NETWORK, NETWORK_SLUG, PLANS, PRICES,  # noqa: E402
+                           PRICES_UPDATED, SEGMENTS, TRIAL_DAYS, combo_total)
+import build_ai  # noqa: E402
 
 ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
 IMAGES = json.loads((Path(__file__).resolve().parent / "images.json").read_text(encoding="utf-8"))
@@ -109,10 +112,11 @@ NAV_LINKS = [
     ("planos", "Planos"),
     ("perguntas", "FAQ"),
 ]
+PRICING_PATH = "/precos.html"
 CARET = '<svg class="navmenu__caret" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>'
 
 
-def header_html(anchor="/", assets="/", active=False, home=False, rede=False):
+def header_html(anchor="/", assets="/", active=False, home=False, rede=False, pricing=False):
     """Top bar. anchor: prefixo das âncoras da landing ("" no index, "/" nas outras páginas).
     assets: prefixo dos arquivos ("" nas páginas da raiz, "/" nas demais)."""
     col_blocks = []
@@ -128,8 +132,12 @@ def header_html(anchor="/", assets="/", active=False, home=False, rede=False):
         mob_blocks.append(f'      <p class="navbar__group-title">{e(g["title"])}</p>\n{mlinks}')
     cols = "\n".join(col_blocks)
     mob_groups = "\n".join(mob_blocks)
-    desk = "\n      ".join(f'<a href="{anchor}#{h}">{t}</a>' for h, t in NAV_LINKS)
-    mob = "\n    ".join(f'<a href="{anchor}#{h}">{t}</a>' for h, t in NAV_LINKS)
+    def nav_href(h):
+        # Fora da home, "Planos" leva à página de preços (na home, rola até a seção).
+        return PRICING_PATH if h == "planos" and anchor else f"{anchor}#{h}"
+    plans_cur = ' aria-current="page"' if pricing else ""
+    desk = "\n      ".join(f'<a href="{nav_href(h)}"{plans_cur if h == "planos" else ""}>{t}</a>' for h, t in NAV_LINKS)
+    mob = "\n    ".join(f'<a href="{nav_href(h)}"{plans_cur if h == "planos" else ""}>{t}</a>' for h, t in NAV_LINKS)
     act = " is-active" if active else ""
     cur = ' aria-current="page"' if home else ""
     opened = " open" if active else ""
@@ -252,7 +260,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=6" />
 </head>'''
 
 
@@ -443,7 +451,7 @@ def module_page(slug):
         secondary = f'<a href="{SIGNUP}" class="btn btn-outline-white">Testar 7 dias grátis</a>'
     else:
         primary = f'<a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>'
-        secondary = '<a href="/#planos" class="btn btn-outline-white">Ver planos e preços</a>'
+        secondary = '<a href="/precos.html" class="btn btn-outline-white">Ver planos e preços</a>'
 
     tags = "" if soon else f'<span class="mod-tag">{e(g["title"])}</span>'
     if m.get("tag"):
@@ -572,7 +580,7 @@ def hub_page():
       <p class="mod-hero__lead">Escolha um módulo para ver como ele funciona na prática, o que está incluído e como se encaixa na sua operação.</p>
       <div class="mod-hero__ctas">
         <a href="{SIGNUP}" class="btn btn-white">{ARROW} Testar 7 dias grátis</a>
-        <a href="/#planos" class="btn btn-outline-white">Ver planos e preços</a>
+        <a href="/precos.html" class="btn btn-outline-white">Ver planos e preços</a>
       </div>
     </div>
   </div>
@@ -863,7 +871,7 @@ def segment_page(slug):
       <div class="combos combos--{len(sg["combos"])}">
         {combos}
       </div>
-      <p class="combos__note">7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · <a href="/#planos">Montar o meu plano</a></p>
+      <p class="combos__note">7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · <a href="/precos.html#montar-plano">Montar o meu plano</a></p>
     </div>''')
 
     rel = "\n        ".join(card(s, "h3") for s in sg["modules"])
@@ -971,7 +979,7 @@ def network_prices():
     for n in NETWORK["price_rows"]:
         rows.append(
             f'''          <tr>
-            <td><a href="/?filiais={n}#montar-plano" data-track="rede-precos">{n} filiais</a></td>
+            <td><a href="/precos.html?filiais={n}#montar-plano" data-track="rede-precos">{n} filiais</a></td>
             <td>{brl(network_price(n, []))}</td>
             <td>{brl(network_price(n, ["pdv"]))}</td>
             <td class="comparison__td--veddi">{brl(network_price(n, ["pdv", "fiscal"]))}</td>
@@ -1082,7 +1090,7 @@ def rede_page():
         f'''<div class="container" id="quanto-custa">
       {head("Quanto custa", "Preço público por filial, sem comissão", f"{brl(PRICES['base'])}/mês com 1 filial e {brl(PRICES['branch'])}/mês a cada filial a mais. PDV ({brl(PRICES['pdv'])}) e Fiscal ({brl(PRICES['fiscal'])}) são por filial, e o Estoque Geral sai grátis com os dois.")}
       {network_prices()}
-      <p class="combos__note">Valores por mês · Maquininha, totem e garçom à parte · Taxa de ativação de R$99 cobrada uma vez · 7 dias grátis sem cartão · <a href="/?filiais=5#montar-plano" data-track="rede-precos">Montar o plano da minha rede</a></p>
+      <p class="combos__note">Valores por mês · Maquininha, totem e garçom à parte · Taxa de ativação de R$99 cobrada uma vez · 7 dias grátis sem cartão · <a href="/precos.html?filiais=5#montar-plano" data-track="rede-precos">Montar o plano da minha rede</a></p>
     </div>''',
         f'''<div class="container">
       {head("Comparativo", "Um sistema por loja ou uma rede no Veddi")}
@@ -1126,6 +1134,228 @@ def rede_page():
         + SKIP + header_html(rede=True)
         + '\n\n<main id="conteudo">\n'
         + hero + "\n\n" + body_sections + "\n\n" + cta
+        + "\n</main>\n\n"
+        + footer_html()
+        + TAIL.format(wa=whatsapp_svg())
+    )
+
+
+# ───────────────────────── preços ─────────────────────────
+PRICING_COMBOS = ["delivery", "balcao", "completo", "autoatendimento"]
+
+
+def plan_name(key):
+    return next(p["name"] for p in PLANS if p["key"] == key)
+
+
+def pricing_rows():
+    """Linhas da tabela de preços: (item, link, preço, cobrança, observação)."""
+    billing = lambda unit: unit.replace("mês", "mensal", 1)
+    rows = [("Plano Veddi", None, brl(PRICES["base"]), "mensal",
+             "1 filial, pedidos ilimitados, sem comissão por pedido."),
+            ("Filial adicional", seg_url(NETWORK_SLUG), brl(PRICES["branch"]), "mensal por filial",
+             "Sem limite de filiais. Cardápio da rede, painel unificado.")]
+    for p in PLANS[1:]:
+        req = f" Requer o {plan_name(p['requires'])} na filial." if p["requires"] else ""
+        rows.append((p["name"], url(p["module"]), brl(PRICES[p["key"]]), billing(p["unit"]), p["note"] + req))
+    rows += [("Taxa de ativação", None, brl(ACTIVATION_FEE), "uma vez",
+              "Cobrada junto com a primeira mensalidade. Não é por filial."),
+             ("Teste grátis", None, "R$0", f"{TRIAL_DAYS} dias", "Sem cartão de crédito, com 1 filial e pedidos ilimitados."),
+             ("Comissão por pedido", None, "R$0", "nunca", "O Veddi não cobra porcentagem dos seus pedidos.")]
+    return rows
+
+
+def pricing_table():
+    body = "\n".join(
+        f'''          <tr>
+            <td>{f'<a href="{link}">{e(item)}</a>' if link else e(item)}</td>
+            <td class="comparison__td--veddi">{price}</td>
+            <td>{e(bill)}</td>
+            <td class="price-table__note">{e(note)}</td>
+          </tr>'''
+        for item, link, price, bill, note in pricing_rows()
+    )
+    return f'''<div class="comparison__table-wrap price-table">
+        <table class="comparison__table">
+          <caption class="sr-only">Tabela de preços do Veddi, em reais</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col" class="comparison__th--veddi">Preço</th>
+              <th scope="col">Cobrança</th>
+              <th scope="col">O que é</th>
+            </tr>
+          </thead>
+          <tbody>
+{body}
+          </tbody>
+        </table>
+      </div>'''
+
+
+def pricing_faq():
+    P, b = PRICES, brl
+    addons = ", ".join(p["name"] for p in PLANS[1:-1]) + " e " + PLANS[-1]["name"]
+    pdv_fiscal = P["base"] + P["pdv"] + P["fiscal"]
+    return [
+        ("Quanto custa o Veddi?",
+         f"O Plano Veddi custa {b(P['base'])} por mês com 1 filial e pedidos ilimitados, sem comissão por pedido. "
+         f"Cada filial a mais custa {b(P['branch'])} por mês, sem limite de filiais. {addons} são add-ons opcionais. "
+         f"O teste grátis dura {TRIAL_DAYS} dias e não pede cartão de crédito."),
+        ("O Veddi cobra comissão ou taxa por pedido?",
+         "Não. O preço é fixo por mês, independente de quantos pedidos você recebe. As taxas do meio de pagamento "
+         "(PIX e cartão) são do parceiro de pagamento e ficam à parte, como em qualquer canal de venda."),
+        (f"O que é a taxa de ativação de {b(ACTIVATION_FEE)}?",
+         "É uma taxa única cobrada junto com a primeira mensalidade, ao assinar depois do teste grátis. Ela cobre a "
+         "ativação da conta e a integração de pagamentos. Não se repete e não é cobrada por filial."),
+        ("Como funciona o teste grátis?",
+         f"São {TRIAL_DAYS} dias desde o cadastro, sem cartão de crédito, com 1 filial e pedidos ilimitados. Os módulos "
+         "pagos são liberados depois da assinatura. Se você não assinar até o fim do teste, a loja é suspensa e os dados ficam salvos."),
+        ("Os add-ons são cobrados por filial?",
+         f"Sim. PDV, Módulo Garçom, Módulo Fiscal, Estoque Geral, Módulo Financeiro e Totem são contratados por filial: "
+         f"com 3 filiais usando o PDV, são 3 × {b(P['pdv'])}. A maquininha integrada é cobrada por aparelho, "
+         f"{b(P['maquininha'])} por mês cada. Garçom e maquininha exigem o PDV na filial."),
+        ("Quanto fica um restaurante com PDV e nota fiscal?",
+         f"Com 1 filial: Plano Veddi ({b(P['base'])}) + PDV ({b(P['pdv'])}) + Módulo Fiscal ({b(P['fiscal'])}) = "
+         f"{b(pdv_fiscal)} por mês. Nessa filial o Estoque Geral ({b(P['estoque'])}) sai grátis."),
+        ("Quanto custa o Veddi para uma rede com 5 filiais?",
+         f"O plano com 5 filiais custa {b(network_price(5, []))} por mês ({b(P['base'])} + 4 × {b(P['branch'])}). "
+         f"Com o PDV em todas, {b(network_price(5, ['pdv']))}; com PDV e Módulo Fiscal em todas, "
+         f"{b(network_price(5, ['pdv', 'fiscal']))}, já com o Estoque Geral grátis."),
+        ("Tem fidelidade ou multa para cancelar?",
+         "Não. Não existe fidelidade ou contrato de longo prazo. Você cancela quando quiser, direto pelo painel, e a loja "
+         "continua no ar até o fim do período já pago."),
+        ("Quais custos ficam fora da mensalidade?",
+         f"Do Veddi, só a taxa de ativação de {b(ACTIVATION_FEE)}, cobrada uma vez, e os add-ons que você contratar. "
+         "Fora do Veddi ficam as taxas do meio de pagamento em PIX e cartão, as taxas da maquininha, cobradas pela "
+         "sua credenciadora, e o certificado digital usado para emitir NFC-e, que é contratado com a sua contabilidade "
+         "e não passa pelo Veddi."),
+    ]
+
+
+PRICING_INCLUDED = [
+    "Pedidos ilimitados, sem comissão",
+    "Cardápio digital e link de pedidos com a sua marca",
+    "PIX e cartão online, com confirmação automática",
+    "Delivery com frete automático, retirada e consumo no local",
+    "Cupons, estoque por produto e relatórios",
+    "Pedidos do iFood, da 99Food e da Keeta no mesmo painel",
+    "Suporte por WhatsApp",
+]
+PRICING_EXTRA = [
+    f"Taxa de ativação de {brl(ACTIVATION_FEE)}, uma vez só",
+    "Os add-ons que você escolher, por filial",
+    "Taxas do meio de pagamento (PIX e cartão)",
+    "Taxas da maquininha, cobradas pela sua credenciadora",
+    "Certificado digital para NFC-e, contratado com a sua contabilidade",
+]
+
+
+def pricing_section_from_index():
+    """Plano, simulador "Monte o seu plano" e cards de add-on: a mesma seção da home."""
+    section = index_section("planos")
+    # o link da home para esta página não faz sentido aqui
+    return re.sub(r'\s*·\s*<a href="/precos\.html"[^>]*>.*?</a>', "", section, flags=re.S)
+
+
+def pricing_page():
+    path = PRICING_PATH
+    P = PRICES
+    title = "Preços do Veddi: planos, add-ons e filiais | Veddi"
+    description = (f"O Veddi custa {brl(P['base'])}/mês com 1 filial e pedidos ilimitados, sem comissão. Filial extra "
+                   f"{brl(P['branch'])}. PDV {brl(P['pdv'])}, Fiscal {brl(P['fiscal'])}, Totem {brl(P['totem'])}. "
+                   f"Teste {TRIAL_DAYS} dias grátis.")
+    crumbs = [("Início", "/"), ("Preços", path)]
+    faq = pricing_faq()
+    software = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": BASE + "/#software",
+        "name": "Veddi",
+        "url": BASE + "/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": build_ai.offers_list(),
+    }
+    ld = (page_ld(title, description, path, crumbs) + "\n" + faq_ld(faq, BASE + path) + "\n"
+          + '  <script type="application/ld+json">\n  '
+          + json.dumps(software, ensure_ascii=False, indent=2).replace("\n", "\n  ") + "\n  </script>")
+    y, m, d = PRICES_UPDATED.split("-")
+    updated = f"{d}/{m}/{y}"
+
+    hero = f'''<section class="mod-hero mod-hero--hub">
+  <div class="container">
+    {breadcrumb_html(crumbs)}
+    <div class="mod-hero__text mod-hero__text--center">
+      <div class="mod-hero__tags"><span class="mod-tag">Preço público</span> <span class="mod-tag mod-tag--addon">0% de comissão</span></div>
+      <h1 class="mod-hero__title">Preços do Veddi</h1>
+      <p class="mod-hero__lead">{brl(P["base"])} por mês com 1 filial e pedidos ilimitados, sem comissão por pedido. Cada filial a mais custa {brl(P["branch"])} por mês, e os módulos extras são opcionais, contratados por filial.</p>
+      <div class="mod-hero__ctas">
+        <a href="{SIGNUP}" class="btn btn-white" data-track="precos-hero">{ARROW} Testar {TRIAL_DAYS} dias grátis</a>
+        <a href="#montar-plano" class="btn btn-outline-white">Montar o meu plano</a>
+      </div>
+      <p class="mod-hero__micro">Sem cartão de crédito · Sem fidelidade · Cancele quando quiser</p>
+    </div>
+  </div>
+</section>'''
+
+    col = lambda items: "\n".join(f'            <li>{CHECK}<span>{e(x)}</span></li>' for x in items)
+    combos = "\n        ".join(combo_html(k) for k in PRICING_COMBOS)
+    table = f'''<div class="container" id="tabela">
+      {head("Tabela de preços", "Todos os preços em uma tabela", "Valores em reais. Os add-ons são opcionais e você liga ou desliga quando quiser.")}
+      {pricing_table()}
+      <p class="combos__note">Preços conferidos em {updated} · Taxas do meio de pagamento (PIX e cartão) à parte · <a href="/termos-de-uso.html">Termos de uso</a></p>
+    </div>'''
+    sections = [
+        f'''<div class="container">
+      {head("O que está no preço", "O que vem no plano e o que fica fora da mensalidade")}
+      <div class="rede-matrix">
+        <div class="rede-matrix__col rede-matrix__col--rede fade-in">
+          <p class="rede-matrix__title">Incluído no Plano Veddi ({brl(P["base"])})</p>
+          <ul>
+{col(PRICING_INCLUDED)}
+          </ul>
+        </div>
+        <div class="rede-matrix__col fade-in">
+          <p class="rede-matrix__title">Fora da mensalidade</p>
+          <ul>
+{col(PRICING_EXTRA)}
+          </ul>
+        </div>
+      </div>
+    </div>''',
+        f'''<div class="container" id="exemplos">
+      {head("Exemplos", "Quanto fica para cada tipo de operação", f"Exemplos com 1 filial. Cada filial a mais custa {brl(P['branch'])}/mês, e os add-ons são cobrados por filial.")}
+      <div class="combos">
+        {combos}
+      </div>
+    </div>''',
+        f'''<div class="container" id="filiais">
+      {head("Redes", "Quanto custa com mais de uma filial", f"{brl(P['base'])}/mês com 1 filial e {brl(P['branch'])}/mês a cada filial a mais. PDV e Fiscal são por filial, e o Estoque Geral sai grátis com os dois.")}
+      {network_prices()}
+      <p class="combos__note">Valores por mês · <a href="{seg_url(NETWORK_SLUG)}">Como o Veddi funciona para redes</a></p>
+    </div>''',
+    ]
+    body_sections = "\n\n".join(
+        f'<section class="mod-section{" mod-section--alt" if i % 2 else ""}">\n    {x}\n</section>'
+        for i, x in enumerate(sections)
+    )
+    faq_section = f'''<section class="mod-section">
+  <div class="container" id="duvidas">
+      {head("Dúvidas", "Perguntas sobre preço e cobrança")}
+      <div class="seg-faqs">
+{faq_html(faq)}
+      </div>
+  </div>
+</section>'''
+    return (
+        head_html(title, description, path, ld)
+        + "\n<body>\n\n"
+        + SKIP + header_html(pricing=True)
+        + '\n\n<main id="conteudo">\n'
+        + hero + "\n\n" + f'<section class="mod-section">\n    {table}\n</section>' + "\n\n"
+        + pricing_section_from_index() + "\n\n" + body_sections + "\n\n"
+        + index_section("simulador") + "\n\n" + faq_section + "\n\n" + cta_banner(False, {})
         + "\n</main>\n\n"
         + footer_html()
         + TAIL.format(wa=whatsapp_svg())
@@ -1184,7 +1414,9 @@ def main():
         sys.exit("Marcadores NETWORK:START/END não encontrados em index.html")
     new = sync_faq_ld(new)
     index_path.write_text(new, encoding="utf-8")
-    print(f"ok: {len(MODULES)} módulos + {len(SEGMENTS)} segmentos + hub + landing")
+    # depois da home: copia dela a seção de planos, o simulador e o rodapé
+    (ROOT / "precos.html").write_text(pricing_page(), encoding="utf-8")
+    print(f"ok: {len(MODULES)} módulos + {len(SEGMENTS)} segmentos + hub + preços + landing")
     # sitemap, Markdown, llms.txt e demais arquivos para agentes
     import build_ai
     build_ai.main()

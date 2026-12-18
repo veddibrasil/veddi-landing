@@ -267,7 +267,7 @@ por mês, com 1 filial
 
 1 filial: **R$99** · 2 filiais: **R$178** · 3 filiais: **R$257** · 5 filiais: **R$415** por mês, sem contar os add-ons.
 
-Tem várias filiais? [Veja o custo da rede](https://veddi.com.br/segmentos/rede-de-restaurantes.html#quanto-custa)
+Tem várias filiais? [Veja o custo da rede](https://veddi.com.br/segmentos/rede-de-restaurantes.html#quanto-custa) · [Tabela completa de preços](https://veddi.com.br/precos.html)
 
 Simule
 

@@ -4,7 +4,7 @@ Gestão e financeiro
 
 Um painel em tempo real com pedidos do dia, faturamento e estoque, e relatórios de vendas por período para decidir com dados.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

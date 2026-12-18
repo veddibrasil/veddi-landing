@@ -4,7 +4,7 @@ Vendas online
 
 Configure as modalidades que seu negócio oferece. No delivery, o frete é calculado automaticamente por bairro ou distância no momento do pedido.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

@@ -6,7 +6,7 @@
 
 Escolha um módulo para ver como ele funciona na prática, o que está incluído e como se encaixa na sua operação.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 ## Vendas online
 

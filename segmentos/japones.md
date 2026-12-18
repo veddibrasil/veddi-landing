@@ -71,7 +71,7 @@ R$297/mês
 - PDV com mesas, comandas e caixa **R$99**
 - Módulo Garçom **R$99**
 
-7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/#planos)
+7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Módulos
 

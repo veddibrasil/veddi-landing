@@ -4,7 +4,7 @@ Vendas online
 
 Cada empresa recebe um link próprio. Seus clientes montam o pedido, escolhem a modalidade e pagam, tudo sem baixar nenhum aplicativo.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

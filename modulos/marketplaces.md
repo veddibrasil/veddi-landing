@@ -4,7 +4,7 @@ Operação e atendimento
 
 Receba os pedidos do iFood, da 99Food e da Keeta no mesmo painel do seu link e do PDV, sem ficar trocando de tablet.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

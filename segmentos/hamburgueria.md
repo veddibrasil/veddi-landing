@@ -72,7 +72,7 @@ R$457/mês
 - Totem de autoatendimento **R$199**
 - Maquininha integrada (1 aparelho) **R$60**
 
-7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/#planos)
+7 dias grátis sem cartão · Taxa de ativação de R$99 cobrada uma vez, na primeira assinatura · Taxas do meio de pagamento à parte · [Montar o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Módulos
 

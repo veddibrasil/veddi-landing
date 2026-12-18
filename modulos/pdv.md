@@ -4,7 +4,7 @@ Operação e atendimento Add-on · R$99/mês por filial
 
 Atenda no salão e no balcão com mesas e comandas, controle o caixa e divida a conta, tudo no mesmo sistema que recebe os pedidos online.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

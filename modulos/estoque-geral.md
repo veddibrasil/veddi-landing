@@ -4,7 +4,7 @@ Gestão e financeiro Add-on · R$49/mês por filial · Grátis com PDV + Fiscal
 
 Controle insumos e embalagens com fichas técnicas, importação de XML NF-e, contagem pelo celular, lista de compras e CMV real × teórico.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

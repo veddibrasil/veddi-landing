@@ -4,7 +4,7 @@ Operação e atendimento
 
 Crie usuários para cada função da operação ou monte papéis personalizados, com as permissões que fizerem sentido para o seu negócio.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

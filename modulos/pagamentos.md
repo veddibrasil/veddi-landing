@@ -4,7 +4,7 @@ Vendas online
 
 O cliente paga via PIX ou cartão de crédito e o pedido é confirmado automaticamente, sem você conferir comprovante.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

@@ -4,7 +4,7 @@ Operação e atendimento Add-on · R$99/mês por filial
 
 O garçom abre a comanda e lança os itens pelo celular, na mesa. O pedido segue direto para a fila da cozinha e do bar, e o caixa fecha a conta.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

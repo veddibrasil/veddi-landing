@@ -4,7 +4,7 @@ Vendas online
 
 Aceite pedidos agendados, mesmo com a loja fechada. Cadastre pausas e feriados por filial e pause um produto na hora, quando ele acabar.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

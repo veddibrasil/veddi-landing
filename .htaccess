@@ -32,6 +32,9 @@ AddDefaultCharset UTF-8
   RewriteRule ^(?:terms/|terms-of-service/?|tos/?)$ /termos-de-uso.html [R=301,L]
   RewriteRule ^(?:privacy/|privacy-policy/?)$ /politica-privacidade.html [R=301,L]
 
+  # Página de preços: endereços que pessoas e agentes costumam tentar.
+  RewriteRule ^(?:pricing|precos|planos|prices)/?$ /precos.html [R=301,L]
+
   # Servidor MCP (Streamable HTTP) em /mcp, sem redirecionar para /mcp/ (POST não segue 301).
   RewriteRule ^mcp/?$ mcp/index.php [L]
 

@@ -396,7 +396,7 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
   form.addEventListener('input', update);
   form.addEventListener('change', update);
 
-  // /?filiais=N#montar-plano (links da página de redes) já abre com N filiais.
+  // /precos.html?filiais=N#montar-plano (links da página de redes) já abre com N filiais.
   const fromUrl = Number(new URLSearchParams(window.location.search).get('filiais'));
   if (Number.isInteger(fromUrl) && fromUrl > 1) branchesInput.value = fromUrl;
   update();

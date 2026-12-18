@@ -4,7 +4,7 @@ Operação e atendimento Add-on · R$199/mês por filial
 
 O cliente pede e paga sozinho no totem e retira o pedido por senha, com o mesmo cardápio e o mesmo painel da sua loja.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/precos.html)
 
 Na prática
 

@@ -127,12 +127,12 @@ Preço mensal do Veddi por número de filiais
 
 | Filiais | Plano Veddi | + PDV | + PDV e Fiscal |
 |---|---|---|---|
-| [2 filiais](https://veddi.com.br/?filiais=2#montar-plano) | R$178 | R$376 | R$674 |
-| [3 filiais](https://veddi.com.br/?filiais=3#montar-plano) | R$257 | R$554 | R$1.001 |
-| [5 filiais](https://veddi.com.br/?filiais=5#montar-plano) | R$415 | R$910 | R$1.655 |
-| [10 filiais](https://veddi.com.br/?filiais=10#montar-plano) | R$810 | R$1.800 | R$3.290 |
+| [2 filiais](https://veddi.com.br/precos.html?filiais=2#montar-plano) | R$178 | R$376 | R$674 |
+| [3 filiais](https://veddi.com.br/precos.html?filiais=3#montar-plano) | R$257 | R$554 | R$1.001 |
+| [5 filiais](https://veddi.com.br/precos.html?filiais=5#montar-plano) | R$415 | R$910 | R$1.655 |
+| [10 filiais](https://veddi.com.br/precos.html?filiais=10#montar-plano) | R$810 | R$1.800 | R$3.290 |
 
-Valores por mês · Maquininha, totem e garçom à parte · Taxa de ativação de R$99 cobrada uma vez · 7 dias grátis sem cartão · [Montar o plano da minha rede](https://veddi.com.br/?filiais=5#montar-plano)
+Valores por mês · Maquininha, totem e garçom à parte · Taxa de ativação de R$99 cobrada uma vez · 7 dias grátis sem cartão · [Montar o plano da minha rede](https://veddi.com.br/precos.html?filiais=5#montar-plano)
 
 Comparativo
 

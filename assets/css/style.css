@@ -2077,3 +2077,17 @@ a.audience__card { color: inherit; }
   .company-card { grid-template-columns: 1fr; padding: 24px; }
   .company-card__data div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ── PREÇOS: /precos.html ── */
+.price-table { max-width: 980px; margin-inline: auto; }
+.price-table .comparison__table tbody td { padding: 14px 18px; }
+.price-table td:first-child a { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
+.price-table td.comparison__td--veddi { white-space: nowrap; }
+.price-table .price-table__note { text-align: left; font-size: .85rem; line-height: 1.45; }
+.price-table thead th:last-child { text-align: left; }
+@media (max-width: 640px) {
+  .price-table .comparison__table { font-size: .8rem; }
+  .price-table .comparison__table thead th { padding: 12px 8px; font-size: .66rem; letter-spacing: .04em; }
+  .price-table .comparison__table tbody td { padding: 12px 8px; }
+  .price-table .price-table__note { min-width: 180px; }
+}
