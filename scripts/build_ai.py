@@ -42,6 +42,14 @@ INSTITUTIONAL = [
     ("sobre.html", "Quem somos"),
     ("contato.html", "Contato"),
 ]
+# Âncoras em inglês nos links do rodapé (#about, #contact...): agentes procuram essas palavras;
+# o fragmento não muda a URL canônica. Os ids ficam no <h1> de cada página.
+FRAGMENT = {
+    "sobre.html": "#about",
+    "contato.html": "#contact",
+    "termos-de-uso.html": "#terms",
+    "politica-privacidade.html": "#privacy",
+}
 LEGAL = [
     ("termos-de-uso.html", "Termos de Uso"),
     ("politica-privacidade.html", "Política de Privacidade"),
@@ -326,7 +334,7 @@ def page_markdown(path, url_path):
     first = blocks.pop(h1) if h1 is not None else f"# {title}"
     body = "\n\n".join(blocks)
     quote = "" if desc in body else f"> {desc}\n\n"
-    links = lambda items: " · ".join(f"[{label}]({BASE}/{f})" for f, label in items)
+    links = lambda items: " · ".join(f"[{label}]({BASE}/{f}{FRAGMENT.get(f, '')})" for f, label in items)
     return (f"{first}\n\n{quote}{body}\n\n---\n\n"
             f"Empresa: {links(INSTITUTIONAL)}\n\n"
             f"Legal: {links(LEGAL)}\n\n"

@@ -14,6 +14,12 @@ AddDefaultCharset UTF-8
   RewriteRule ^(scripts|reels|\.claude)(/|$) - [F,L]
   RewriteRule ^(README\.md|nginx\.conf|Arquivo\.zip|.*\.py)$ - [F,L]
 
+  # Endereços em inglês que agentes testam: redirecionam para as páginas em português.
+  RewriteRule ^(?:about|about-us)/?$ /sobre.html [R=301,L]
+  RewriteRule ^(?:contact|contact-us)/?$ /contato.html [R=301,L]
+  RewriteRule ^(?:terms|terms-of-service|tos)/?$ /termos-de-uso.html [R=301,L]
+  RewriteRule ^(?:privacy|privacy-policy)/?$ /politica-privacidade.html [R=301,L]
+
   # Servidor MCP (Streamable HTTP) em /mcp, sem redirecionar para /mcp/ (POST não segue 301).
   RewriteRule ^mcp/?$ mcp/index.php [L]
 

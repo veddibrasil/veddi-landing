@@ -183,11 +183,13 @@ def check_ai_readiness(errors, warnings, pages, locations):
             warnings.append(f"termos-de-uso.html não cita o add-on {p['name']} (R${PRICES[p['key']]})")
 
     # Página inicial com links para quem somos, contato e páginas legais
-    for required in ("sobre.html", "contato.html", "termos-de-uso.html", "politica-privacidade.html"):
-        if f'href="/{required}"' not in home:
-            errors.append(f"index.html: sem link para /{required}")
-        if f"(https://veddi.com.br/{required})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
-            errors.append(f"index.md: sem link para /{required} (agentes leem a versão Markdown)")
+    for required, frag in build_ai.FRAGMENT.items():
+        if f'href="/{required}{frag}"' not in home:
+            errors.append(f"index.html: sem link para /{required}{frag}")
+        if f"(https://veddi.com.br/{required}{frag})" not in (ROOT / "index.md").read_text(encoding="utf-8"):
+            errors.append(f"index.md: sem link para /{required}{frag} (agentes leem a versão Markdown)")
+        if f'id="{frag[1:]}"' not in (ROOT / required).read_text(encoding="utf-8"):
+            errors.append(f"{required}: sem o id {frag[1:]} (destino do link do rodapé)")
 
     # WebMCP: detecta registerTool em window.toolManager, document.modelContext e navigator.modelContext
     for needle in ("window.toolManager", "document.modelContext", "navigator.modelContext"):

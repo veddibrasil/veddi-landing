@@ -50,8 +50,8 @@ Em caso de dúvidas sobre a ativação ou acesso ao serviço, entre em contato:
 
 ---
 
-Empresa: [Quem somos](https://veddi.com.br/sobre.html) · [Contato](https://veddi.com.br/contato.html)
+Empresa: [Quem somos](https://veddi.com.br/sobre.html#about) · [Contato](https://veddi.com.br/contato.html#contact)
 
-Legal: [Termos de Uso](https://veddi.com.br/termos-de-uso.html) · [Política de Privacidade](https://veddi.com.br/politica-privacidade.html) · [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html) · [Política de Entrega](https://veddi.com.br/politica-entrega.html)
+Legal: [Termos de Uso](https://veddi.com.br/termos-de-uso.html#terms) · [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#privacy) · [Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html) · [Política de Entrega](https://veddi.com.br/politica-entrega.html)
 
 Fonte: https://veddi.com.br/politica-entrega.html · VEDDI TECH LTDA, CNPJ 66.539.173/0001-90
