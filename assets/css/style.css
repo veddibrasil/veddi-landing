@@ -1775,7 +1775,9 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.25; }
 /* ── ==============================
         HERO EM DUAS COLUNAS (texto + produto)
    ============================== */
-.hero { padding: 88px 0 96px; text-align: left; }
+.hero { padding: 72px 0 80px; text-align: left; }
+.hero__copy .hero__title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; margin-bottom: 18px; }
+.hero__copy .hero__subtitle { margin-bottom: 32px; }
 .hero__inner--split {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -2104,3 +2106,7 @@ a.audience__card { color: inherit; }
   .price-table .comparison__table tbody td { padding: 12px 8px; }
   .price-table .price-table__note { min-width: 180px; }
 }
+
+/* ── Quebra de linha equilibrada: sem órfã ("tela.", "mesmo.") em títulos e textos de seção ── */
+h1, h2, h3, .section-title, .section-sub, .hero__subtitle { text-wrap: balance; }
+p, li { text-wrap: pretty; }
