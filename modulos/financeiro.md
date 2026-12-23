@@ -45,6 +45,13 @@ Recursos
 
 Os impostos calculados pelo módulo são uma estimativa para planejamento e provisão. Quem apura e declara é o seu contador. O Veddi não presta consultoria contábil ou tributária.
 
+### Quanto custa e como testar
+
+- **Preço:** R$49 por mês por filial, somado à mesma fatura do plano.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Veja também
 
 ## Funciona junto com

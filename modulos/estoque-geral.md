@@ -54,6 +54,14 @@ Recursos
 
 Filiais com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.
 
+### Quanto custa e como testar
+
+- **Preço:** R$49 por mês por filial, somado à mesma fatura do plano.
+- **Grátis** na filial que tem PDV e Módulo Fiscal ao mesmo tempo.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa

@@ -1541,6 +1541,13 @@ Recursos
 - Filas de cozinha, bar e entrega
 - No combo com o Módulo Fiscal, libera o Estoque Geral gratuitamente
 
+### Quanto custa e como testar
+
+- **Preço:** R$99 por mês por filial, somado à mesma fatura do plano.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa
@@ -1659,6 +1666,14 @@ Recursos
 
 O Garçom depende do PDV na mesma filial: cancelar o PDV cancela também o Garçom. Os dois são cobrados na mesma fatura do plano.
 
+### Quanto custa e como testar
+
+- **Preço:** R$99 por mês por filial, somado à mesma fatura do plano.
+- **Depende de:** PDV ativo na mesma filial.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa
@@ -1754,6 +1769,13 @@ Recursos
 ### O que você precisa
 
 O módulo PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte e o dinheiro cai direto na sua conta da credenciadora.
+
+### Quanto custa e como testar
+
+- **Preço:** R$60 por mês por maquininha, somado à mesma fatura do plano.
+- **Depende de:** PDV ativo na mesma filial.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Para o seu negócio
 
@@ -1875,6 +1897,14 @@ Recursos
 ### O que você precisa
 
 Um aparelho com tela de toque (tablet, totem Android ou computador). Cartão no totem usa a maquininha integrada, de R$60/mês, que exige o módulo PDV na filial.
+
+### Quanto custa e como testar
+
+- **Preço:** R$199 por mês por filial, somado à mesma fatura do plano.
+- **Limite:** até 3 totens por filial pelo mesmo preço.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Para o seu negócio
 
@@ -2439,6 +2469,13 @@ Recursos
 
 Os impostos calculados pelo módulo são uma estimativa para planejamento e provisão. Quem apura e declara é o seu contador. O Veddi não presta consultoria contábil ou tributária.
 
+### Quanto custa e como testar
+
+- **Preço:** R$49 por mês por filial, somado à mesma fatura do plano.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Veja também
 
 ## Funciona junto com
@@ -2531,6 +2568,14 @@ Recursos
 ### Grátis no combo PDV + Fiscal
 
 Filiais com os módulos PDV e Nota Fiscal ativos têm acesso gratuito ao Estoque Geral — basta ativar em Assinatura ou Ajustes de Estoque.
+
+### Quanto custa e como testar
+
+- **Preço:** R$49 por mês por filial, somado à mesma fatura do plano.
+- **Grátis** na filial que tem PDV e Módulo Fiscal ao mesmo tempo.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Para o seu negócio
 
@@ -2816,6 +2861,13 @@ Recursos
 ### Responsabilidade fiscal
 
 A empresa é responsável pela correção dos seus dados fiscais: regime tributário, inscrição estadual, certificado digital, credenciamento na Secretaria da Fazenda, tributação e cadastro fiscal dos produtos. Notas rejeitadas ou pendentes devem ser corrigidas pela empresa, e a emissão automática pode ser pausada após rejeições seguidas. O Veddi não presta consultoria contábil ou tributária.
+
+### Quanto custa e como testar
+
+- **Preço:** R$149 por mês por filial, somado à mesma fatura do plano.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
 
 Para o seu negócio
 

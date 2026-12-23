@@ -68,6 +68,14 @@ Recursos
 
 Um aparelho com tela de toque (tablet, totem Android ou computador). Cartão no totem usa a maquininha integrada, de R$60/mês, que exige o módulo PDV na filial.
 
+### Quanto custa e como testar
+
+- **Preço:** R$199 por mês por filial, somado à mesma fatura do plano.
+- **Limite:** até 3 totens por filial pelo mesmo preço.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa

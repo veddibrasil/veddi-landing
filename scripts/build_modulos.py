@@ -260,7 +260,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=8" />
 </head>'''
 
 
@@ -436,6 +436,35 @@ def shots_section(m):
     </div>'''
 
 
+def module_cost_note(slug):
+    """Quadro "Quanto custa e como testar" dos módulos que têm preço (PLANS). Valores de PRICES."""
+    plan = next((p for p in PLANS if p["module"] == slug), None)
+    if not plan:
+        return ""
+    price = brl(PRICES[plan["key"]])
+    unit = "por maquininha" if plan["key"] == "maquininha" else "por filial"
+    items = [f"<strong>Preço:</strong> {price} por mês {unit}, somado à mesma fatura do plano."]
+    if plan["requires"]:
+        items.append(f"<strong>Depende de:</strong> {e(plan_name(plan['requires']))} ativo na mesma filial.")
+    if plan["key"] == "estoque":
+        items.append("<strong>Grátis</strong> na filial que tem PDV e Módulo Fiscal ao mesmo tempo.")
+    if plan["key"] == "totem":
+        items.append("<strong>Limite:</strong> até 3 totens por filial pelo mesmo preço.")
+    if plan["key"] != "maquininha":
+        items.append(
+            f"<strong>Teste grátis:</strong> {MODULE_TRIAL_DAYS} dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. "
+            "Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.")
+    lis = "\n".join(f"          <li>{i}</li>" for i in items)
+    return f"""
+      <aside class="mod-note fade-in">
+        <h3 class="mod-note__title">Quanto custa e como testar</h3>
+        <ul class="mod-note__list">
+{lis}
+        </ul>
+        <p><a href="/precos.html#montar-plano">Simular o meu plano {ARROW}</a></p>
+      </aside>"""
+
+
 def module_page(slug):
     m = MODULES[slug]
     g = GROUP_OF[slug]
@@ -509,6 +538,7 @@ def module_page(slug):
         <h3 class="mod-note__title">{e(m["note"]["title"])}</h3>
         <p>{e(m["note"]["text"])}</p>
       </aside>'''
+    note += module_cost_note(slug)
     sections.append(f'''<div class="container">
       <div class="mod-section__head">
         <span class="section-label">Recursos</span>

@@ -55,6 +55,14 @@ Recursos
 
 O Garçom depende do PDV na mesma filial: cancelar o PDV cancela também o Garçom. Os dois são cobrados na mesma fatura do plano.
 
+### Quanto custa e como testar
+
+- **Preço:** R$99 por mês por filial, somado à mesma fatura do plano.
+- **Depende de:** PDV ativo na mesma filial.
+- **Teste grátis:** 14 dias, iniciados em Assinatura, numa filial ativa, uma vez por empresa e por módulo. Avisamos 3 dias antes do fim e, se você não contratar, o teste expira sem cobrança.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa

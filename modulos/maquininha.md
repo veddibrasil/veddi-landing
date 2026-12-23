@@ -41,6 +41,13 @@ Recursos
 
 O módulo PDV na filial e uma maquininha Smart POS compatível com o aplicativo ConnectTEF. As taxas da sua credenciadora são à parte e o dinheiro cai direto na sua conta da credenciadora.
 
+### Quanto custa e como testar
+
+- **Preço:** R$60 por mês por maquininha, somado à mesma fatura do plano.
+- **Depende de:** PDV ativo na mesma filial.
+
+[Simular o meu plano](https://veddi.com.br/precos.html#montar-plano)
+
 Para o seu negócio
 
 ## Quem mais usa
