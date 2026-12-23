@@ -30,10 +30,11 @@ Tabela de preços do Veddi, em reais
 | [Módulo Totem](https://veddi.com.br/modulos/totem.html) | R$199 | mensal por filial | Totem de autoatendimento, até 3 aparelhos por filial, com painel de senhas. |
 | [Maquininha integrada](https://veddi.com.br/modulos/maquininha.html) | R$60 | mensal por maquininha | O valor sai do PDV ou do totem direto para a maquininha. Requer o PDV na filial. |
 | Taxa de ativação | R$99 | uma vez | Cobrada junto com a primeira mensalidade. Não é por filial. |
-| Teste grátis | R$0 | 7 dias | Sem cartão de crédito, com 1 filial e pedidos ilimitados. |
+| Teste grátis da conta | R$0 | 7 dias | Sem cartão de crédito, com 1 filial e pedidos ilimitados. |
+| Teste grátis de um módulo | R$0 | 14 dias, uma vez por módulo | Opcional, iniciado em Assinatura, numa filial ativa. Se você não contratar, expira sem cobrança. |
 | Comissão por pedido | R$0 | nunca | O Veddi não cobra porcentagem dos seus pedidos. |
 
-Preços conferidos em 18/12/2026 · Taxas do meio de pagamento (PIX e cartão) à parte · [Termos de uso](https://veddi.com.br/termos-de-uso.html)
+Preços conferidos em 23/12/2026 · Taxas do meio de pagamento (PIX e cartão) à parte · [Termos de uso](https://veddi.com.br/termos-de-uso.html)
 
 Planos e Preços
 
@@ -69,7 +70,7 @@ Simule
 
 ### Monte o seu plano
 
-Escolha quantas filiais e o que cada uma usa. O total aparece na hora.
+Escolha quantas filiais e o que cada uma usa. A mensalidade e a primeira fatura aparecem na hora.
 
 Add-ons
 
@@ -232,6 +233,10 @@ O que é a taxa de ativação de R$99?
 Como funciona o teste grátis?
 
 São 7 dias desde o cadastro, sem cartão de crédito, com 1 filial e pedidos ilimitados. Os módulos pagos são liberados depois da assinatura. Se você não assinar até o fim do teste, a loja é suspensa e os dados ficam salvos.
+
+Posso testar um módulo antes de contratar?
+
+Sim. Em Assinatura, você pode iniciar 14 dias grátis de um módulo elegível numa filial ativa, uma vez por empresa e por módulo. O Garçom exige o PDV na filial. Avisamos 3 dias antes do fim e, se você não contratar o módulo, o teste expira sem cobrança. Esse teste é separado dos 7 dias iniciais da conta.
 
 Os add-ons são cobrados por filial?
 

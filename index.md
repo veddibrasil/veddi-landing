@@ -1,14 +1,14 @@
-# Venda pelo seu link, sem comissão.
+# Receba pedidos pelo seu link e organize o salão, a cozinha e as entregas.
 
 > Sistema para restaurantes sem comissão: cardápio digital, pedidos pelo seu link, PIX automático, PDV com comandas, totem, NFC-e e estoque. Teste 7 dias grátis.
 
 Sistema para restaurantes, lanchonetes e delivery
 
-Cardápio digital, pedidos online com PIX confirmado sozinho, PDV com mesas e comandas, totem, nota fiscal e estoque. Salão, cozinha, caixa e delivery no mesmo sistema, por um preço fixo.
+A partir de R$99 por mês com uma filial. Sem comissão do Veddi por pedido. Ativação única de R$99 ao assinar. Pagamentos online têm tarifas próprias.
 
-[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Ver planos e preços](https://veddi.com.br/#planos)
+[Testar 7 dias grátis](https://app.veddi.com.br/cadastro) [Calcular meu custo](https://veddi.com.br/#montar-plano)
 
-- Sem cartão de crédito
+- 7 dias grátis, sem cartão de crédito
 - Cadastro em menos de 5 minutos
 - Cancele quando quiser
 - **0%** de comissão por pedido
@@ -273,7 +273,7 @@ Simule
 
 ### Monte o seu plano
 
-Escolha quantas filiais e o que cada uma usa. O total aparece na hora.
+Escolha quantas filiais e o que cada uma usa. A mensalidade e a primeira fatura aparecem na hora.
 
 Add-ons
 

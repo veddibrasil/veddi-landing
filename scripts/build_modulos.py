@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
 from segments_data import (ACTIVATION_FEE, COMBOS, LABELS, NETWORK, NETWORK_SLUG, PLANS, PRICES,  # noqa: E402
-                           PRICES_UPDATED, SEGMENTS, TRIAL_DAYS, combo_total)
+                           PRICES_UPDATED, SEGMENTS, TRIAL_DAYS, MODULE_TRIAL_DAYS, combo_total)
 import build_ai  # noqa: E402
 
 ICONS = json.loads((Path(__file__).resolve().parent / "icons.json").read_text(encoding="utf-8"))
@@ -260,7 +260,7 @@ def head_html(title, description, path, extra_ld=""):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=6" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=7" />
 </head>'''
 
 
@@ -371,7 +371,7 @@ TAIL = '''
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-<script src="/assets/js/main.js?v=7"></script>
+<script src="/assets/js/main.js?v=8"></script>
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/modulos.js" defer></script>
 </body>
@@ -1160,7 +1160,9 @@ def pricing_rows():
         rows.append((p["name"], url(p["module"]), brl(PRICES[p["key"]]), billing(p["unit"]), p["note"] + req))
     rows += [("Taxa de ativação", None, brl(ACTIVATION_FEE), "uma vez",
               "Cobrada junto com a primeira mensalidade. Não é por filial."),
-             ("Teste grátis", None, "R$0", f"{TRIAL_DAYS} dias", "Sem cartão de crédito, com 1 filial e pedidos ilimitados."),
+             ("Teste grátis da conta", None, "R$0", f"{TRIAL_DAYS} dias", "Sem cartão de crédito, com 1 filial e pedidos ilimitados."),
+             ("Teste grátis de um módulo", None, "R$0", f"{MODULE_TRIAL_DAYS} dias, uma vez por módulo",
+              "Opcional, iniciado em Assinatura, numa filial ativa. Se você não contratar, expira sem cobrança."),
              ("Comissão por pedido", None, "R$0", "nunca", "O Veddi não cobra porcentagem dos seus pedidos.")]
     return rows
 
@@ -1211,6 +1213,10 @@ def pricing_faq():
         ("Como funciona o teste grátis?",
          f"São {TRIAL_DAYS} dias desde o cadastro, sem cartão de crédito, com 1 filial e pedidos ilimitados. Os módulos "
          "pagos são liberados depois da assinatura. Se você não assinar até o fim do teste, a loja é suspensa e os dados ficam salvos."),
+        ("Posso testar um módulo antes de contratar?",
+         f"Sim. Em Assinatura, você pode iniciar {MODULE_TRIAL_DAYS} dias grátis de um módulo elegível numa filial ativa, "
+         "uma vez por empresa e por módulo. O Garçom exige o PDV na filial. Avisamos 3 dias antes do fim e, se você não "
+         "contratar o módulo, o teste expira sem cobrança. Esse teste é separado dos 7 dias iniciais da conta."),
         ("Os add-ons são cobrados por filial?",
          f"Sim. PDV, Módulo Garçom, Módulo Fiscal, Estoque Geral, Módulo Financeiro e Totem são contratados por filial: "
          f"com 3 filiais usando o PDV, são 3 × {b(P['pdv'])}. A maquininha integrada é cobrada por aparelho, "

@@ -322,15 +322,38 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
   const BASE = 99;
   const EXTRA_BRANCH = 79;
   const POS = 60;
+  const ACTIVATION = 99;
+  const MAX_PER_BRANCH_MODE = 10;
   const LABELS = {
     pdv: 'PDV', garcom: 'Garçom', fiscal: 'Módulo Fiscal', estoque: 'Estoque Geral', financeiro: 'Módulo Financeiro', totem: 'Totem',
   };
   const branchesInput = form.querySelector('#builder-branches');
   const posInput = form.querySelector('#builder-pos');
   const checks = [...form.querySelectorAll('input[name="addon"]')];
+  const modeWrap = document.getElementById('builder-mode-wrap');
+  const modeInput = document.getElementById('builder-per-branch');
+  const uniformEl = document.getElementById('builder-uniform');
+  const listEl = document.getElementById('builder-branches-list');
+  const hintEl = document.getElementById('builder-hint');
   const totalEl = document.getElementById('builder-total');
+  const firstEl = document.getElementById('builder-first');
   const linesEl = document.getElementById('builder-lines');
   const warnEl = document.getElementById('builder-warn');
+
+  // Catálogo lido do próprio formulário: o preço de cada módulo tem uma única fonte (data-price).
+  const catalog = checks.map((check) => ({
+    key: check.value,
+    price: Number(check.dataset.price),
+    requires: check.dataset.requires || null,
+    name: check.closest('label').querySelector('strong').textContent,
+  }));
+  const hintOf = (check) => check.closest('label').querySelector('small');
+  const originalHints = new Map(checks.map((check) => [check, hintOf(check).textContent]));
+  const checkOf = (key) => checks.find((check) => check.value === key);
+  const checkIcon = '<svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>';
+
+  let perBranch = []; // filial => Set de módulos (modo "cada filial")
+  let notice = '';
 
   const clamp = (input) => {
     const min = Number(input.min || 0);
@@ -351,36 +374,137 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
     return li;
   };
 
+  // O Garçom só existe com o PDV na mesma filial: sem PDV, sai da seleção.
+  const dropOrphans = (set) => {
+    catalog.forEach((mod) => {
+      if (mod.requires && set.has(mod.key) && !set.has(mod.requires)) {
+        set.delete(mod.key);
+        notice = `${LABELS[mod.key]} depende do ${LABELS[mod.requires]} na mesma filial, por isso saiu da seleção.`;
+      }
+    });
+  };
+
+  const uniformSet = () => new Set(checks.filter((check) => check.checked).map((check) => check.value));
+
+  const syncUniform = () => {
+    const wasOn = uniformSet();
+    dropOrphans(wasOn);
+    checks.forEach((check) => {
+      const mod = catalog.find((m) => m.key === check.value);
+      if (mod.requires) {
+        const blocked = !checkOf(mod.requires).checked;
+        if (blocked) check.checked = false;
+        check.disabled = blocked;
+        hintOf(check).textContent = blocked ? 'Marque o PDV para liberar o Garçom' : originalHints.get(check);
+      }
+    });
+  };
+
+  const buildBranches = (n) => {
+    while (perBranch.length < n) perBranch.push(new Set(uniformSet()));
+    perBranch.length = n;
+    listEl.replaceChildren(...perBranch.map((set, index) => {
+      const box = document.createElement('fieldset');
+      box.className = 'builder__branch';
+      const legend = document.createElement('legend');
+      legend.textContent = `Filial ${index + 1}`;
+      box.append(legend);
+      catalog.forEach((mod) => {
+        const label = document.createElement('label');
+        label.className = 'builder__opt builder__opt--compact';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.dataset.branch = String(index);
+        input.dataset.module = mod.key;
+        const mark = document.createElement('span');
+        mark.className = 'builder__check';
+        mark.innerHTML = checkIcon;
+        const text = document.createElement('span');
+        text.className = 'builder__opt-text';
+        const strong = document.createElement('strong');
+        strong.textContent = mod.name;
+        const small = document.createElement('small');
+        small.textContent = 'Marque o PDV desta filial para liberar';
+        small.hidden = true;
+        text.append(strong, small);
+        const price = document.createElement('span');
+        price.className = 'builder__opt-price';
+        price.textContent = formatBRL(mod.price);
+        label.append(input, mark, text, price);
+        box.append(label);
+      });
+      return box;
+    }));
+  };
+
+  // Atualiza marcas e bloqueios no lugar, sem recriar os campos (o foco do teclado fica onde está).
+  const syncBranches = () => {
+    listEl.querySelectorAll('input[data-branch]').forEach((input) => {
+      const set = perBranch[Number(input.dataset.branch)];
+      const mod = catalog.find((m) => m.key === input.dataset.module);
+      input.checked = set.has(mod.key);
+      input.disabled = !!mod.requires && !set.has(mod.requires);
+      input.closest('label').querySelector('small').hidden = !input.disabled;
+    });
+  };
+
   const update = () => {
+    notice = '';
     const branches = clamp(branchesInput);
     const pos = clamp(posInput);
-    const on = Object.fromEntries(checks.map((c) => [c.value, c.checked]));
-    const warnings = [];
 
-    // Garçom e maquininha dependem do PDV na filial.
-    if (on.garcom && !on.pdv) warnings.push('O Garçom requer o PDV.');
-    if (pos > 0 && !on.pdv) warnings.push('A maquininha integrada requer o PDV.');
+    const canChoose = branches >= 2 && branches <= MAX_PER_BRANCH_MODE;
+    modeWrap.hidden = !canChoose;
+    if (!canChoose && modeInput.checked) modeInput.checked = false;
+    const perBranchMode = modeInput.checked;
+
+    let sets;
+    if (perBranchMode) {
+      if (listEl.children.length !== branches) buildBranches(branches);
+      perBranch.forEach(dropOrphans);
+      syncBranches();
+      sets = perBranch;
+    } else {
+      syncUniform();
+      sets = Array.from({ length: branches }, uniformSet);
+    }
+    uniformEl.hidden = perBranchMode;
+    listEl.hidden = !perBranchMode;
+    hintEl.textContent = perBranchMode
+      ? 'Cada filial paga só os módulos que marcar. O plano e as filiais a mais seguem o valor padrão.'
+      : 'Add-ons marcados valem para todas as filiais.';
 
     const lines = [];
     let total = BASE + (branches - 1) * EXTRA_BRANCH;
     lines.push(line(`Plano Veddi (${branches} ${branches === 1 ? 'filial' : 'filiais'})`, total));
 
-    checks.forEach((check) => {
-      if (!check.checked) return;
-      const key = check.value;
-      const free = key === 'estoque' && on.pdv && on.fiscal;
-      const value = free ? 0 : Number(check.dataset.price) * branches;
-      total += value;
-      const suffix = branches > 1 ? ` × ${branches}` : '';
-      lines.push(line(LABELS[key] + suffix, value, free));
+    catalog.forEach((mod) => {
+      const on = sets.filter((set) => set.has(mod.key));
+      if (on.length === 0) return;
+      // Estoque Geral sai grátis na filial que tem PDV e Fiscal.
+      const free = mod.key === 'estoque' ? on.filter((set) => set.has('pdv') && set.has('fiscal')).length : 0;
+      const paid = on.length - free;
+      if (paid > 0) {
+        const value = paid * mod.price;
+        total += value;
+        lines.push(line(LABELS[mod.key] + (paid > 1 ? ` × ${paid}` : ''), value));
+      }
+      if (free > 0) lines.push(line(LABELS[mod.key] + (free > 1 ? ` × ${free}` : ''), 0, true));
     });
 
+    const warnings = notice ? [notice] : [];
+    const hasPdv = sets.some((set) => set.has('pdv'));
     if (pos > 0) {
-      total += pos * POS;
-      lines.push(line(`Maquininha${pos > 1 ? ` × ${pos}` : ''}`, pos * POS));
+      if (hasPdv) {
+        total += pos * POS;
+        lines.push(line(`Maquininha${pos > 1 ? ` × ${pos}` : ''}`, pos * POS));
+      } else {
+        warnings.push('A maquininha integrada requer o PDV em alguma filial e não entrou na conta.');
+      }
     }
 
     totalEl.textContent = Math.round(total).toLocaleString('pt-BR');
+    firstEl.textContent = Math.round(total + ACTIVATION).toLocaleString('pt-BR');
     linesEl.replaceChildren(...lines);
     warnEl.hidden = warnings.length === 0;
     warnEl.textContent = warnings.join(' ');
@@ -393,8 +517,25 @@ const formatBRL = (value) => 'R$ ' + Math.round(value).toLocaleString('pt-BR');
     input.value = Number(input.value || 0) + Number(button.dataset.step);
     update();
   });
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
+  // Campos numéricos atualizam ao digitar; as caixas de marcar passam só pelo 'change' abaixo.
+  form.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === 'number') update();
+  });
+  form.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement && target.dataset.branch !== undefined) {
+      const set = perBranch[Number(target.dataset.branch)];
+      if (set) {
+        if (target.checked) set.add(target.dataset.module);
+        else set.delete(target.dataset.module);
+      }
+    } else if (target === modeInput && modeInput.checked) {
+      // Começa cada filial com o que já estava marcado.
+      perBranch = [];
+      listEl.replaceChildren();
+    }
+    update();
+  });
 
   // /precos.html?filiais=N#montar-plano (links da página de redes) já abre com N filiais.
   const fromUrl = Number(new URLSearchParams(window.location.search).get('filiais'));
