@@ -4,7 +4,7 @@
   "title": "Veddi",
   "version": "1.0.0"
  },
- "instructions": "Dados públicos do Veddi, sistema para restaurantes, lanchonetes e delivery, em português. Use get_plans para preços, list_modules/get_module para funcionalidades e list_segments/get_segment para tipos de negócio. Teste grátis: https://app.veddi.com.br/cadastro. Contato: contato@veddi.com.br ou https://wa.me/5544991886565.",
+ "instructions": "Dados públicos do Veddi, sistema para restaurantes, lanchonetes e delivery, em português. Use get_plans para preços, list_modules/get_module para funcionalidades e list_segments/get_segment para tipos de negócio e list_screens/get_screen para as telas e funcionalidades do painel, com a disponibilidade de cada uma (parte está em liberação gradual). Teste grátis: https://app.veddi.com.br/cadastro. Contato: contato@veddi.com.br ou https://wa.me/5544991886565.",
  "tools": [
   {
    "name": "get_plans",
@@ -30,6 +30,16 @@
    "name": "get_segment",
    "title": "Detalhar um tipo de negócio",
    "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes."
+  },
+  {
+   "name": "list_screens",
+   "title": "Listar telas do painel",
+   "description": "Telas e funcionalidades do painel e das páginas do cliente, com onde achar, resumo e disponibilidade (disponível, módulo contratado ou em liberação gradual). Filtra por área, status ou novidades."
+  },
+  {
+   "name": "get_screen",
+   "title": "Detalhar uma tela do painel",
+   "description": "Detalhes de uma tela ou funcionalidade: onde fica, endereço, o que faz, requisitos, disponibilidade e página do módulo."
   }
  ],
  "plans": {
@@ -1126,6 +1136,1620 @@
    ],
    "url": "https://veddi.com.br/segmentos/acai-lanchonete.html",
    "markdown": "https://veddi.com.br/segmentos/acai-lanchonete.md"
+  }
+ ],
+ "screen_areas": [
+  "Início e visão geral",
+  "Pedidos e atendimento ao cliente",
+  "PDV, salão e maquininha",
+  "Cardápio",
+  "Relatórios",
+  "Estoque Geral",
+  "Financeiro, carteira e assinatura",
+  "Nota fiscal",
+  "Loja, filiais e integrações",
+  "Equipe e conta",
+  "Telas públicas do cliente e apps"
+ ],
+ "screens": [
+  {
+   "slug": "primeiros-passos",
+   "name": "Primeiros passos",
+   "area": "Início e visão geral",
+   "where": "Painel › Primeiros passos",
+   "address": "https://app.veddi.com.br/admin/primeiros-passos",
+   "summary": "Checklist guiado do cadastro ao primeiro pedido, que mostra o que ainda falta configurar.",
+   "items": [
+    "Passos de loja, cardápio, entrega, pagamentos e link de pedidos",
+    "Vídeos e guias curtos em cada etapa"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "dashboard",
+   "name": "Dashboard",
+   "area": "Início e visão geral",
+   "where": "Painel › Dashboard",
+   "address": "https://app.veddi.com.br/admin/dashboard",
+   "summary": "Pedidos do dia, faturamento e estoque em tempo real, com filtro por filial.",
+   "items": [
+    "Pedidos e faturamento por período",
+    "Alertas de estoque",
+    "Atalho para o assistente de IA, quando liberado"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/dashboard-relatorios.html",
+   "module_price": null
+  },
+  {
+   "slug": "busca-do-painel",
+   "name": "Busca do painel (Ctrl+K)",
+   "area": "Início e visão geral",
+   "where": "Qualquer tela do painel",
+   "address": null,
+   "summary": "Busca rápida de telas e ações, como Importar cardápio ou Preços por canal. Mostra só o que o perfil do usuário pode abrir.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "central-de-novidades",
+   "name": "Central de novidades",
+   "area": "Início e visão geral",
+   "where": "Painel › Novidades",
+   "address": "https://app.veddi.com.br/admin/novidades",
+   "summary": "Avisos do Veddi sobre recursos novos e mudanças, com contador de não lidas no menu.",
+   "items": [
+    "Textos com formatação simples e links",
+    "Marca como lida"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "veddi-ia",
+   "name": "Assistente Veddi IA",
+   "area": "Início e visão geral",
+   "where": "Botão no Dashboard",
+   "address": null,
+   "summary": "Pergunta em linguagem natural sobre as vendas, o cardápio e a operação, com resposta que cita a fonte dos dados.",
+   "items": [
+    "Somente leitura: não altera nada no sistema",
+    "Respeita as permissões do usuário que pergunta",
+    "Nenhum dado pessoal de consumidor é enviado ao modelo",
+    "Conversas ficam guardadas por 90 dias",
+    "Cota mensal de perguntas inclusa",
+    "Resumo diário opcional por e-mail"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "app-do-gestor",
+   "name": "App do gestor com notificações",
+   "area": "Início e visão geral",
+   "where": "Navegador do celular",
+   "address": "https://app.veddi.com.br/gestor",
+   "summary": "Aplicativo instalável (PWA) para o gestor acompanhar a loja de longe e receber alertas por notificação.",
+   "items": [
+    "Alertas como queda de vendas e pedido parado",
+    "Horário de silêncio configurável"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "pedidos",
+   "name": "Pedidos",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Pedidos",
+   "address": "https://app.veddi.com.br/admin/orders",
+   "summary": "Quadro de pedidos de todos os canais (link, PDV, totem, iFood, 99Food e Keeta) do aceite à entrega.",
+   "items": [
+    "Colunas por etapa: aguardando aceite, agendado, em preparo, pronto, em entrega",
+    "Busca por número ou cliente",
+    "Alarme sonoro até alguém aceitar",
+    "Aceite pelo painel avisa o marketplace antes de mudar o status"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/aceite-de-pedidos.html",
+   "module_price": null
+  },
+  {
+   "slug": "pedido-detalhe",
+   "name": "Detalhe do pedido",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Pedidos › abrir um pedido",
+   "address": "https://app.veddi.com.br/admin/orders/{pedido}",
+   "summary": "Itens, pagamento, histórico de etapas, impressão de recibo por estação e nota fiscal do pedido.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "fila-de-impressao",
+   "name": "Fila de impressão",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › impressão",
+   "address": "https://app.veddi.com.br/admin/print-jobs",
+   "summary": "Acompanha os comprovantes e as vias de cozinha enviados às impressoras, com reenvio.",
+   "items": [
+    "Impressão automática por estação com QZ Tray"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "kds-modo-tv",
+   "name": "Cozinha e bar em modo TV (KDS)",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Pedidos › modo TV da estação",
+   "address": "https://app.veddi.com.br/admin/orders/kds/{estacao}",
+   "summary": "Tela cheia para TV na cozinha ou no bar, com som, que se atualiza sozinha.",
+   "items": [
+    "Aceitar e preparar, iniciar preparo, marcar pronto",
+    "Uma tela por estação"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/filas-cozinha-bar-entrega.html",
+   "module_price": null
+  },
+  {
+   "slug": "despacho",
+   "name": "Despacho e entregas",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Entregas",
+   "address": "https://app.veddi.com.br/admin/delivery/dispatch",
+   "summary": "Monta rotas de entrega com pedidos prontos, escolhe o entregador e acompanha as paradas.",
+   "items": [
+    "Rota com até 4 pedidos; agrupamento por proximidade",
+    "Código de 4 dígitos de entrega ao cliente (opcional)",
+    "Ocorrências: devolver à fila ou marcar como tratada",
+    "Acerto do entregador com vales e, com o módulo Financeiro, conta a pagar",
+    "Entrega terceirizada (iFood Entregas) por botão no despacho"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": "Entregadores próprios: módulo de entrega ligado na filial",
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/delivery-retirada.html",
+   "module_price": null
+  },
+  {
+   "slug": "app-do-entregador",
+   "name": "App do entregador",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Navegador do celular do entregador",
+   "address": "https://app.veddi.com.br/entregador",
+   "summary": "Aplicativo instalável (PWA) com as rotas do entregador, paradas e confirmação com código.",
+   "items": [
+    "Acesso com usuário de papel Entrega"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "avaliacoes",
+   "name": "Avaliações e NPS",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Avaliações",
+   "address": "https://app.veddi.com.br/admin/reviews",
+   "summary": "Notas e comentários dos clientes depois da entrega, com tratativa interna das reclamações.",
+   "items": [
+    "Uma avaliação por pedido entregue, sem login, por link assinado válido por 7 dias",
+    "Nota 5 pode levar ao Google, se a filial informar o link",
+    "Notas 1 e 2 avisam a loja e entram em Só sem tratativa",
+    "Filtro por período e filial"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "clientes-crm",
+   "name": "Clientes (CRM)",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Clientes",
+   "address": "https://app.veddi.com.br/admin/crm/clientes",
+   "summary": "Lista e ficha dos clientes dos canais próprios, com pedidos, total gasto, último pedido e segmentos por recência e frequência (RFM).",
+   "items": [
+    "Só clientes do link, PDV e totem: clientes de iFood, 99Food e Keeta ficam de fora",
+    "Consentimento de e-mail registrado na ficha",
+    "Atribuição de pedidos vindos das campanhas"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "campanhas-email",
+   "name": "Campanhas de e-mail",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Clientes › Campanhas",
+   "address": "https://app.veddi.com.br/admin/crm/campanhas",
+   "summary": "Cria campanhas de e-mail para clientes dos canais próprios, escolhendo segmentos e filtros, com prévia antes do envio.",
+   "items": [
+    "Só recebem clientes que autorizaram, não saíram e não estão na lista de descadastro",
+    "Descadastro em um clique em cada e-mail",
+    "Remetente com o nome da loja e resposta para o e-mail da empresa",
+    "Automações nascem pausadas",
+    "Sem cashback, fidelidade ou campanha por WhatsApp nesta fase"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "reservas",
+   "name": "Reservas e fila de espera",
+   "area": "Pedidos e atendimento ao cliente",
+   "where": "Painel › Vendas › Reservas",
+   "address": "https://app.veddi.com.br/admin/reservations",
+   "summary": "Gerencia reservas de mesa e a fila de espera de cada filial, com página pública para o cliente.",
+   "items": [
+    "Configura reservas, fila ou ambas, máximo de pessoas, lugares por faixa de horário e tolerância de atraso",
+    "Confirmação automática ou manual",
+    "Chamar da fila e sentar o grupo escolhendo a mesa",
+    "Reserva é diferente de pedido agendado"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "pdv-balcao",
+   "name": "PDV (balcão, entrega e retirada)",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › PDV",
+   "address": "https://app.veddi.com.br/admin/pdv",
+   "summary": "Venda de balcão, retirada e entrega, com abertura e fechamento de caixa.",
+   "items": [
+    "Pagamento em dinheiro, PIX e cartão",
+    "Consumo de funcionário (desligado por padrão, não conta como venda e não emite nota)",
+    "Impressão de recibo e fechamento"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "comandas-e-mesas",
+   "name": "Comandas e mesas",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › PDV › Comandas",
+   "address": "https://app.veddi.com.br/admin/pdv/comandas",
+   "summary": "Mesas e comandas abertas, com divisão de conta, pagamento parcial e envio dos itens à produção.",
+   "items": [
+    "Alternância entre grade e mapa do salão",
+    "Editor do mapa do salão na tela de mesas da filial",
+    "Fila de pedidos feitos pelo QR da mesa para aprovar ou recusar",
+    "Garçom lança pelo celular com o módulo Garçom"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV (Garçom pede também o módulo Garçom)",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "qr-da-mesa",
+   "name": "Pedido pelo QR Code da mesa",
+   "area": "PDV, salão e maquininha",
+   "where": "Filial › Mesas",
+   "address": "https://app.veddi.com.br/admin/branches/{filial}/tables/qr",
+   "summary": "O cliente lê o QR da mesa e pede pelo celular; o pedido cai na comanda aberta da mesa.",
+   "items": [
+    "Aprovação por filial: nenhuma, só a primeira rodada ou sempre",
+    "Preço do canal PDV",
+    "O QR pode ser trocado na tela de mesas",
+    "Sem Pix parcial pelo QR da mesa nesta fase"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV e opção ligada na filial",
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "taxa-de-servico",
+   "name": "Taxa de serviço, couvert e gorjetas",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › PDV › Taxa de serviço e gorjetas",
+   "address": "https://app.veddi.com.br/admin/pdv/service-charges",
+   "summary": "Configura taxa de serviço e couvert artístico e distribui a taxa entre a equipe.",
+   "items": [
+    "Percentual ou valor fixo",
+    "Rateio por centavos inteiros, sem perda de centavo",
+    "O rateio usa as escalas da equipe",
+    "Lançamento opcional no Financeiro"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV",
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "relatorio-pdv",
+   "name": "Relatório do PDV",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › Relatórios › PDV",
+   "address": "https://app.veddi.com.br/admin/pdv/report",
+   "summary": "Vendas do PDV por período, forma de pagamento e caixa.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "maquininhas",
+   "name": "Maquininhas integradas",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › Loja › Filiais › Maquininhas",
+   "address": "https://app.veddi.com.br/admin/branches/{filial}/maquininhas",
+   "summary": "Vincula a maquininha (Smart POS com o aplicativo ConnectTEF) à filial para cobrar direto do PDV ou do totem.",
+   "items": [
+    "Vínculo por QR, com teste de impressão",
+    "Uma cobrança por vez; uma máquina atende totem e PDV da mesma filial",
+    "Mover para outra filial ou liberar do totem",
+    "Pix por aproximação (NFC) por maquininha, quando disponível"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV e cobrança por maquininha (R$60/mês cada)",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/maquininha.html",
+   "module_price": {
+    "value": 60,
+    "currency": "BRL",
+    "period": "mês por maquininha"
+   }
+  },
+  {
+   "slug": "conciliar-maquininha",
+   "name": "Conciliar maquininha",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › Financeiro › Conciliar maquininha",
+   "address": "https://app.veddi.com.br/admin/pdv/conciliacao-maquininha",
+   "summary": "Resolve cobranças pendentes da maquininha: sem retorno, valor diferente, pagamento dividido incompleto e aprovadas depois de canceladas.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo PDV e maquininha",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/maquininha.html",
+   "module_price": {
+    "value": 60,
+    "currency": "BRL",
+    "period": "mês por maquininha"
+   }
+  },
+  {
+   "slug": "totens",
+   "name": "Totens de autoatendimento",
+   "area": "PDV, salão e maquininha",
+   "where": "Painel › Loja › Totens",
+   "address": "https://app.veddi.com.br/admin/kiosks",
+   "summary": "Cadastra totens por filial, define formas de pagamento, PIN e aparência e gera o código de pareamento.",
+   "items": [
+    "Pagar no caixa, Pix ou cartão na maquininha do totem",
+    "Código de pareamento de uso único, válido por 15 minutos",
+    "Painel de senhas para TV"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo Totem (cartão no totem pede também o PDV)",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/totem.html",
+   "module_price": {
+    "value": 199,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "categorias",
+   "name": "Categorias",
+   "area": "Cardápio",
+   "where": "Painel › Cardápio › Categorias",
+   "address": "https://app.veddi.com.br/admin/categories",
+   "summary": "Organiza o cardápio em categorias.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/cardapio-digital.html",
+   "module_price": null
+  },
+  {
+   "slug": "produtos",
+   "name": "Produtos",
+   "area": "Cardápio",
+   "where": "Painel › Cardápio › Produtos",
+   "address": "https://app.veddi.com.br/admin/products",
+   "summary": "Cadastro de produtos com fotos, opções e adicionais, canais de venda e dados fiscais.",
+   "items": [
+    "Em cada produto, marque onde ele é vendido: link, PDV, totem e marketplaces",
+    "Disponível no totem vem desligado",
+    "Sugestão de tributação por produto, quando liberada"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/cardapio-digital.html",
+   "module_price": null
+  },
+  {
+   "slug": "edicao-em-lote",
+   "name": "Edição em lote",
+   "area": "Cardápio",
+   "where": "Produtos › Editar em lote",
+   "address": "https://app.veddi.com.br/admin/products/bulk-edit",
+   "summary": "Altera vários produtos de uma vez, com conferência da seleção antes de aplicar.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "pausas",
+   "name": "Pausar produtos",
+   "area": "Cardápio",
+   "where": "Painel › Cardápio › Pausas",
+   "address": "https://app.veddi.com.br/admin/products/pauses",
+   "summary": "Pausa e retoma produtos em um toque, sem apagar do cardápio.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/agendamento-pausas.html",
+   "module_price": null
+  },
+  {
+   "slug": "cupons",
+   "name": "Cupons",
+   "area": "Cardápio",
+   "where": "Painel › Cardápio › Cupons",
+   "address": "https://app.veddi.com.br/admin/coupons",
+   "summary": "Cupons de desconto para os canais próprios.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "precos-por-canal",
+   "name": "Preços por canal e Happy Hour",
+   "area": "Cardápio",
+   "where": "Produtos › Preços por canal",
+   "address": "https://app.veddi.com.br/admin/products/channel-prices",
+   "summary": "Define acréscimo por canal e promoções por horário.",
+   "items": [
+    "Vale só nos canais próprios (link, PDV, totem e API): preço de marketplace nunca é recalculado",
+    "Happy hour só entra quando baixa o preço",
+    "Preço calculado no servidor"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/cardapio-digital.html",
+   "module_price": null
+  },
+  {
+   "slug": "importar-cardapio",
+   "name": "Importar cardápio com IA",
+   "area": "Cardápio",
+   "where": "Produtos › Importar (ou Ctrl+K)",
+   "address": "https://app.veddi.com.br/admin/products/import",
+   "summary": "Cria produtos a partir de um link, foto, PDF ou arquivo de texto de um cardápio existente.",
+   "items": [
+    "Mostra uma prévia para você revisar e escolher o que importar; nada é salvo sem revisão",
+    "Limite diário de importações",
+    "PDF com texto selecionável dá melhor resultado que foto"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": "Permissão para criar produtos",
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/cardapio-digital.html",
+   "module_price": null
+  },
+  {
+   "slug": "ficha-tecnica",
+   "name": "Ficha técnica do produto",
+   "area": "Cardápio",
+   "where": "Produtos › Ficha",
+   "address": "https://app.veddi.com.br/admin/products/{produto}/recipe",
+   "summary": "Liga cada produto aos insumos e quantidades, base do custo real e da baixa de estoque.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo Estoque Geral",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "loja-publica-seo",
+   "name": "Loja pública indexável",
+   "area": "Cardápio",
+   "where": "Configurações › Empresa",
+   "address": "https://app.veddi.com.br/loja/{loja}",
+   "summary": "Página pública opcional da loja para buscadores, com dados estruturados e sitemap das lojas.",
+   "items": [
+    "O pedido continua no link próprio da loja",
+    "Liga e desliga em Configurações › Empresa"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/link-de-pedidos.html",
+   "module_price": null
+  },
+  {
+   "slug": "relatorio-pedidos",
+   "name": "Relatório de pedidos",
+   "area": "Relatórios",
+   "where": "Painel › Relatórios › Pedidos",
+   "address": "https://app.veddi.com.br/admin/orders/report",
+   "summary": "Pedidos e faturamento por período, filial e canal, com fechamento do dia em PDF.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/dashboard-relatorios.html",
+   "module_price": null
+  },
+  {
+   "slug": "itens-vendidos",
+   "name": "Itens vendidos",
+   "area": "Relatórios",
+   "where": "Painel › Relatórios › Itens vendidos",
+   "address": "https://app.veddi.com.br/admin/reports/sold-items",
+   "summary": "O que mais vende, com comparação entre períodos e sugestões para vender mais.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/itens-vendidos.html",
+   "module_price": null
+  },
+  {
+   "slug": "funil-do-chat",
+   "name": "Funil do chat",
+   "area": "Relatórios",
+   "where": "Painel › Relatórios › Funil do chat",
+   "address": "https://app.veddi.com.br/admin/reports/chat-funnel",
+   "summary": "Onde os clientes avançam ou desistem no pedido pelo link.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "engenharia-de-cardapio",
+   "name": "Engenharia de cardápio",
+   "area": "Relatórios",
+   "where": "Painel › Relatórios › Engenharia de cardápio",
+   "address": "https://app.veddi.com.br/admin/reports/menu-engineering",
+   "summary": "Classifica os produtos por popularidade e margem para decidir o que destacar, reajustar ou tirar.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "estoque-visao-geral",
+   "name": "Visão geral do estoque",
+   "area": "Estoque Geral",
+   "where": "Painel › Estoque",
+   "address": "https://app.veddi.com.br/admin/stock",
+   "summary": "Panorama dos itens, alertas e pendências do estoque da filial.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo Estoque Geral",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-cadastros",
+   "name": "Cadastros: itens, revenda e fornecedores",
+   "area": "Estoque Geral",
+   "where": "Estoque › Cadastros",
+   "address": "https://app.veddi.com.br/admin/stock/products",
+   "summary": "Itens de insumo e de revenda, leitor de código de barras, e fornecedores.",
+   "items": [
+    "Consulta de GTIN para preencher o cadastro"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-entradas",
+   "name": "Entradas",
+   "area": "Estoque Geral",
+   "where": "Estoque › Compras › Entradas",
+   "address": "https://app.veddi.com.br/admin/stock/entries",
+   "summary": "Registra compras manualmente ou por XML de NF-e.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-lista-de-compras",
+   "name": "Lista de compras e previsão",
+   "area": "Estoque Geral",
+   "where": "Estoque › Compras › Lista de compras",
+   "address": "https://app.veddi.com.br/admin/stock/comprar",
+   "summary": "Sugere o que comprar e pode projetar o consumo das próximas 8 semanas.",
+   "items": [
+    "Envio por WhatsApp",
+    "Previsão de consumo opcional"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-cotacoes",
+   "name": "Cotações com fornecedores",
+   "area": "Estoque Geral",
+   "where": "Estoque › Compras › Cotações",
+   "address": "https://app.veddi.com.br/admin/stock/cotacoes",
+   "summary": "Envia a lista de compras a vários fornecedores por link público e converte a melhor cotação em entrada.",
+   "items": [
+    "Link público /cotacao/{token} para o fornecedor responder sem login"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-contagem",
+   "name": "Contagem",
+   "area": "Estoque Geral",
+   "where": "Estoque › Controle › Contagem",
+   "address": "https://app.veddi.com.br/admin/stock/counts",
+   "summary": "Conta o estoque físico e ajusta as diferenças.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-perdas",
+   "name": "Perdas e validade (FEFO)",
+   "area": "Estoque Geral",
+   "where": "Estoque › Controle › Perdas",
+   "address": "https://app.veddi.com.br/admin/stock/losses",
+   "summary": "Registra perdas e acompanha lotes e validades dos insumos.",
+   "items": [
+    "Consumo pelo lote que vence primeiro (FEFO) nos itens com controle de validade",
+    "Aviso de lote perto de vencer"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-extrato",
+   "name": "Extrato de movimentações",
+   "area": "Estoque Geral",
+   "where": "Estoque › Controle › Extrato",
+   "address": "https://app.veddi.com.br/admin/stock/movements",
+   "summary": "Histórico de entradas, saídas e ajustes de cada item.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-cobertura",
+   "name": "Fichas pendentes e cobertura",
+   "area": "Estoque Geral",
+   "where": "Estoque › Controle › Fichas pendentes",
+   "address": "https://app.veddi.com.br/admin/stock/coverage",
+   "summary": "Mostra produtos vendidos sem ficha técnica e itens avulsos de marketplace, para completar o custo real.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-custos",
+   "name": "Relatórios de custo",
+   "area": "Estoque Geral",
+   "where": "Estoque › Custos",
+   "address": "https://app.veddi.com.br/admin/stock/relatorios",
+   "summary": "Custo real, CMV e variações por período.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "estoque-ajustes",
+   "name": "Ajustes do estoque",
+   "area": "Estoque Geral",
+   "where": "Estoque › Ajustes",
+   "address": "https://app.veddi.com.br/admin/stock/settings",
+   "summary": "Configurações do módulo de estoque.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "financeiro-painel",
+   "name": "Painel financeiro",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Painel › Financeiro › Visão geral",
+   "address": "https://app.veddi.com.br/admin/finance",
+   "summary": "Pendências e resumo do dinheiro da filial.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo Financeiro",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "financeiro-contas",
+   "name": "Contas bancárias",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Bancos › Contas",
+   "address": "https://app.veddi.com.br/admin/finance/accounts",
+   "summary": "Cadastra as contas que movimentam o dinheiro da loja.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "contas-a-pagar",
+   "name": "Contas a pagar",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Dia a dia",
+   "address": "https://app.veddi.com.br/admin/finance/payables",
+   "summary": "Despesas com vencimento e baixa.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "contas-a-receber",
+   "name": "Contas a receber",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Dia a dia",
+   "address": "https://app.veddi.com.br/admin/finance/receivables",
+   "summary": "Valores devidos à loja, com vencimento e baixa.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "recebiveis",
+   "name": "Recebíveis das vendas",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Dia a dia › Recebíveis",
+   "address": "https://app.veddi.com.br/admin/finance/receivables-sales",
+   "summary": "Repasses de cada venda, com taxas e valor líquido. Com o módulo ativo, substitui a Carteira.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "conciliacao",
+   "name": "Conciliação bancária",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Bancos › Conciliação",
+   "address": "https://app.veddi.com.br/admin/finance/reconciliation",
+   "summary": "Compara o extrato com os lançamentos e confirma os vínculos.",
+   "items": [
+    "Importa extrato OFX ou CSV",
+    "Extrato automático por Open Finance, quando disponível",
+    "Aba de repasses de marketplaces"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "repasses-marketplaces",
+   "name": "Repasses dos marketplaces",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Bancos",
+   "address": "https://app.veddi.com.br/admin/finance/marketplace-settlements",
+   "summary": "Acompanha o que iFood, 99Food e Keeta repassaram.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "fluxo-de-caixa",
+   "name": "Fluxo de caixa",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Resultados",
+   "address": "https://app.veddi.com.br/admin/finance/cash-flow",
+   "summary": "Entradas e saídas previstas e realizadas.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "resultado-por-canal",
+   "name": "Resultado por canal",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Resultados › Por canal",
+   "address": "https://app.veddi.com.br/admin/finance/channel-results",
+   "summary": "Compara as origens das vendas.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "dre",
+   "name": "DRE",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Resultados › DRE",
+   "address": "https://app.veddi.com.br/admin/finance/dre",
+   "summary": "Demonstração do resultado por período, em regime de caixa ou de competência.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "impostos-e-contador",
+   "name": "Impostos e contador",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Impostos e contador",
+   "address": "https://app.veddi.com.br/admin/finance/taxes",
+   "summary": "Estimativas de impostos para planejamento e pacote mensal para o escritório de contabilidade.",
+   "items": [
+    "As estimativas não geram guias de pagamento",
+    "Convite de acesso para o contador",
+    "Histórico de fechamentos e reaberturas"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "financeiro-configuracao",
+   "name": "Configuração do financeiro",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Financeiro › Configuração",
+   "address": "https://app.veddi.com.br/admin/finance/settings",
+   "summary": "Taxas e repasses, categorias e regras do módulo.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/financeiro.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "carteira",
+   "name": "Carteira financeira",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Painel › Financeiro › Carteira",
+   "address": "https://app.veddi.com.br/admin/wallet",
+   "summary": "Extrato de cada venda online, com taxas e valor líquido em tempo real.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/carteira.html",
+   "module_price": null
+  },
+  {
+   "slug": "assinatura",
+   "name": "Assinatura",
+   "area": "Financeiro, carteira e assinatura",
+   "where": "Painel › Financeiro › Assinatura",
+   "address": "https://app.veddi.com.br/admin/billing",
+   "summary": "Plano, filiais, módulos, cartão e faturas do Veddi, com prévia do valor antes de confirmar.",
+   "items": [
+    "Contratar e cancelar módulos",
+    "Teste grátis de 14 dias por módulo elegível, uma vez por empresa e módulo, que expira sem cobrança",
+    "Aviso 3 dias antes do fim do teste"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "fiscal-controle",
+   "name": "Controle fiscal",
+   "area": "Nota fiscal",
+   "where": "Painel › Fiscal › Controle",
+   "address": "https://app.veddi.com.br/admin/fiscal/controle",
+   "summary": "Situação das notas, pendências e rejeições.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": "Módulo Fiscal",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/nota-fiscal.html",
+   "module_price": {
+    "value": 149,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "fiscal-notas",
+   "name": "Notas emitidas",
+   "area": "Nota fiscal",
+   "where": "Painel › Fiscal › Notas",
+   "address": "https://app.veddi.com.br/admin/fiscal/notas",
+   "summary": "Lista, consulta, reimpressão e exportação em lote das notas.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/nota-fiscal.html",
+   "module_price": {
+    "value": 149,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "fiscal-tributacao",
+   "name": "Tributação",
+   "area": "Nota fiscal",
+   "where": "Painel › Fiscal › Tributação",
+   "address": "https://app.veddi.com.br/admin/fiscal/tributacao",
+   "summary": "Modelos de tributação dos produtos.",
+   "items": [
+    "Sugestão de tributação em lote de 20 produtos, só como prévia: nada grava sem confirmar (em liberação gradual)"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/nota-fiscal.html",
+   "module_price": {
+    "value": 149,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "fiscal-configuracao",
+   "name": "Configuração fiscal",
+   "area": "Nota fiscal",
+   "where": "Painel › Fiscal › Configuração",
+   "address": "https://app.veddi.com.br/admin/fiscal/configuracoes",
+   "summary": "Certificado, regime e dados da emissão por filial.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/nota-fiscal.html",
+   "module_price": {
+    "value": 149,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "filiais",
+   "name": "Filiais",
+   "area": "Loja, filiais e integrações",
+   "where": "Painel › Loja › Filiais",
+   "address": "https://app.veddi.com.br/admin/branches",
+   "summary": "Lista e cadastro de filiais, cada uma com a própria configuração.",
+   "items": [
+    "Horário de funcionamento, pausas e feriados (inclui fechar a loja no iFood, 99Food ou Keeta)",
+    "Área de entrega e frete",
+    "Formas de pagamento por modalidade",
+    "Impressora por estação",
+    "Mesas (de 1 a 200) e QR",
+    "Taxa de serviço"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/delivery-retirada.html",
+   "module_price": null
+  },
+  {
+   "slug": "configuracoes-da-empresa",
+   "name": "Configurações da empresa",
+   "area": "Loja, filiais e integrações",
+   "where": "Painel › Loja › Configurações",
+   "address": "https://app.veddi.com.br/admin/settings",
+   "summary": "Dados da empresa, aparência, cancelamento automático de pedidos não aceitos e a loja pública indexável.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "integracoes",
+   "name": "Integrações",
+   "area": "Loja, filiais e integrações",
+   "where": "Painel › Loja › Integrações",
+   "address": "https://app.veddi.com.br/admin/integrations",
+   "summary": "Liga a filial ao iFood, 99Food e Keeta e mostra o estado de cada integração.",
+   "items": [
+    "Estados: Conectado, Não conectado ou Precisa de atenção",
+    "iFood: loja, pausas, horários, cardápio e diagnóstico",
+    "99Food e Keeta em liberação gradual",
+    "Só o administrador da empresa conecta"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": "Plano pago ou empresa com algum módulo ativo",
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/marketplaces.html",
+   "module_price": null
+  },
+  {
+   "slug": "api-de-pedidos",
+   "name": "API de pedidos (WhatsApp)",
+   "area": "Loja, filiais e integrações",
+   "where": "Loja › Integrações",
+   "address": "https://app.veddi.com.br/admin/settings/api",
+   "summary": "Chave de API para um atendimento externo consultar o cardápio, cotar entrega, validar cupons e criar e acompanhar pedidos.",
+   "items": [
+    "Referência da API em /docs/api",
+    "Cartão online não está disponível nesse canal"
+   ],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/whatsapp.html",
+   "module_price": null
+  },
+  {
+   "slug": "whatsapp",
+   "name": "WhatsApp",
+   "area": "Loja, filiais e integrações",
+   "where": "Painel › Loja › WhatsApp",
+   "address": "https://app.veddi.com.br/admin/settings/whatsapp",
+   "summary": "Conexão e mensagens do WhatsApp da loja. O pedido conversando no WhatsApp ainda está em desenvolvimento.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/whatsapp.html",
+   "module_price": null
+  },
+  {
+   "slug": "usuarios",
+   "name": "Usuários",
+   "area": "Equipe e conta",
+   "where": "Painel › Equipe › Usuários",
+   "address": "https://app.veddi.com.br/admin/users",
+   "summary": "Cadastro de usuários por função (caixa, cozinha, bar, entregador, garçom, gerente).",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/equipe-permissoes.html",
+   "module_price": null
+  },
+  {
+   "slug": "papeis-e-permissoes",
+   "name": "Papéis e permissões",
+   "area": "Equipe e conta",
+   "where": "Painel › Equipe › Papéis",
+   "address": "https://app.veddi.com.br/admin/roles",
+   "summary": "Papéis personalizados e permissão por pessoa.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/equipe-permissoes.html",
+   "module_price": null
+  },
+  {
+   "slug": "escalas",
+   "name": "Escalas e check-in da equipe",
+   "area": "Equipe e conta",
+   "where": "Painel › Equipe › Escalas",
+   "address": "https://app.veddi.com.br/admin/team/schedules",
+   "summary": "Turnos da semana, check-in e demanda média de pedidos por hora das últimas 8 semanas para planejar os horários de pico.",
+   "items": [
+    "Alimenta o rateio da taxa de serviço"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "perfil-e-seguranca",
+   "name": "Perfil, senha, aparência e verificação em duas etapas",
+   "area": "Equipe e conta",
+   "where": "Menu do usuário",
+   "address": "https://app.veddi.com.br/settings/profile",
+   "summary": "Dados do próprio usuário e segurança da conta.",
+   "items": [
+    "Verificação em duas etapas por aplicativo autenticador"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "pedido-pelo-link",
+   "name": "Pedido pelo link da loja",
+   "area": "Telas públicas do cliente e apps",
+   "where": "Link da loja: /{loja}",
+   "address": "https://app.veddi.com.br/{loja}",
+   "summary": "Cardápio e pedido pelo navegador, sem baixar aplicativo.",
+   "items": [
+    "Entrega, retirada ou salão",
+    "PIX confirmado automaticamente e cartão",
+    "Sugestão de acompanhamento no carrinho",
+    "Preços por canal e horário"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/link-de-pedidos.html",
+   "module_price": null
+  },
+  {
+   "slug": "acompanhar-pedido",
+   "name": "Acompanhar pedido",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/{loja}/acompanhar",
+   "address": "https://app.veddi.com.br/{loja}/acompanhar",
+   "summary": "O cliente acompanha o pedido em tempo real, com o código de entrega quando houver.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/link-de-pedidos.html",
+   "module_price": null
+  },
+  {
+   "slug": "reservas-publicas",
+   "name": "Página de reservas e fila",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/{loja}/reservas",
+   "address": "https://app.veddi.com.br/{loja}/reservas",
+   "summary": "O cliente reserva mesa ou entra na fila de espera.",
+   "items": [
+    "Mostra disponibilidade e pede os dados mínimos"
+   ],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "pedido-na-mesa",
+   "name": "Pedido pelo QR da mesa",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/m/{token}",
+   "address": "https://app.veddi.com.br/m/{token}",
+   "summary": "Cardápio aberto pelo QR da mesa.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/pdv.html",
+   "module_price": {
+    "value": 99,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "avaliar-pedido",
+   "name": "Avaliar o pedido",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/avaliar/{token}",
+   "address": "https://app.veddi.com.br/avaliar/{token}",
+   "summary": "Página de avaliação aberta por link assinado depois da entrega.",
+   "items": [],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": true,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "cotacao-fornecedor",
+   "name": "Cotação para o fornecedor",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/cotacao/{token}",
+   "address": "https://app.veddi.com.br/cotacao/{token}",
+   "summary": "O fornecedor responde a cotação de compra por link público, sem login.",
+   "items": [],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": true,
+   "module_page": "https://veddi.com.br/modulos/estoque-geral.html",
+   "module_price": {
+    "value": 49,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "totem-app",
+   "name": "App do totem e painel de senhas",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/totem/app e /painel-senhas/{token}",
+   "address": "https://app.veddi.com.br/totem/app",
+   "summary": "Aplicativo instalável (PWA) do autoatendimento e painel de senhas para TV.",
+   "items": [
+    "Painel de senhas instalável separado do totem"
+   ],
+   "status": "addon",
+   "availability": "Disponível com o módulo contratado",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/totem.html",
+   "module_price": {
+    "value": 199,
+    "currency": "BRL",
+    "period": "mês por filial"
+   }
+  },
+  {
+   "slug": "cadastro",
+   "name": "Cadastro",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/cadastro",
+   "address": "https://app.veddi.com.br/cadastro",
+   "summary": "Cria a conta com teste grátis de 7 dias, sem cartão de crédito.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "login",
+   "name": "Entrar no painel",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/admin/login",
+   "address": "https://app.veddi.com.br/admin/login",
+   "summary": "Acesso de quem já é cliente.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "central-de-ajuda",
+   "name": "Central de documentação",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/docs",
+   "address": "https://app.veddi.com.br/docs",
+   "summary": "Guias práticos para configurar a loja, atender, organizar a equipe e acompanhar vendas, estoque e finanças.",
+   "items": [],
+   "status": "disponivel",
+   "availability": "Disponível",
+   "requires": null,
+   "new": false,
+   "module_page": null,
+   "module_price": null
+  },
+  {
+   "slug": "referencia-da-api",
+   "name": "Referência da API de pedidos",
+   "area": "Telas públicas do cliente e apps",
+   "where": "/docs/api",
+   "address": "https://app.veddi.com.br/docs/api",
+   "summary": "Documentação da API de pedidos para integradores.",
+   "items": [],
+   "status": "gradual",
+   "availability": "Em liberação gradual: vem desligado e o Veddi habilita por empresa; peça ao suporte",
+   "requires": null,
+   "new": false,
+   "module_page": "https://veddi.com.br/modulos/whatsapp.html",
+   "module_price": null
   }
  ],
  "contact": {

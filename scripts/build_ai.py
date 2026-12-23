@@ -32,7 +32,8 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules_data import COMPANY, GROUPS, MODULES, SIGNUP, WHATSAPP  # noqa: E402
-from segments_data import ACTIVATION_FEE, PLANS, PRICES, SEGMENTS, TRIAL_DAYS  # noqa: E402
+from segments_data import ACTIVATION_FEE, MODULE_TRIAL_DAYS, PLANS, PRICES, SEGMENTS, TRIAL_DAYS  # noqa: E402
+from panel_data import APP as PANEL_APP, AREAS as PANEL_AREAS, STATUS as PANEL_STATUS, all_screens  # noqa: E402
 
 BASE = "https://veddi.com.br"
 PRICING_URL = BASE + "/precos.html"
@@ -371,6 +372,95 @@ def plans_markdown():
     return "\n".join(lines)
 
 
+PANEL_MD = "painel.md"
+PANEL_URL = BASE + "/" + PANEL_MD
+
+
+def panel_screens():
+    """Telas do painel em lista plana (para o MCP e o WebMCP), com área, endereço completo e links."""
+    out = []
+    for area, sc in all_screens():
+        plan = next((p for p in PLANS if p["module"] == sc["module"]), None) if sc["module"] else None
+        out.append({
+            "slug": sc["slug"],
+            "name": sc["name"],
+            "area": area["title"],
+            "where": sc["where"],
+            "address": (PANEL_APP + sc["path"]) if sc["path"] else None,
+            "summary": sc["summary"],
+            "items": sc["items"],
+            "status": sc["status"],
+            "availability": PANEL_STATUS[sc["status"]],
+            "requires": sc["requires"],
+            "new": sc["new"],
+            "module_page": f"{BASE}/modulos/{sc['module']}.html" if sc["module"] else None,
+            "module_price": ({"value": PRICES[plan["key"]], "currency": "BRL", "period": plan["unit"]} if plan else None),
+        })
+    return out
+
+
+def panel_markdown():
+    """painel.md: mapa de todas as telas e funcionalidades do painel, com a disponibilidade de cada uma."""
+    screens = panel_screens()
+    out = [
+        "# Veddi: mapa do painel, telas e funcionalidades",
+        "",
+        f"> Todas as telas do painel do Veddi e das páginas públicas do cliente, com onde encontrar cada uma, o que faz e se está disponível. "
+        f"Painel e apps ficam em {PANEL_APP}; o site institucional é {BASE}/. Valores de planos em [Preços]({PRICING_URL}).",
+        "",
+        "## Como ler a disponibilidade",
+        "",
+    ]
+    out += [
+        "- **Disponível** (`disponivel`): funciona em toda conta; algumas telas pedem configuração na filial.",
+        "- **Módulo contratado** (`addon`): funciona com o módulo pago ativo (preço na página do módulo; teste grátis de "
+        f"{MODULE_TRIAL_DAYS} dias).",
+        "- **Em liberação gradual** (`gradual`): vem desligado por padrão; só funciona depois que o Veddi habilita para a empresa "
+        "(fale com o suporte). Não trate como disponível a todos.",
+    ]
+    out += [
+        "- **Novo** marca o que entrou nas últimas versões do painel.",
+        "- Telas internas da equipe Veddi não aparecem aqui.",
+        "",
+        "## Novidades por disponibilidade",
+        "",
+    ]
+    for status, title in (("disponivel", "Novas e disponíveis"), ("addon", "Novas, com módulo contratado"),
+                          ("gradual", "Novas, em liberação gradual (desligadas por padrão)")):
+        names = [f"[{s['name']}](#{s['slug']})" for s in screens if s["new"] and s["status"] == status]
+        if names:
+            out.append(f"- **{title}:** " + "; ".join(names))
+    out += ["", "## Regras que valem para o painel", "",
+            "- O Veddi não cobra comissão por pedido. Pagamentos online (PIX e cartão) têm tarifas próprias do meio de pagamento.",
+            "- Clientes do CRM são só os dos canais próprios (link, PDV e totem). Clientes de iFood, 99Food e Keeta não entram.",
+            "- E-mail de campanha só vai a quem autorizou. Não há cashback, programa de fidelidade nem campanha por WhatsApp.",
+            "- Preços por canal e Happy Hour valem só nos canais próprios; preços de marketplace não são alterados.",
+            "- A Veddi IA lê dados e responde; não altera nada e não recebe dados pessoais de consumidores.",
+            "- Pedir pelo WhatsApp conversando com o cliente ainda está em desenvolvimento; a API de pedidos para um atendimento externo é liberada por empresa.",
+            f"- Módulos pagos têm teste grátis de {MODULE_TRIAL_DAYS} dias (uma vez por módulo e empresa). Conta nova: {TRIAL_DAYS} dias grátis sem cartão.",
+            ""]
+    for area in PANEL_AREAS:
+        out += [f"## {area['title']}", "", area["lead"], ""]
+        for sc in (s for s in screens if s["area"] == area["title"]):
+            badges = [{"disponivel": "Disponível", "addon": "Módulo contratado", "gradual": "Em liberação gradual"}[sc["status"]]] + (["Novo"] if sc["new"] else [])
+            out += [f'<a id="{sc["slug"]}"></a>', f"### {sc['name']}", "", sc["summary"], ""]
+            out.append(f"- Onde: {sc['where']}")
+            if sc["address"]:
+                out.append(f"- Endereço: `{sc['address']}`")
+            out.append(f"- Disponibilidade: {' · '.join(badges)}")
+            if sc["status"] == "gradual":
+                out.append("- Observação: desligado por padrão; o Veddi habilita por empresa.")
+            if sc["requires"]:
+                out.append(f"- Requer: {sc['requires']}")
+            if sc["module_page"]:
+                price = f" (a partir de {brl(sc['module_price']['value'])}/{sc['module_price']['period']})" if sc["module_price"] else ""
+                out.append(f"- Página no site: {sc['module_page']}{price}")
+            out += [f"- {i}" for i in sc["items"]]
+            out.append("")
+    out += ["---", "", f"Fonte: {PANEL_URL} · VEDDI TECH LTDA, CNPJ {CNPJ}. Teste grátis: {SIGNUP}", ""]
+    return "\n".join(out)
+
+
 def llms_txt():
     out = [f"# Veddi\n\n> {SUMMARY}\n"]
     out.append(
@@ -394,6 +484,10 @@ def llms_txt():
     out.append("## Para quem é\n")
     for slug, sg in SEGMENTS.items():
         out.append(f"- [{sg['short']}]({BASE}/segmentos/{slug}.html): {sg['card']}")
+    out.append("\n## Telas e funcionalidades do painel\n")
+    out.append(f"- [Mapa do painel]({PANEL_URL}): todas as telas e funcionalidades do painel e das páginas do cliente, "
+               f"com onde achar cada uma, o que faz e a disponibilidade (disponível, módulo contratado ou em liberação gradual); "
+               f"consulta também pelas ferramentas {', '.join(t['name'] for t in MCP_TOOLS if t['name'].endswith('screens') or t['name'].endswith('screen'))}")
     out.append("\n## Planos e preços\n")
     out.append(plans_markdown())
     out.append(f"- Tabela completa, exemplos e perguntas sobre cobrança: [Preços]({PRICING_URL})\n")
@@ -414,7 +508,7 @@ def llms_txt():
 
 def llms_full(markdowns):
     head = f"# Veddi: conteúdo completo do site\n\n> {SUMMARY}\n\n## Planos e preços\n\n{plans_markdown()}\n"
-    return head + "\n\n" + "\n\n---\n\n".join(markdowns)
+    return head + "\n\n" + "\n\n---\n\n".join(markdowns + [panel_markdown()])
 
 
 MCP_ENDPOINT = BASE + "/mcp"
@@ -452,6 +546,11 @@ MCP_TOOLS = [
      "description": "Tipos de negócio atendidos (pizzaria, hamburgueria, rede de restaurantes...) com resumo e link."},
     {"name": "get_segment", "title": "Detalhar um tipo de negócio",
      "description": "Como o Veddi atende um tipo de negócio: resumo, módulos recomendados e perguntas frequentes."},
+    {"name": "list_screens", "title": "Listar telas do painel",
+     "description": "Telas e funcionalidades do painel e das páginas do cliente, com onde achar, resumo e disponibilidade "
+                    "(disponível, módulo contratado ou em liberação gradual). Filtra por área, status ou novidades."},
+    {"name": "get_screen", "title": "Detalhar uma tela do painel",
+     "description": "Detalhes de uma tela ou funcionalidade: onde fica, endereço, o que faz, requisitos, disponibilidade e página do módulo."},
 ]
 
 
@@ -474,6 +573,15 @@ def tool_schema(name):
     if name == "get_segment":
         return obj({"slug": {"type": "string", "description": "Identificador do tipo de negócio (veja veddi_list_segments).",
                              "enum": list(SEGMENTS)}}, ["slug"])
+    if name == "list_screens":
+        return obj({
+            "area": {"type": "string", "description": "Filtra por área do painel.", "enum": [a["title"] for a in PANEL_AREAS]},
+            "status": {"type": "string", "description": "Filtra por disponibilidade.", "enum": ["disponivel", "addon", "gradual"]},
+            "new": {"type": "boolean", "description": "true lista só as funcionalidades novas."},
+        })
+    if name == "get_screen":
+        return obj({"slug": {"type": "string", "description": "Identificador da tela (veja veddi_list_screens).",
+                             "enum": [sc["slug"] for _, sc in all_screens()]}}, ["slug"])
     return obj({})
 
 
@@ -490,6 +598,8 @@ WEBMCP_JS = """(() => {
       get_module: async ({ slug } = {}) => find((await load()).modules, slug, 'Módulo'),
       list_segments: async () => out({ segments: (await load()).segments.map((s) => pick(s, ['slug', 'name', 'summary', 'url'])) }),
       get_segment: async ({ slug } = {}) => find((await load()).segments, slug, 'Tipo de negócio'),
+      list_screens: async ({ area, status, new: isNew } = {}) => out({ screens: (await load()).screens.filter((s) => (!area || s.area === area) && (!status || s.status === status) && (isNew === undefined || s.new === isNew)).map((s) => pick(s, ['slug', 'name', 'area', 'where', 'summary', 'status', 'new'])) }),
+      get_screen: async ({ slug } = {}) => find((await load()).screens, slug, 'Tela'),
     };
     const safe = (call) => { try { Promise.resolve(call()).catch(() => {}); } catch (_) {} };
     let done = false;
@@ -575,7 +685,8 @@ def mcp_data():
         "instructions": (
             "Dados públicos do Veddi, sistema para restaurantes, lanchonetes e delivery, em português. "
             "Use get_plans para preços, list_modules/get_module para funcionalidades e "
-            "list_segments/get_segment para tipos de negócio. Teste grátis: " + SIGNUP + ". "
+            "list_segments/get_segment para tipos de negócio e list_screens/get_screen para as telas e funcionalidades "
+            "do painel, com a disponibilidade de cada uma (parte está em liberação gradual). Teste grátis: " + SIGNUP + ". "
             "Contato: " + EMAIL + " ou " + WHATSAPP + "."
         ),
         "tools": MCP_TOOLS,
@@ -583,6 +694,8 @@ def mcp_data():
         "groups": [g["title"] for g in GROUPS],
         "modules": modules,
         "segments": segments,
+        "screen_areas": [a["title"] for a in PANEL_AREAS],
+        "screens": panel_screens(),
         "contact": {"email": EMAIL, "whatsapp": WHATSAPP, "signup": SIGNUP, "site": BASE + "/"},
     }
 
@@ -720,6 +833,7 @@ def main():
         md = page_markdown(path, url_path)
         write(ROOT / md_path(url_path).lstrip("/"), md)
         markdowns.append(md)
+    write(ROOT / PANEL_MD, panel_markdown())
     write(ROOT / "llms.txt", llms_txt())
     write(ROOT / "llms-full.txt", llms_full(markdowns))
     write(ROOT / ".well-known" / "mcp" / "server-card.json",

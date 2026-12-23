@@ -43,7 +43,9 @@ e o HTML já gerado para produzir:
 - `llms.txt`, `llms-full.txt` e `.well-known/mcp/server-card.json`;
 - `mcp/data.json`, lido pelo servidor MCP `mcp/index.php` (Streamable HTTP sem sessão em
   `https://veddi.com.br/mcp`, ferramentas `get_plans`, `list_modules`, `get_module`,
-  `list_segments`, `get_segment`);
+  `list_segments`, `get_segment`, `list_screens`, `get_screen`);
+- `painel.md`: mapa de todas as telas e funcionalidades do painel, com a disponibilidade de cada uma
+  (fonte: `scripts/panel_data.py`; ao liberar ou desligar um recurso no sistema, atualize o status ali);
 - as ofertas do JSON-LD `SoftwareApplication` no `index.html` e em `precos.html` (com `UnitPriceSpecification`:
   período de cobrança, taxa de ativação e teste grátis) e os dados da ferramenta WebMCP
   `veddi_get_plans` em `assets/js/main.js` (entre `PLANS:START` e `PLANS:END`).

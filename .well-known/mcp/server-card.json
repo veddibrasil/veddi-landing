@@ -26,7 +26,9 @@
     "list_modules",
     "get_module",
     "list_segments",
-    "get_segment"
+    "get_segment",
+    "list_screens",
+    "get_screen"
   ],
   "resources": [
     "https://veddi.com.br/llms.txt",
@@ -40,7 +42,9 @@
       "veddi_list_modules",
       "veddi_get_module",
       "veddi_list_segments",
-      "veddi_get_segment"
+      "veddi_get_segment",
+      "veddi_list_screens",
+      "veddi_get_screen"
     ]
   }
 }

@@ -51,6 +51,10 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 - [Sushi e japonês](https://veddi.com.br/segmentos/japones.html): Cardápio com fotos, observações por peça, delivery próprio e salão com comandas.
 - [Açaí, sucos e lanchonete](https://veddi.com.br/segmentos/acai-lanchonete.html): Tamanhos e complementos, venda rápida no balcão com leitor e senha de retirada.
 
+## Telas e funcionalidades do painel
+
+- [Mapa do painel](https://veddi.com.br/painel.md): todas as telas e funcionalidades do painel e das páginas do cliente, com onde achar cada uma, o que faz e a disponibilidade (disponível, módulo contratado ou em liberação gradual); consulta também pelas ferramentas list_screens, get_screen
+
 ## Planos e preços
 
 - Plano Veddi: R$99/mês. 1 filial inclusa e R$79/mês por filial a mais, sem limite. Pedidos ilimitados, sem comissão por pedido.
@@ -82,4 +86,4 @@ Todas as páginas abaixo têm versão em Markdown: troque `.html` por `.md` (ou 
 
 - [Conteúdo completo em Markdown](https://veddi.com.br/llms-full.txt): todas as páginas públicas num arquivo só
 - [Sitemap](https://veddi.com.br/sitemap.xml)
-- [Servidor MCP](https://veddi.com.br/mcp): público e somente leitura (Streamable HTTP, sem autenticação), com as ferramentas get_plans, list_modules, get_module, list_segments, get_segment; descrição em [server-card.json](https://veddi.com.br/.well-known/mcp/server-card.json)
+- [Servidor MCP](https://veddi.com.br/mcp): público e somente leitura (Streamable HTTP, sem autenticação), com as ferramentas get_plans, list_modules, get_module, list_segments, get_segment, list_screens, get_screen; descrição em [server-card.json](https://veddi.com.br/.well-known/mcp/server-card.json)

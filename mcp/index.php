@@ -59,6 +59,7 @@ function tool_list(): array
     $d = data();
     $moduleSlugs = array_column($d['modules'] ?? [], 'slug');
     $segmentSlugs = array_column($d['segments'] ?? [], 'slug');
+    $screenSlugs = array_column($d['screens'] ?? [], 'slug');
     $schemas = [
         'get_plans' => obj([]),
         'list_modules' => obj(['group' => [
@@ -76,6 +77,24 @@ function tool_list(): array
             'type' => 'string',
             'description' => 'Identificador do tipo de negócio (veja list_segments).',
             'enum' => $segmentSlugs,
+        ]], ['slug']),
+        'list_screens' => obj([
+            'area' => [
+                'type' => 'string',
+                'description' => 'Filtra por área do painel.',
+                'enum' => $d['screen_areas'] ?? [],
+            ],
+            'status' => [
+                'type' => 'string',
+                'description' => 'Filtra por disponibilidade.',
+                'enum' => ['disponivel', 'addon', 'gradual'],
+            ],
+            'new' => ['type' => 'boolean', 'description' => 'true lista só as funcionalidades novas.'],
+        ]),
+        'get_screen' => obj(['slug' => [
+            'type' => 'string',
+            'description' => 'Identificador da tela (veja list_screens).',
+            'enum' => $screenSlugs,
         ]], ['slug']),
     ];
     $tools = [];
@@ -139,6 +158,22 @@ function call_tool(string $name, array $args): ?array
         case 'get_segment':
             $s = find_by_slug($d['segments'] ?? [], $args['slug'] ?? null);
             return $s ? tool_result($s) : tool_result(['error' => 'Tipo de negócio não encontrado. Use list_segments para ver os slugs.'], true);
+        case 'list_screens':
+            $area = is_string($args['area'] ?? null) ? $args['area'] : null;
+            $status = is_string($args['status'] ?? null) ? $args['status'] : null;
+            $new = is_bool($args['new'] ?? null) ? $args['new'] : null;
+            $list = [];
+            foreach ($d['screens'] ?? [] as $sc) {
+                if (($area !== null && $sc['area'] !== $area) || ($status !== null && $sc['status'] !== $status)
+                    || ($new !== null && $sc['new'] !== $new)) {
+                    continue;
+                }
+                $list[] = array_intersect_key($sc, array_flip(['slug', 'name', 'area', 'where', 'summary', 'status', 'new']));
+            }
+            return tool_result(['screens' => $list]);
+        case 'get_screen':
+            $sc = find_by_slug($d['screens'] ?? [], $args['slug'] ?? null);
+            return $sc ? tool_result($sc) : tool_result(['error' => 'Tela não encontrada. Use list_screens para ver os slugs.'], true);
     }
     return null;
 }

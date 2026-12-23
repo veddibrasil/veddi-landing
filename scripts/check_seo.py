@@ -111,6 +111,11 @@ def check_ai_readiness(errors, warnings, pages, locations):
             errors.append(f"llms.txt: sem link para {loc}")
     if llms != build_ai.llms_txt():
         errors.append("llms.txt: desatualizado (rode scripts/build_ai.py)")
+    panel = ROOT / build_ai.PANEL_MD
+    if not panel.exists() or panel.read_text(encoding="utf-8") != build_ai.panel_markdown():
+        errors.append("painel.md: ausente ou desatualizado (rode scripts/build_modulos.py)")
+    if build_ai.PANEL_URL not in linked:
+        errors.append("llms.txt: sem link para painel.md")
     full = ROOT / "llms-full.txt"
     if not full.exists() or full.stat().st_size < 1000:
         errors.append("llms-full.txt: ausente ou vazio")
