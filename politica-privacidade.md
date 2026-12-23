@@ -30,11 +30,12 @@ Esta política descreve como a VEDDI TECH LTDA coleta, usa, armazena e protege s
 - CPF ou CNPJ, quando o cliente pede para constar na nota fiscal;
 - Histórico de pedidos, valores, forma de pagamento e preferências de consumo, em qualquer canal (chat, PDV, iFood, 99Food e Keeta);
 - Código de verificação enviado por e-mail ou WhatsApp para confirmar o telefone, e a escolha do cliente de receber ou não avisos do pedido por WhatsApp;
+- Em reservas e fila de espera, nome, telefone, número de pessoas e horário; e, quando o estabelecimento ativa avaliações, a nota e o comentário do cliente sobre o pedido;
 - Em pedidos de marketplaces, os dados que o próprio marketplace informa.
 
 Não armazenamos o número completo nem o código de segurança de cartões: eles são enviados diretamente ao processador de pagamento.
 
-**Importante:** Os dados dos clientes finais pertencem ao estabelecimento (lojista). A Veddi os processa como operadora de dados, exclusivamente para viabilizar a operação dos pedidos.
+**Quem decide sobre cada dado:** nos dados dos clientes finais, o estabelecimento (lojista) é o controlador: ele decide para que usar o cadastro e o histórico de pedidos de seus clientes. A Veddi os trata como operadora, seguindo as instruções do estabelecimento e apenas para viabilizar pedidos, pagamentos e notas. Nos dados do titular da conta e da equipe (cadastro, cobrança, acessos, segurança e prevenção a fraudes), e nos dados de uso do site, a Veddi decide por conta própria e é a controladora.
 
 ## 3. Como usamos os dados
 
@@ -47,11 +48,12 @@ Os dados são utilizados para:
 - Gerar relatórios e estatísticas dentro do painel;
 - Cumprir obrigações legais e regulatórias;
 - Prevenir fraudes e garantir a segurança da plataforma;
+- Ler fotos, PDFs ou links de cardápio que você envia para a importação por inteligência artificial, sempre com revisão sua antes de publicar;
 - Melhorar nossos produtos com base em dados agregados e anonimizados.
 
 Não utilizamos seus dados para fins de publicidade de terceiros nem os vendemos a nenhuma empresa.
 
-A Veddi pode enviar e-mails de novidades aos administradores e gerentes das empresas, sempre com link de descadastro; clientes finais dos restaurantes não recebem essas campanhas. Registramos aberturas e cliques desses e-mails por até 12 meses para medir resultado.
+A Veddi pode enviar e-mails de novidades aos administradores e gerentes das empresas, sempre com link de descadastro; clientes finais dos restaurantes não recebem essas campanhas. Os e-mails de campanha que um restaurante envia aos próprios clientes são decisão do restaurante, que é o controlador: a Veddi envia em nome dele, com link de descadastro em cada mensagem. Registramos aberturas e cliques desses e-mails por até 12 meses para medir resultado.
 
 ## 4. Base legal para tratamento
 
@@ -69,6 +71,7 @@ Seus dados podem ser compartilhados com:
 - **Meta (WhatsApp Cloud API):** para enviar avisos do pedido e códigos de verificação, usando o telefone do cliente;
 - **Marketplaces** (iFood, 99Food e Keeta): para receber pedidos e sincronizar cardápio, horários e status, quando você conecta a loja;
 - **Provedor de e-mail** (Resend): para enviar e-mails da plataforma;
+- **Provedor de modelo de linguagem (IA):** quando você usa a importação de cardápio por foto, PDF ou link, o arquivo ou o texto da página é enviado a esse provedor, contratado pela Veddi, apenas para extrair os itens;
 - **Serviços de mapas e consultas públicas** (Mapbox e BrasilAPI): para localizar endereços e consultar CNPJ e CEP;
 - **Provedores de infraestrutura:** servidores, banco de dados e CDN (com contratos de confidencialidade);
 - **Google Analytics:** para medir, com autorização prévia, o uso do site institucional e os eventos de conversão descritos na seção 8;
@@ -79,8 +82,10 @@ Não compartilhamos dados pessoais com anunciantes. O Google Analytics é usado 
 ## 6. Retenção dos dados
 
 - **Conta ativa:** dados mantidos durante toda a vigência do contrato;
-- **Após cancelamento:** dados retidos por até 90 dias para fins de auditoria e suporte, depois anonimizados ou excluídos;
-- **Dados fiscais e financeiros:** retidos pelo prazo exigido pela legislação brasileira (mínimo 5 anos).
+- **Cancelamento ou fim do teste (loja suspensa):** a loja sai do ar, mas os dados ficam preservados para que você possa reativar a conta;
+- **Encerramento da conta:** quando você pede o encerramento ao suporte, ou a conta é encerrada nos termos dos Termos de Uso, os dados são retidos por até 90 dias para auditoria e suporte e depois excluídos ou anonimizados;
+- **Pedido de exclusão (direito do titular):** atendido conforme a seção 7, ressalvados os dados que a lei obriga a guardar;
+- **Dados fiscais e financeiros:** retidos pelo prazo exigido pela legislação brasileira (mínimo 5 anos), mesmo depois do encerramento da conta ou de um pedido de exclusão.
 - **Dados de analytics do site:** mantidos pelo período configurado na propriedade do Google Analytics e depois excluídos ou agregados, observadas as opções de exclusão disponibilizadas pelo provedor.
 
 ## 7. Seus direitos como titular (LGPD)
@@ -94,7 +99,15 @@ Você tem direito a:
 - **Revogação do consentimento:** para tratamentos baseados em consentimento;
 - **Oposição:** se discordar de algum tratamento, você pode se opor.
 
-Para exercer qualquer direito, envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Direitos LGPD"**. Respondemos em até **15 dias úteis**.
+Para exercer qualquer direito, envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Direitos LGPD"**. Para sua segurança, podemos pedir informações para confirmar quem você é antes de entregar ou alterar dados.
+
+**Prazos:**
+
+- **Confirmação de tratamento e acesso:** resposta imediata, em formato simplificado, ou declaração completa em até **15 dias** corridos a partir do pedido (art. 19 da LGPD);
+- **Correção, anonimização, exclusão, portabilidade, oposição e revogação:** atendemos sem demora e informamos o que foi feito ou, quando não for possível atender, o motivo (por exemplo, dados que a lei obriga a guardar, como os fiscais e financeiros);
+- **Dados dos clientes finais de um restaurante:** como o estabelecimento é o controlador, encaminhamos o pedido à loja e, quando necessário, apoiamos o atendimento.
+
+Se não concordar com a resposta, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 
 ## 8. Cookies e rastreamento
 
@@ -104,6 +117,8 @@ A plataforma utiliza cookies essenciais para:
 - **Segurança:** proteção contra requisições forjadas (CSRF).
 
 Neste site institucional, usamos o **Google Analytics 4** somente depois da sua autorização. A ferramenta registra informações como página acessada, data e horário, origem da visita, tipo de navegador e dispositivo, localização aproximada e cliques em ações como criar conta, login, WhatsApp e páginas de módulos. Não enviamos ao Google Analytics nome, e-mail, telefone, endereço ou o conteúdo de formulários e mensagens.
+
+O que fica armazenado no seu navegador neste site: o cookie _ga e o cookie _ga_C48NBDSG6E do Google Analytics, só depois do seu aceite, com a duração definida pelo Google; e, no armazenamento local, a chave veddi_analytics_consent, que guarda apenas a sua escolha (aceitar ou recusar).
 
 Os cookies de analytics são opcionais. Antes da sua escolha, a tag do Google não é carregada e nenhum dado de analytics é enviado. Você pode recusar sem perder nenhuma funcionalidade do site e mudar sua escolha a qualquer momento em **Preferências de cookies**, no rodapé. Ao revogar a autorização, interrompemos novos envios e removemos os cookies de analytics acessíveis neste domínio.
 

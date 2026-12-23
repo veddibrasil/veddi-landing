@@ -8,19 +8,30 @@
 
 O Veddi é uma plataforma de software (SaaS). Não comercializamos produtos físicos. Esta política cobre cancelamento de planos e módulos, reembolsos, a taxa de ativação e o que acontece com pedidos de clientes e de marketplaces.
 
+## Qual caminho usar
+
+- **Assinatura (plano VEDDI):** cancele em **Assinatura**, no painel. Seção 1.
+- **Módulo, filial extra ou maquininha:** desative em **Assinatura**. Seções 6 e 7.
+- **Desistir de uma contratação recente:** arrependimento em até 7 dias, com devolução do que foi pago. Seção 4.
+- **Cobrança em duplicidade, indevida ou falha do serviço:** seções 5 e 9.
+- **Pedido de comida feito numa loja:** fale com a loja. Seção 10.
+
+Teste grátis e garantia legal são coisas diferentes: o **teste grátis** (7 dias da conta ou 14 dias de um módulo) é uma condição comercial e não gera cobrança; o **direito de arrependimento** é um direito previsto em lei e vale a partir da contratação paga.
+
 ## 1. Cancelamento da assinatura
 
 Você pode cancelar sua assinatura a qualquer momento diretamente pelo painel da conta (**Assinatura**), sem necessidade de contato com o suporte.
 
 - O cancelamento encerra a cobrança recorrente: não há novas cobranças.
-- A loja continua no ar até o fim do período já pago e depois é suspensa. Os dados ficam salvos.
+- A loja continua no ar até o fim do período já pago e depois é suspensa. Enquanto estiver suspensa, os dados ficam preservados para uma eventual reativação. O encerramento definitivo da conta, a retenção e a exclusão dos dados seguem a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#retencao).
 - Até essa data, o cancelamento pode ser desfeito pelo mesmo painel.
-- No teste grátis de 7 dias não há cobrança, portanto não há o que cancelar.
+- No teste grátis de 7 dias da conta não há cobrança, portanto não há o que cancelar.
+- No teste grátis de 14 dias de um módulo, que você inicia em **Assinatura**, também não há cobrança: se você não contratar o módulo, o teste expira sozinho, e você pode encerrá-lo antes pelo painel.
 - Valores em atraso continuam devidos mesmo após o cancelamento.
 
 ## 2. Reembolso de mensalidade
 
-Por se tratar de serviço digital com disponibilidade imediata, não realizamos reembolso proporcional de mensalidades em curso. O valor já cobrado do ciclo vigente não é devolvido, e você não recebe nenhuma cobrança adicional depois do cancelamento.
+Fora do prazo de arrependimento da seção 4, e por se tratar de serviço digital com disponibilidade imediata, não realizamos reembolso proporcional de mensalidades em curso. O valor já cobrado do ciclo vigente não é devolvido, e você não recebe nenhuma cobrança adicional depois do cancelamento.
 
 **Exemplo:** Se a assinatura renova dia 10 e você cancela dia 20, a mensalidade de dia 10 não é devolvida, a loja funciona até o dia 10 do mês seguinte e nenhuma nova mensalidade é cobrada.
 
@@ -28,18 +39,20 @@ Por se tratar de serviço digital com disponibilidade imediata, não realizamos 
 
 Cobrada uma única vez, junto com a primeira mensalidade. Cobre a ativação da conta e a integração de pagamentos, realizadas pela nossa equipe. Não é cobrada por filial.
 
-- **Reembolso integral:** solicitado em até **7 dias corridos** após o pagamento, desde que a ativação ainda não tenha sido concluída.
-- **Sem reembolso:** após a conclusão da ativação, a taxa não é reembolsável pois o serviço já foi prestado.
+- **Dentro de 7 dias da contratação:** a taxa é devolvida integralmente se você exercer o direito de arrependimento (seção 4), mesmo que a ativação já tenha sido feita.
+- **Depois desse prazo:** a taxa não é devolvida, porque a configuração inicial já foi prestada, ressalvados os casos de cobrança em duplicidade ou indevida (seção 9) e de falha na prestação do serviço (seção 5).
 
 ## 4. Direito de arrependimento (CDC art. 49)
 
-Você tem direito ao arrependimento em até **7 dias corridos** da data de contratação, com reembolso integral — incluindo a taxa de ativação — desde que o serviço não tenha sido integralmente utilizado.
+Como a contratação é feita pela internet, você pode desistir em até **7 dias corridos** da data de contratação, sem precisar justificar, com devolução imediata de **todos os valores pagos**, incluindo a taxa de ativação e as mensalidades. O uso do sistema nesse período não impede a devolução. Aplicamos esse prazo a todas as contratações pela internet, inclusive de pessoa jurídica.
 
-Para exercer: envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Arrependimento de Contratação"**, informando CNPJ/CPF e motivo.
+O direito de arrependimento é independente do teste grátis: usar os 7 dias de teste, ou os 14 dias de um módulo, não consome nem adia o prazo, que conta da contratação paga.
+
+Para exercer: envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) ou mensagem no WhatsApp, com o assunto **"Arrependimento de Contratação"**, informando CNPJ/CPF e o e-mail da conta. Não é preciso informar o motivo. Confirmamos o recebimento do pedido sem demora e comunicamos de imediato a operadora do cartão para impedir ou estornar a cobrança.
 
 ## 5. Reembolso por falha técnica
 
-Em caso de indisponibilidade não programada superior a 24 horas consecutivas, o cliente pode solicitar crédito proporcional ao período. Cada caso é analisado individualmente.
+Em caso de indisponibilidade não programada superior a 24 horas consecutivas, o cliente pode solicitar crédito proporcional ao período. Cada caso é analisado individualmente, e o pedido segue o canal e os prazos da seção 11. A meta de disponibilidade da plataforma está nos [Termos de Uso](https://veddi.com.br/termos-de-uso.html#disponibilidade).
 
 ## 6. Filiais
 
@@ -52,6 +65,7 @@ Os módulos PDV, Garçom, Fiscal, Totem e Estoque Geral são opcionais, contrata
 - **Ativação:** ao ativar no meio do ciclo, pode ser cobrado um valor proporcional aos dias até o próximo vencimento. O valor exato é mostrado antes da confirmação.
 - **Cancelamento:** feito pelo painel. O acesso é removido e o valor deixa de ser cobrado a partir do próximo vencimento. Não há devolução proporcional do período já pago.
 - O módulo Garçom depende do PDV: cancelar o PDV cancela também o Garçom.
+- O Estoque Geral é gratuito apenas na filial que tem PDV e Fiscal ao mesmo tempo. Se você cancelar um dos dois, o Estoque Geral dessa filial passa a ser cobrado (R$49 por mês). O valor da próxima fatura é mostrado antes da confirmação.
 - Notas fiscais já emitidas continuam válidas e acessíveis conforme as regras fiscais.
 
 ## 8. Atraso e bloqueio
@@ -76,7 +90,9 @@ Quem vende e entrega é o restaurante; a Veddi registra o pedido e processa o pa
 
 ## 11. Como solicitar reembolso
 
-Resposta em até **2 dias úteis**. Reembolsos aprovados processados em até **5 dias úteis** via estorno ou PIX.
+Informe CNPJ/CPF, o e-mail da conta, a data e o valor cobrado. Respondemos em até **2 dias úteis**. Aprovado o reembolso, enviamos o estorno ou o PIX em até **5 dias úteis**. Depois que o pedido sai da Veddi, o prazo para o valor aparecer na sua fatura ou conta depende da operadora do cartão ou do banco.
+
+Se não concordar com a resposta, responda ao mesmo e-mail pedindo a revisão. Você também pode recorrer aos órgãos de defesa do consumidor.
 
 - E-mail: [contato@veddi.com.br](mailto:contato@veddi.com.br)
 - WhatsApp: [(44) 99188-6565](https://wa.me/5544991886565)

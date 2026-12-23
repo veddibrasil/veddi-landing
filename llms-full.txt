@@ -4243,11 +4243,15 @@ A Veddi oferece um plano de assinatura, o **VEDDI**:
 - **R$79 por mês por filial ativa a mais**, sem limite de filiais;
 - **Taxa de ativação única de R$99**, cobrada junto com a primeira mensalidade.
 
-Novos cadastros têm **7 dias de teste grátis**, sem cartão, com 1 filial e sem os módulos pagos. Sem assinatura ao fim do teste, a loja é suspensa e os dados ficam salvos.
+Novos cadastros têm **7 dias de teste grátis**, sem cartão, com 1 filial e sem os módulos pagos. Sem assinatura ao fim do teste, a loja é suspensa e os dados ficam preservados para reativação.
+
+Separadamente, em **Assinatura** você pode iniciar um **teste grátis de 14 dias** de um módulo elegível, numa filial ativa. O teste vale uma vez por empresa e por módulo, exige que as dependências do módulo estejam atendidas (o Garçom exige o PDV na filial), e você é avisado 3 dias antes do fim. Se você não contratar o módulo antes, o teste expira e nada é cobrado. Esse teste é uma condição comercial e não substitui o direito de arrependimento previsto na Política de Cancelamento.
 
 Quem já assinava os planos Essencial ou Pro, hoje fora de venda, mantém o preço e o limite de filiais até trocar de plano ou adicionar uma filial. Nesse momento a assinatura passa para o plano VEDDI, depois de a empresa confirmar o novo valor.
 
 Módulos opcionais são contratados por filial e cobrados na mesma fatura: **PDV** (R$99/mês), **Garçom** (R$99/mês, exige o PDV na filial), **Fiscal** (R$149/mês), **Totem** (R$199/mês, até 3 totens), **Estoque Geral** (R$49/mês, sem custo na filial com PDV e Fiscal) e **Financeiro** (R$49/mês). Cada **maquininha integrada** custa R$60/mês. Ao ativar um módulo, uma maquininha ou uma filial no meio do ciclo, pode ser cobrado um valor proporcional até o próximo vencimento, informado antes da confirmação. Taxas dos meios de pagamento (PIX e cartão) são à parte.
+
+Alguns módulos dependem de outros: desativar o PDV de uma filial desativa também o Garçom dela, e desfazer a combinação PDV + Fiscal faz o Estoque Geral dessa filial voltar a ser cobrado. Antes de qualquer contratação ou cancelamento, o painel mostra o valor da próxima fatura, para você confirmar.
 
 As mensalidades são cobradas antecipadamente, por ciclos mensais, no cartão de crédito. O não pagamento coloca a conta em atraso e, persistindo o débito, pode levar ao bloqueio do acesso. Em **Assinatura** é possível atualizar o cartão e quitar as faturas vencidas, e o acesso é liberado após a quitação. Mudanças de preço serão comunicadas com no mínimo 15 dias de antecedência. As regras de cancelamento e reembolso estão na [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html).
 
@@ -4280,7 +4284,7 @@ Você pode utilizar a plataforma para:
 
 Você é o único responsável pelo conteúdo inserido na plataforma (fotos, descrições, preços, informações cadastrais). A Veddi não edita nem valida o conteúdo dos cardápios.
 
-Os dados dos seus clientes (nome, contato, endereço, histórico de pedidos) pertencem a você, que é a controladora desses dados perante a LGPD. A Veddi os processa exclusivamente para a operação da plataforma, conforme a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html).
+Quanto aos dados pessoais dos seus clientes (nome, contato, endereço, histórico de pedidos), você é a controladora perante a LGPD e decide como usá-los, inclusive em campanhas e em pixels que instalar na sua página de pedidos. A Veddi os trata como operadora, para a operação da plataforma e conforme as suas instruções, nos termos da [Política de Privacidade](https://veddi.com.br/politica-privacidade.html). Você deve ter base legal para os usos que decidir, como o consentimento para enviar e-mails e avisos de WhatsApp.
 
 ## 7. Pedidos, pagamentos e carteira
 
@@ -4318,7 +4322,7 @@ Todo o código, design, marca, interface e conteúdo produzido pela Veddi são d
 
 ## 13. Disponibilidade e manutenção
 
-A Veddi empenha esforços razoáveis para manter a plataforma disponível 24/7 com uptime mínimo de 99%. Manutenções programadas serão comunicadas com antecedência mínima de 24 horas. Não garantimos disponibilidade ininterrupta em casos de força maior, falhas de infraestrutura de terceiros ou ataques cibernéticos.
+A Veddi empenha esforços razoáveis para manter a plataforma disponível 24/7, com meta de disponibilidade de 99%. Em indisponibilidade não programada superior a 24 horas consecutivas, você pode pedir crédito proporcional, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Manutenções programadas serão comunicadas com antecedência mínima de 24 horas. Não garantimos disponibilidade ininterrupta em casos de força maior, falhas de infraestrutura de terceiros ou ataques cibernéticos.
 
 ## 14. Limitação de responsabilidade
 
@@ -4340,15 +4344,15 @@ A Veddi pode suspender ou encerrar sua conta, sem aviso prévio, em caso de:
 - Inadimplência por mais de 30 dias, observadas as regras de atraso e bloqueio descritas na seção de planos;
 - Uso fraudulento ou suspeita de atividade ilícita.
 
-Você pode cancelar módulos e a assinatura a qualquer momento pelo painel (Assinatura) e pedir o encerramento da conta ao suporte, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Dados são retidos por até 90 dias após o encerramento para fins de auditoria, conforme a LGPD.
+Você pode cancelar módulos e a assinatura a qualquer momento pelo painel (Assinatura) e pedir o encerramento da conta ao suporte, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Enquanto a loja está apenas suspensa, os dados ficam preservados. Depois do encerramento da conta, os dados são retidos por até 90 dias para auditoria e suporte e então excluídos ou anonimizados, exceto os que a lei obriga a guardar, conforme a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#retencao).
 
 ## 16. Alterações nos termos
 
-A Veddi pode atualizar estes Termos a qualquer momento. Alterações relevantes serão comunicadas por e-mail ou aviso no painel com antecedência mínima de 15 dias. O uso continuado da plataforma após a vigência das alterações implica aceitação dos novos termos.
+A Veddi pode atualizar estes Termos a qualquer momento. Alterações relevantes serão comunicadas por e-mail ao administrador da conta e por aviso no painel, com antecedência mínima de 15 dias, e a versão anterior continua disponível para consulta mediante pedido ao suporte. O uso continuado da plataforma após a vigência das alterações implica aceitação dos novos termos.
 
 ## 17. Lei aplicável e foro
 
-Estes Termos são regidos pelas leis brasileiras. Para dirimir quaisquer conflitos, fica eleito o foro da comarca de Maringá/PR, com renúncia a qualquer outro, por mais privilegiado que seja.
+Estes Termos são regidos pelas leis brasileiras. Para dirimir quaisquer conflitos, fica eleito o foro da comarca de Maringá/PR, com renúncia a qualquer outro, por mais privilegiado que seja. Quando a relação for de consumo, fica assegurado o foro do domicílio do consumidor.
 
 ## 18. Contato
 
@@ -4398,11 +4402,12 @@ Esta política descreve como a VEDDI TECH LTDA coleta, usa, armazena e protege s
 - CPF ou CNPJ, quando o cliente pede para constar na nota fiscal;
 - Histórico de pedidos, valores, forma de pagamento e preferências de consumo, em qualquer canal (chat, PDV, iFood, 99Food e Keeta);
 - Código de verificação enviado por e-mail ou WhatsApp para confirmar o telefone, e a escolha do cliente de receber ou não avisos do pedido por WhatsApp;
+- Em reservas e fila de espera, nome, telefone, número de pessoas e horário; e, quando o estabelecimento ativa avaliações, a nota e o comentário do cliente sobre o pedido;
 - Em pedidos de marketplaces, os dados que o próprio marketplace informa.
 
 Não armazenamos o número completo nem o código de segurança de cartões: eles são enviados diretamente ao processador de pagamento.
 
-**Importante:** Os dados dos clientes finais pertencem ao estabelecimento (lojista). A Veddi os processa como operadora de dados, exclusivamente para viabilizar a operação dos pedidos.
+**Quem decide sobre cada dado:** nos dados dos clientes finais, o estabelecimento (lojista) é o controlador: ele decide para que usar o cadastro e o histórico de pedidos de seus clientes. A Veddi os trata como operadora, seguindo as instruções do estabelecimento e apenas para viabilizar pedidos, pagamentos e notas. Nos dados do titular da conta e da equipe (cadastro, cobrança, acessos, segurança e prevenção a fraudes), e nos dados de uso do site, a Veddi decide por conta própria e é a controladora.
 
 ## 3. Como usamos os dados
 
@@ -4415,11 +4420,12 @@ Os dados são utilizados para:
 - Gerar relatórios e estatísticas dentro do painel;
 - Cumprir obrigações legais e regulatórias;
 - Prevenir fraudes e garantir a segurança da plataforma;
+- Ler fotos, PDFs ou links de cardápio que você envia para a importação por inteligência artificial, sempre com revisão sua antes de publicar;
 - Melhorar nossos produtos com base em dados agregados e anonimizados.
 
 Não utilizamos seus dados para fins de publicidade de terceiros nem os vendemos a nenhuma empresa.
 
-A Veddi pode enviar e-mails de novidades aos administradores e gerentes das empresas, sempre com link de descadastro; clientes finais dos restaurantes não recebem essas campanhas. Registramos aberturas e cliques desses e-mails por até 12 meses para medir resultado.
+A Veddi pode enviar e-mails de novidades aos administradores e gerentes das empresas, sempre com link de descadastro; clientes finais dos restaurantes não recebem essas campanhas. Os e-mails de campanha que um restaurante envia aos próprios clientes são decisão do restaurante, que é o controlador: a Veddi envia em nome dele, com link de descadastro em cada mensagem. Registramos aberturas e cliques desses e-mails por até 12 meses para medir resultado.
 
 ## 4. Base legal para tratamento
 
@@ -4437,6 +4443,7 @@ Seus dados podem ser compartilhados com:
 - **Meta (WhatsApp Cloud API):** para enviar avisos do pedido e códigos de verificação, usando o telefone do cliente;
 - **Marketplaces** (iFood, 99Food e Keeta): para receber pedidos e sincronizar cardápio, horários e status, quando você conecta a loja;
 - **Provedor de e-mail** (Resend): para enviar e-mails da plataforma;
+- **Provedor de modelo de linguagem (IA):** quando você usa a importação de cardápio por foto, PDF ou link, o arquivo ou o texto da página é enviado a esse provedor, contratado pela Veddi, apenas para extrair os itens;
 - **Serviços de mapas e consultas públicas** (Mapbox e BrasilAPI): para localizar endereços e consultar CNPJ e CEP;
 - **Provedores de infraestrutura:** servidores, banco de dados e CDN (com contratos de confidencialidade);
 - **Google Analytics:** para medir, com autorização prévia, o uso do site institucional e os eventos de conversão descritos na seção 8;
@@ -4447,8 +4454,10 @@ Não compartilhamos dados pessoais com anunciantes. O Google Analytics é usado 
 ## 6. Retenção dos dados
 
 - **Conta ativa:** dados mantidos durante toda a vigência do contrato;
-- **Após cancelamento:** dados retidos por até 90 dias para fins de auditoria e suporte, depois anonimizados ou excluídos;
-- **Dados fiscais e financeiros:** retidos pelo prazo exigido pela legislação brasileira (mínimo 5 anos).
+- **Cancelamento ou fim do teste (loja suspensa):** a loja sai do ar, mas os dados ficam preservados para que você possa reativar a conta;
+- **Encerramento da conta:** quando você pede o encerramento ao suporte, ou a conta é encerrada nos termos dos Termos de Uso, os dados são retidos por até 90 dias para auditoria e suporte e depois excluídos ou anonimizados;
+- **Pedido de exclusão (direito do titular):** atendido conforme a seção 7, ressalvados os dados que a lei obriga a guardar;
+- **Dados fiscais e financeiros:** retidos pelo prazo exigido pela legislação brasileira (mínimo 5 anos), mesmo depois do encerramento da conta ou de um pedido de exclusão.
 - **Dados de analytics do site:** mantidos pelo período configurado na propriedade do Google Analytics e depois excluídos ou agregados, observadas as opções de exclusão disponibilizadas pelo provedor.
 
 ## 7. Seus direitos como titular (LGPD)
@@ -4462,7 +4471,15 @@ Você tem direito a:
 - **Revogação do consentimento:** para tratamentos baseados em consentimento;
 - **Oposição:** se discordar de algum tratamento, você pode se opor.
 
-Para exercer qualquer direito, envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Direitos LGPD"**. Respondemos em até **15 dias úteis**.
+Para exercer qualquer direito, envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Direitos LGPD"**. Para sua segurança, podemos pedir informações para confirmar quem você é antes de entregar ou alterar dados.
+
+**Prazos:**
+
+- **Confirmação de tratamento e acesso:** resposta imediata, em formato simplificado, ou declaração completa em até **15 dias** corridos a partir do pedido (art. 19 da LGPD);
+- **Correção, anonimização, exclusão, portabilidade, oposição e revogação:** atendemos sem demora e informamos o que foi feito ou, quando não for possível atender, o motivo (por exemplo, dados que a lei obriga a guardar, como os fiscais e financeiros);
+- **Dados dos clientes finais de um restaurante:** como o estabelecimento é o controlador, encaminhamos o pedido à loja e, quando necessário, apoiamos o atendimento.
+
+Se não concordar com a resposta, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
 
 ## 8. Cookies e rastreamento
 
@@ -4472,6 +4489,8 @@ A plataforma utiliza cookies essenciais para:
 - **Segurança:** proteção contra requisições forjadas (CSRF).
 
 Neste site institucional, usamos o **Google Analytics 4** somente depois da sua autorização. A ferramenta registra informações como página acessada, data e horário, origem da visita, tipo de navegador e dispositivo, localização aproximada e cliques em ações como criar conta, login, WhatsApp e páginas de módulos. Não enviamos ao Google Analytics nome, e-mail, telefone, endereço ou o conteúdo de formulários e mensagens.
+
+O que fica armazenado no seu navegador neste site: o cookie _ga e o cookie _ga_C48NBDSG6E do Google Analytics, só depois do seu aceite, com a duração definida pelo Google; e, no armazenamento local, a chave veddi_analytics_consent, que guarda apenas a sua escolha (aceitar ou recusar).
 
 Os cookies de analytics são opcionais. Antes da sua escolha, a tag do Google não é carregada e nenhum dado de analytics é enviado. Você pode recusar sem perder nenhuma funcionalidade do site e mudar sua escolha a qualquer momento em **Preferências de cookies**, no rodapé. Ao revogar a autorização, interrompemos novos envios e removemos os cookies de analytics acessíveis neste domínio.
 
@@ -4530,19 +4549,30 @@ Fonte: https://veddi.com.br/politica-privacidade.html · VEDDI TECH LTDA, CNPJ 6
 
 O Veddi é uma plataforma de software (SaaS). Não comercializamos produtos físicos. Esta política cobre cancelamento de planos e módulos, reembolsos, a taxa de ativação e o que acontece com pedidos de clientes e de marketplaces.
 
+## Qual caminho usar
+
+- **Assinatura (plano VEDDI):** cancele em **Assinatura**, no painel. Seção 1.
+- **Módulo, filial extra ou maquininha:** desative em **Assinatura**. Seções 6 e 7.
+- **Desistir de uma contratação recente:** arrependimento em até 7 dias, com devolução do que foi pago. Seção 4.
+- **Cobrança em duplicidade, indevida ou falha do serviço:** seções 5 e 9.
+- **Pedido de comida feito numa loja:** fale com a loja. Seção 10.
+
+Teste grátis e garantia legal são coisas diferentes: o **teste grátis** (7 dias da conta ou 14 dias de um módulo) é uma condição comercial e não gera cobrança; o **direito de arrependimento** é um direito previsto em lei e vale a partir da contratação paga.
+
 ## 1. Cancelamento da assinatura
 
 Você pode cancelar sua assinatura a qualquer momento diretamente pelo painel da conta (**Assinatura**), sem necessidade de contato com o suporte.
 
 - O cancelamento encerra a cobrança recorrente: não há novas cobranças.
-- A loja continua no ar até o fim do período já pago e depois é suspensa. Os dados ficam salvos.
+- A loja continua no ar até o fim do período já pago e depois é suspensa. Enquanto estiver suspensa, os dados ficam preservados para uma eventual reativação. O encerramento definitivo da conta, a retenção e a exclusão dos dados seguem a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#retencao).
 - Até essa data, o cancelamento pode ser desfeito pelo mesmo painel.
-- No teste grátis de 7 dias não há cobrança, portanto não há o que cancelar.
+- No teste grátis de 7 dias da conta não há cobrança, portanto não há o que cancelar.
+- No teste grátis de 14 dias de um módulo, que você inicia em **Assinatura**, também não há cobrança: se você não contratar o módulo, o teste expira sozinho, e você pode encerrá-lo antes pelo painel.
 - Valores em atraso continuam devidos mesmo após o cancelamento.
 
 ## 2. Reembolso de mensalidade
 
-Por se tratar de serviço digital com disponibilidade imediata, não realizamos reembolso proporcional de mensalidades em curso. O valor já cobrado do ciclo vigente não é devolvido, e você não recebe nenhuma cobrança adicional depois do cancelamento.
+Fora do prazo de arrependimento da seção 4, e por se tratar de serviço digital com disponibilidade imediata, não realizamos reembolso proporcional de mensalidades em curso. O valor já cobrado do ciclo vigente não é devolvido, e você não recebe nenhuma cobrança adicional depois do cancelamento.
 
 **Exemplo:** Se a assinatura renova dia 10 e você cancela dia 20, a mensalidade de dia 10 não é devolvida, a loja funciona até o dia 10 do mês seguinte e nenhuma nova mensalidade é cobrada.
 
@@ -4550,18 +4580,20 @@ Por se tratar de serviço digital com disponibilidade imediata, não realizamos 
 
 Cobrada uma única vez, junto com a primeira mensalidade. Cobre a ativação da conta e a integração de pagamentos, realizadas pela nossa equipe. Não é cobrada por filial.
 
-- **Reembolso integral:** solicitado em até **7 dias corridos** após o pagamento, desde que a ativação ainda não tenha sido concluída.
-- **Sem reembolso:** após a conclusão da ativação, a taxa não é reembolsável pois o serviço já foi prestado.
+- **Dentro de 7 dias da contratação:** a taxa é devolvida integralmente se você exercer o direito de arrependimento (seção 4), mesmo que a ativação já tenha sido feita.
+- **Depois desse prazo:** a taxa não é devolvida, porque a configuração inicial já foi prestada, ressalvados os casos de cobrança em duplicidade ou indevida (seção 9) e de falha na prestação do serviço (seção 5).
 
 ## 4. Direito de arrependimento (CDC art. 49)
 
-Você tem direito ao arrependimento em até **7 dias corridos** da data de contratação, com reembolso integral — incluindo a taxa de ativação — desde que o serviço não tenha sido integralmente utilizado.
+Como a contratação é feita pela internet, você pode desistir em até **7 dias corridos** da data de contratação, sem precisar justificar, com devolução imediata de **todos os valores pagos**, incluindo a taxa de ativação e as mensalidades. O uso do sistema nesse período não impede a devolução. Aplicamos esse prazo a todas as contratações pela internet, inclusive de pessoa jurídica.
 
-Para exercer: envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) com assunto **"Arrependimento de Contratação"**, informando CNPJ/CPF e motivo.
+O direito de arrependimento é independente do teste grátis: usar os 7 dias de teste, ou os 14 dias de um módulo, não consome nem adia o prazo, que conta da contratação paga.
+
+Para exercer: envie e-mail para [contato@veddi.com.br](mailto:contato@veddi.com.br) ou mensagem no WhatsApp, com o assunto **"Arrependimento de Contratação"**, informando CNPJ/CPF e o e-mail da conta. Não é preciso informar o motivo. Confirmamos o recebimento do pedido sem demora e comunicamos de imediato a operadora do cartão para impedir ou estornar a cobrança.
 
 ## 5. Reembolso por falha técnica
 
-Em caso de indisponibilidade não programada superior a 24 horas consecutivas, o cliente pode solicitar crédito proporcional ao período. Cada caso é analisado individualmente.
+Em caso de indisponibilidade não programada superior a 24 horas consecutivas, o cliente pode solicitar crédito proporcional ao período. Cada caso é analisado individualmente, e o pedido segue o canal e os prazos da seção 11. A meta de disponibilidade da plataforma está nos [Termos de Uso](https://veddi.com.br/termos-de-uso.html#disponibilidade).
 
 ## 6. Filiais
 
@@ -4574,6 +4606,7 @@ Os módulos PDV, Garçom, Fiscal, Totem e Estoque Geral são opcionais, contrata
 - **Ativação:** ao ativar no meio do ciclo, pode ser cobrado um valor proporcional aos dias até o próximo vencimento. O valor exato é mostrado antes da confirmação.
 - **Cancelamento:** feito pelo painel. O acesso é removido e o valor deixa de ser cobrado a partir do próximo vencimento. Não há devolução proporcional do período já pago.
 - O módulo Garçom depende do PDV: cancelar o PDV cancela também o Garçom.
+- O Estoque Geral é gratuito apenas na filial que tem PDV e Fiscal ao mesmo tempo. Se você cancelar um dos dois, o Estoque Geral dessa filial passa a ser cobrado (R$49 por mês). O valor da próxima fatura é mostrado antes da confirmação.
 - Notas fiscais já emitidas continuam válidas e acessíveis conforme as regras fiscais.
 
 ## 8. Atraso e bloqueio
@@ -4598,7 +4631,9 @@ Quem vende e entrega é o restaurante; a Veddi registra o pedido e processa o pa
 
 ## 11. Como solicitar reembolso
 
-Resposta em até **2 dias úteis**. Reembolsos aprovados processados em até **5 dias úteis** via estorno ou PIX.
+Informe CNPJ/CPF, o e-mail da conta, a data e o valor cobrado. Respondemos em até **2 dias úteis**. Aprovado o reembolso, enviamos o estorno ou o PIX em até **5 dias úteis**. Depois que o pedido sai da Veddi, o prazo para o valor aparecer na sua fatura ou conta depende da operadora do cartão ou do banco.
+
+Se não concordar com a resposta, responda ao mesmo e-mail pedindo a revisão. Você também pode recorrer aos órgãos de defesa do consumidor.
 
 - E-mail: [contato@veddi.com.br](mailto:contato@veddi.com.br)
 - WhatsApp: [(44) 99188-6565](https://wa.me/5544991886565)
@@ -4614,7 +4649,7 @@ Fonte: https://veddi.com.br/politica-cancelamento.html · VEDDI TECH LTDA, CNPJ 
 
 ---
 
-# Política de Entrega
+# Ativação do sistema e entregas de pedidos
 
 > Política de entrega e ativação dos serviços Veddi. Saiba como funciona a entrega digital da nossa plataforma.
 
@@ -4622,7 +4657,7 @@ Fonte: https://veddi.com.br/politica-cancelamento.html · VEDDI TECH LTDA, CNPJ 
 
 Última atualização: dezembro de 2026
 
-O Veddi é uma plataforma de software (SaaS). Não realizamos entrega de produtos físicos. A "entrega" dos nossos serviços ocorre de forma digital, conforme descrito abaixo.
+O Veddi é uma plataforma de software (SaaS). Não realizamos entrega de produtos físicos. A "entrega" dos nossos serviços ocorre de forma digital (a ativação do sistema, descrita nas seções 1 a 4), e a entrega dos pedidos da sua loja aos clientes é sempre feita por quem você escolhe (seção 6).
 
 ## 1. O que entregamos
 
@@ -4637,13 +4672,19 @@ Ao contratar qualquer plano Veddi, você recebe acesso à nossa plataforma digit
 
 ## 2. Prazo de ativação
 
-O acesso à plataforma é liberado imediatamente após a conclusão do cadastro. Não há tempo de espera para começar a usar o serviço.
+O acesso ao painel é liberado imediatamente após a conclusão do cadastro. Não há tempo de espera para começar a configurar a loja. Já a ativação completa tem etapas com responsáveis e prazos diferentes:
 
-Ao assinar, após a confirmação do pagamento da taxa de ativação (R$99), nossa equipe realiza a ativação completa da conta em até **1 dia útil**, incluindo a configuração inicial da integração de pagamentos. A conexão com marketplaces e com o WhatsApp depende de aprovação e autorização dessas plataformas, e seu prazo pode variar.
+- **Acesso ao painel e primeira venda:** imediatos. A primeira venda depende de você cadastrar o cardápio, os horários e as formas de pagamento da loja.
+- **Pagamentos online (PIX e cartão):** depois da confirmação do pagamento da taxa de ativação (R$99), nossa equipe configura a integração de pagamentos em até **1 dia útil**, contado dessa confirmação. A habilitação final pode depender de análise de dados e documentos pelo parceiro de pagamento, cujo prazo foge ao nosso controle. Se faltar alguma informação da sua parte, avisamos o que falta.
+- **Emissão fiscal (módulo Fiscal):** depende de você informar os dados fiscais, o certificado digital e o credenciamento na Secretaria da Fazenda. Sem eles, a emissão não é liberada.
+- **Marketplaces e WhatsApp:** dependem de aprovação e autorização dessas plataformas, e o prazo pode variar.
+- **Financeiro e estoque:** são opcionais e não impedem a loja de vender.
+
+Em qualquer etapa pendente, fale com o suporte pelos canais da seção 7.
 
 ## 3. Como acessar o serviço contratado
 
-O acesso é feito exclusivamente pelo endereço **app.veddi.com.br** com login e senha cadastrados durante o processo de criação da conta. Você também receberá um e-mail de boas-vindas com instruções de acesso.
+O painel de gestão é acessado em **app.veddi.com.br**, com o login e a senha cadastrados na criação da conta. Você também receberá um e-mail de boas-vindas com instruções. As páginas públicas da sua loja, como o cardápio, o pedido, a reserva e o acompanhamento do pedido, abrem para os seus clientes sem login.
 
 ## 4. Entrega de informações e documentos
 
@@ -4651,11 +4692,15 @@ Todos os documentos, faturas, recibos e comprovantes são disponibilizados em fo
 
 ## 5. Disponibilidade da plataforma
 
-Nos comprometemos a manter a plataforma disponível 24 horas por dia, 7 dias por semana, com uptime mínimo de 99%. Em casos de manutenção programada, comunicaremos os usuários com antecedência mínima de 24 horas.
+Trabalhamos para manter a plataforma disponível 24 horas por dia, 7 dias por semana, com meta de disponibilidade de 99%. Em manutenção programada, comunicaremos os usuários com antecedência mínima de 24 horas. Em indisponibilidade não programada superior a 24 horas consecutivas, você pode pedir crédito proporcional, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Manutenção programada, força maior e falhas de serviços de terceiros têm o tratamento previsto nos [Termos de Uso](https://veddi.com.br/termos-de-uso.html#disponibilidade).
 
-## 6. Responsabilidade sobre entregas físicas (delivery dos seus clientes)
+## 6. Entrega dos pedidos aos seus clientes
 
-O Veddi fornece a tecnologia para que seu restaurante gerencie pedidos e pagamentos. A **entrega física dos produtos** aos seus clientes finais é de exclusiva responsabilidade do estabelecimento. O Veddi não realiza, intermedia ou é responsável pelo transporte dos pedidos feitos através da plataforma, inclusive os recebidos de marketplaces (iFood, 99Food e Keeta), cujas regras de entrega seguem o respectivo marketplace.
+O Veddi fornece a tecnologia para que seu restaurante gerencie pedidos, pagamentos e a fila de entrega. A **entrega física dos produtos** aos clientes finais é de responsabilidade do estabelecimento. O Veddi não transporta pedidos. Quem entrega, e a quem o cliente deve reclamar, depende de como a loja entrega:
+
+- **Entrega pela própria loja ou por entregador da equipe:** a loja executa e responde pela entrega, pelo prazo e pelo atendimento de atrasos e problemas. O painel registra o andamento do pedido.
+- **Entrega por prestador externo:** quando a loja usa a cotação ou o acionamento de um prestador de entrega disponível na plataforma, o prazo, a disponibilidade e as regras de transporte são do prestador. Se não houver prestador disponível, a loja decide como entregar. A reclamação do cliente é feita à loja, que a encaminha ao prestador.
+- **Pedidos de marketplaces (iFood, 99Food e Keeta):** seguem as regras de entrega, rastreamento e reclamação do respectivo marketplace.
 
 ## 7. Contato
 

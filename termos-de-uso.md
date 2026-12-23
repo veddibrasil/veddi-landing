@@ -32,11 +32,15 @@ A Veddi oferece um plano de assinatura, o **VEDDI**:
 - **R$79 por mês por filial ativa a mais**, sem limite de filiais;
 - **Taxa de ativação única de R$99**, cobrada junto com a primeira mensalidade.
 
-Novos cadastros têm **7 dias de teste grátis**, sem cartão, com 1 filial e sem os módulos pagos. Sem assinatura ao fim do teste, a loja é suspensa e os dados ficam salvos.
+Novos cadastros têm **7 dias de teste grátis**, sem cartão, com 1 filial e sem os módulos pagos. Sem assinatura ao fim do teste, a loja é suspensa e os dados ficam preservados para reativação.
+
+Separadamente, em **Assinatura** você pode iniciar um **teste grátis de 14 dias** de um módulo elegível, numa filial ativa. O teste vale uma vez por empresa e por módulo, exige que as dependências do módulo estejam atendidas (o Garçom exige o PDV na filial), e você é avisado 3 dias antes do fim. Se você não contratar o módulo antes, o teste expira e nada é cobrado. Esse teste é uma condição comercial e não substitui o direito de arrependimento previsto na Política de Cancelamento.
 
 Quem já assinava os planos Essencial ou Pro, hoje fora de venda, mantém o preço e o limite de filiais até trocar de plano ou adicionar uma filial. Nesse momento a assinatura passa para o plano VEDDI, depois de a empresa confirmar o novo valor.
 
 Módulos opcionais são contratados por filial e cobrados na mesma fatura: **PDV** (R$99/mês), **Garçom** (R$99/mês, exige o PDV na filial), **Fiscal** (R$149/mês), **Totem** (R$199/mês, até 3 totens), **Estoque Geral** (R$49/mês, sem custo na filial com PDV e Fiscal) e **Financeiro** (R$49/mês). Cada **maquininha integrada** custa R$60/mês. Ao ativar um módulo, uma maquininha ou uma filial no meio do ciclo, pode ser cobrado um valor proporcional até o próximo vencimento, informado antes da confirmação. Taxas dos meios de pagamento (PIX e cartão) são à parte.
+
+Alguns módulos dependem de outros: desativar o PDV de uma filial desativa também o Garçom dela, e desfazer a combinação PDV + Fiscal faz o Estoque Geral dessa filial voltar a ser cobrado. Antes de qualquer contratação ou cancelamento, o painel mostra o valor da próxima fatura, para você confirmar.
 
 As mensalidades são cobradas antecipadamente, por ciclos mensais, no cartão de crédito. O não pagamento coloca a conta em atraso e, persistindo o débito, pode levar ao bloqueio do acesso. Em **Assinatura** é possível atualizar o cartão e quitar as faturas vencidas, e o acesso é liberado após a quitação. Mudanças de preço serão comunicadas com no mínimo 15 dias de antecedência. As regras de cancelamento e reembolso estão na [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html).
 
@@ -69,7 +73,7 @@ Você pode utilizar a plataforma para:
 
 Você é o único responsável pelo conteúdo inserido na plataforma (fotos, descrições, preços, informações cadastrais). A Veddi não edita nem valida o conteúdo dos cardápios.
 
-Os dados dos seus clientes (nome, contato, endereço, histórico de pedidos) pertencem a você, que é a controladora desses dados perante a LGPD. A Veddi os processa exclusivamente para a operação da plataforma, conforme a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html).
+Quanto aos dados pessoais dos seus clientes (nome, contato, endereço, histórico de pedidos), você é a controladora perante a LGPD e decide como usá-los, inclusive em campanhas e em pixels que instalar na sua página de pedidos. A Veddi os trata como operadora, para a operação da plataforma e conforme as suas instruções, nos termos da [Política de Privacidade](https://veddi.com.br/politica-privacidade.html). Você deve ter base legal para os usos que decidir, como o consentimento para enviar e-mails e avisos de WhatsApp.
 
 ## 7. Pedidos, pagamentos e carteira
 
@@ -107,7 +111,7 @@ Todo o código, design, marca, interface e conteúdo produzido pela Veddi são d
 
 ## 13. Disponibilidade e manutenção
 
-A Veddi empenha esforços razoáveis para manter a plataforma disponível 24/7 com uptime mínimo de 99%. Manutenções programadas serão comunicadas com antecedência mínima de 24 horas. Não garantimos disponibilidade ininterrupta em casos de força maior, falhas de infraestrutura de terceiros ou ataques cibernéticos.
+A Veddi empenha esforços razoáveis para manter a plataforma disponível 24/7, com meta de disponibilidade de 99%. Em indisponibilidade não programada superior a 24 horas consecutivas, você pode pedir crédito proporcional, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Manutenções programadas serão comunicadas com antecedência mínima de 24 horas. Não garantimos disponibilidade ininterrupta em casos de força maior, falhas de infraestrutura de terceiros ou ataques cibernéticos.
 
 ## 14. Limitação de responsabilidade
 
@@ -129,15 +133,15 @@ A Veddi pode suspender ou encerrar sua conta, sem aviso prévio, em caso de:
 - Inadimplência por mais de 30 dias, observadas as regras de atraso e bloqueio descritas na seção de planos;
 - Uso fraudulento ou suspeita de atividade ilícita.
 
-Você pode cancelar módulos e a assinatura a qualquer momento pelo painel (Assinatura) e pedir o encerramento da conta ao suporte, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Dados são retidos por até 90 dias após o encerramento para fins de auditoria, conforme a LGPD.
+Você pode cancelar módulos e a assinatura a qualquer momento pelo painel (Assinatura) e pedir o encerramento da conta ao suporte, conforme a [Política de Cancelamento e Reembolso](https://veddi.com.br/politica-cancelamento.html). Enquanto a loja está apenas suspensa, os dados ficam preservados. Depois do encerramento da conta, os dados são retidos por até 90 dias para auditoria e suporte e então excluídos ou anonimizados, exceto os que a lei obriga a guardar, conforme a [Política de Privacidade](https://veddi.com.br/politica-privacidade.html#retencao).
 
 ## 16. Alterações nos termos
 
-A Veddi pode atualizar estes Termos a qualquer momento. Alterações relevantes serão comunicadas por e-mail ou aviso no painel com antecedência mínima de 15 dias. O uso continuado da plataforma após a vigência das alterações implica aceitação dos novos termos.
+A Veddi pode atualizar estes Termos a qualquer momento. Alterações relevantes serão comunicadas por e-mail ao administrador da conta e por aviso no painel, com antecedência mínima de 15 dias, e a versão anterior continua disponível para consulta mediante pedido ao suporte. O uso continuado da plataforma após a vigência das alterações implica aceitação dos novos termos.
 
 ## 17. Lei aplicável e foro
 
-Estes Termos são regidos pelas leis brasileiras. Para dirimir quaisquer conflitos, fica eleito o foro da comarca de Maringá/PR, com renúncia a qualquer outro, por mais privilegiado que seja.
+Estes Termos são regidos pelas leis brasileiras. Para dirimir quaisquer conflitos, fica eleito o foro da comarca de Maringá/PR, com renúncia a qualquer outro, por mais privilegiado que seja. Quando a relação for de consumo, fica assegurado o foro do domicílio do consumidor.
 
 ## 18. Contato
 
